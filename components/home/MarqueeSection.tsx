@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 const MARQUEE_TEXT = "NUMBER 1 WATERPROOFING BRAND IN BANGLADESH AND AUSTRALIA";
 const REPEAT_COUNT = 6;
 
-function StarburstIcon({ className = "size-4 text-blue fill-current shrink-0" }: { className?: string }) {
+function StarburstIcon({ className = "size-4 text-ink/50 fill-current shrink-0" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -24,14 +24,12 @@ export default function MarqueeSection() {
   return (
     <section
       aria-label="Brand Announcement"
-      className="relative z-10 w-full overflow-hidden bg-blue py-1.5 sm:py-2 select-none border-y border-blue/40"
+      className="relative z-10 w-full overflow-hidden border-y border-line bg-mist py-2.5 sm:py-3 select-none"
     >
       {/* Accessible screen-reader text */}
       <span className="sr-only">{MARQUEE_TEXT}</span>
 
-      {/* Inner White Stripe Line */}
-      <div className="w-full bg-white py-2.5 sm:py-3 shadow-inner">
-        <div className="flex w-max" aria-hidden="true">
+      <div className="flex w-max" aria-hidden="true">
           <motion.div
             className="flex shrink-0 items-center"
             animate={
@@ -52,10 +50,10 @@ export default function MarqueeSection() {
             <div className="flex shrink-0 items-center">
               {items.map((_, idx) => (
                 <div key={`seq1-${idx}`} className="flex shrink-0 items-center">
-                  <span className="shrink-0 text-xs sm:text-[13px] md:text-sm font-extrabold uppercase tracking-[0.14em] text-blue whitespace-nowrap">
+                  <span className="shrink-0 text-xs sm:text-[13px] md:text-sm font-extrabold uppercase tracking-[0.14em] text-navy whitespace-nowrap">
                     {MARQUEE_TEXT}
                   </span>
-                  <StarburstIcon className="mx-6 sm:mx-8 size-3.5 sm:size-4 text-blue fill-current shrink-0" />
+                  <StarburstIcon className="mx-6 sm:mx-8 size-3.5 sm:size-4 text-ink/50 fill-current shrink-0" />
                 </div>
               ))}
             </div>
@@ -64,16 +62,15 @@ export default function MarqueeSection() {
             <div className="flex shrink-0 items-center">
               {items.map((_, idx) => (
                 <div key={`seq2-${idx}`} className="flex shrink-0 items-center">
-                  <span className="shrink-0 text-xs sm:text-[13px] md:text-sm font-extrabold uppercase tracking-[0.14em] text-blue whitespace-nowrap">
+                  <span className="shrink-0 text-xs sm:text-[13px] md:text-sm font-extrabold uppercase tracking-[0.14em] text-navy whitespace-nowrap">
                     {MARQUEE_TEXT}
                   </span>
-                  <StarburstIcon className="mx-6 sm:mx-8 size-3.5 sm:size-4 text-blue fill-current shrink-0" />
+                  <StarburstIcon className="mx-6 sm:mx-8 size-3.5 sm:size-4 text-ink/50 fill-current shrink-0" />
                 </div>
               ))}
             </div>
           </motion.div>
         </div>
-      </div>
     </section>
   );
 }
