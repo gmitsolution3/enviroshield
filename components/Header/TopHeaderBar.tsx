@@ -59,11 +59,11 @@ export default function TopHeaderBar({
   }
 
   return (
-    <div className="hidden h-[42px] border-b border-white/15 bg-blue text-[13px] min-[1150px]:text-[14px] 2xl:text-[15px] text-white min-[901px]:block">
+    <div className="hidden h-[42px] border-b border-line bg-white text-[13px] min-[1150px]:text-[14px] 2xl:text-[15px] text-navy min-[901px]:block">
       <Container className="flex h-full items-center justify-between">
         {/* Contact Information */}
-        <span className="flex items-center gap-[7px] font-normal text-white/90 truncate max-w-[280px] min-[1150px]:max-w-[420px] 2xl:max-w-none">
-          <MapPin size={15} className="shrink-0 text-white/80" aria-hidden="true" />
+        <span className="flex items-center gap-[7px] font-normal text-ink/75 truncate max-w-[280px] min-[1150px]:max-w-[420px] 2xl:max-w-none">
+          <MapPin size={15} className="shrink-0 text-blue" aria-hidden="true" />
           <span className="truncate">House #13~15, Road # 22, Block # B, Bauniabad R/A, Mirpur-11, Dhaka-1216</span>
         </span>
 
@@ -71,23 +71,23 @@ export default function TopHeaderBar({
           <span className="flex items-center gap-3 min-[1150px]:gap-6">
             <a
               href="mailto:enviroshield.bd@gmail.com"
-              className="hidden lg:flex items-center gap-[7px] text-white/90 transition-colors hover:text-white"
+              className="hidden lg:flex items-center gap-[7px] text-ink/75 transition-colors hover:text-blue"
             >
-              <Mail size={15} className="text-white/80" aria-hidden="true" />
+              <Mail size={15} className="text-blue" aria-hidden="true" />
               enviroshield.bd@gmail.com
             </a>
 
             <a
               href="tel:+8801613220101"
-              className="flex items-center gap-[7px] text-white/90 transition-colors hover:text-white whitespace-nowrap"
+              className="flex items-center gap-[7px] text-ink/75 transition-colors hover:text-blue whitespace-nowrap"
             >
-              <Phone size={15} className="text-white/80" aria-hidden="true" />
+              <Phone size={15} className="text-blue" aria-hidden="true" />
               +880 1613-220101
             </a>
           </span>
 
           <span
-            className="h-4 w-px bg-white/20"
+            className="h-4 w-px bg-line"
             aria-hidden="true"
           />
 
@@ -98,7 +98,7 @@ export default function TopHeaderBar({
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Enviroshield on Facebook"
-              className="text-white/80 transition-colors hover:text-white"
+              className="text-ink/60 transition-colors hover:text-blue"
             >
               <SocialIcon name="facebook" size={14} />
             </a>
@@ -107,7 +107,7 @@ export default function TopHeaderBar({
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Enviroshield on Instagram"
-              className="text-white/80 transition-colors hover:text-white"
+              className="text-ink/60 transition-colors hover:text-blue"
             >
               <SocialIcon name="instagram" size={14} />
             </a>
@@ -116,14 +116,14 @@ export default function TopHeaderBar({
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Enviroshield on LinkedIn"
-              className="text-white/80 transition-colors hover:text-white"
+              className="text-ink/60 transition-colors hover:text-blue"
             >
               <SocialIcon name="linkedin" size={14} />
             </a>
           </div>
 
           <span
-            className="h-4 w-px bg-white/20"
+            className="h-4 w-px bg-line"
             aria-hidden="true"
           />
 
@@ -137,7 +137,7 @@ export default function TopHeaderBar({
               <div
                 role="status"
                 aria-label="Loading account"
-                className="size-7 animate-pulse rounded-full border border-white/20 bg-white/20"
+                className="size-7 animate-pulse rounded-full border border-line bg-mist"
               >
                 <span className="sr-only">
                   Loading account...
@@ -151,20 +151,20 @@ export default function TopHeaderBar({
                     <button
                       type="button"
                       aria-label={`Open account menu for ${user.name || user.email}`}
-                      className="inline-flex size-7 shrink-0 items-center justify-center rounded-full outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue"
+                      className="inline-flex size-7 shrink-0 items-center justify-center rounded-full outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-white"
                     />
                   }
                 >
                   <Avatar
                     size="sm"
-                    className="border border-white/30"
+                    className="border border-line"
                   >
                     <AvatarImage
                       src={user.image || undefined}
                       alt={user.name || "Your profile"}
                     />
 
-                    <AvatarFallback className="bg-white text-[10px] font-bold text-blue">
+                    <AvatarFallback className="bg-blue text-[10px] font-bold text-white">
                       {initials}
                     </AvatarFallback>
                   </Avatar>
@@ -221,7 +221,7 @@ export default function TopHeaderBar({
               /* Unauthenticated User */
               <Link
                 href="/login"
-                className="inline-flex h-7 items-center justify-center rounded-full px-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex h-7 items-center justify-center rounded-full px-2.5 text-[13px] font-semibold text-navy transition-colors hover:bg-mist hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
               >
                 Login
               </Link>
@@ -236,7 +236,7 @@ export default function TopHeaderBar({
             aria-label={`Open cart${count ? `, ${count} ${count === 1 ? "item" : "items"}` : ", empty"}`}
             aria-haspopup="dialog"
             aria-expanded={cartOpen}
-            className="relative inline-grid size-7 shrink-0 place-items-center rounded-full text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="relative inline-grid size-7 shrink-0 place-items-center rounded-full text-navy transition-colors hover:bg-mist hover:text-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
           >
             <ShoppingBag
               size={18}
@@ -253,7 +253,7 @@ export default function TopHeaderBar({
                   duration: 0.3,
                   ease: "easeOut",
                 }}
-                className="absolute -right-1 -top-1 grid min-w-[16px] place-items-center rounded-full bg-white px-1 text-[9px] font-bold leading-4 text-blue shadow-xs"
+                className="absolute -right-1 -top-1 grid min-w-[16px] place-items-center rounded-full bg-blue px-1 text-[9px] font-bold leading-4 text-white shadow-xs"
               >
                 {count > 99 ? "99+" : count}
               </motion.span>
