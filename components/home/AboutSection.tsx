@@ -96,6 +96,23 @@ export default function AboutSection() {
             sizes="100vw"
             className="object-contain object-left-top opacity-100"
           />
+
+          {/* Multi-color paint overlay masked to the brush stroke (fades out before the ferrule/handle) */}
+          <div
+            className="pointer-events-none absolute inset-0 mix-blend-color"
+            style={{
+              background:
+                "linear-gradient(90deg, #e11d48 0%, #f97316 14%, #eab308 28%, #16a34a 44%, #0284c7 60%, #4338ca 72%, #7c3aed 80%, transparent 84%)",
+              maskImage: "url('/images/paint-brush-stroke.png')",
+              WebkitMaskImage: "url('/images/paint-brush-stroke.png')",
+              maskSize: "contain",
+              WebkitMaskSize: "contain",
+              maskPosition: "left top",
+              WebkitMaskPosition: "left top",
+              maskRepeat: "no-repeat",
+              WebkitMaskRepeat: "no-repeat",
+            }}
+          />
         </div>
       </motion.div>
 
