@@ -317,23 +317,23 @@ export default function HeroSliderContent({
                             >
                               <stop
                                 offset="0%"
-                                stopColor="#016edc"
-                                stopOpacity="0.8"
-                              />
-                              <stop
-                                offset="30%"
-                                stopColor="#016edc"
+                                stopColor="#ffffff"
                                 stopOpacity="0.45"
                               />
                               <stop
+                                offset="30%"
+                                stopColor="#ffffff"
+                                stopOpacity="0.24"
+                              />
+                              <stop
                                 offset="70%"
-                                stopColor="#9bcfff"
-                                stopOpacity="0.2"
+                                stopColor="#ffffff"
+                                stopOpacity="0.11"
                               />
                               <stop
                                 offset="100%"
-                                stopColor="#9bcfff"
-                                stopOpacity="0.08"
+                                stopColor="#ffffff"
+                                stopOpacity="0.03"
                               />
                             </linearGradient>
                           </defs>
@@ -348,18 +348,18 @@ export default function HeroSliderContent({
                             y1="120"
                             x2="0"
                             y2="20"
-                            stroke="#9bcfff"
+                            stroke="#ffffff"
                             strokeWidth="1.5"
-                            strokeOpacity="0.95"
+                            strokeOpacity="0.6"
                           />
                           <line
                             x1="240"
                             y1="120"
                             x2="0"
                             y2="220"
-                            stroke="#9bcfff"
+                            stroke="#ffffff"
                             strokeWidth="1.5"
-                            strokeOpacity="0.95"
+                            strokeOpacity="0.6"
                           />
                         </svg>
                       </motion.div>
@@ -376,13 +376,13 @@ export default function HeroSliderContent({
                         }}
                         className="relative z-30 flex items-center justify-center shrink-0"
                       >
-                        <div className="pointer-events-none absolute size-[52px] rounded-full border border-paste/30 bg-blue/10 shadow-[0_0_16px_rgba(1,110,220,0.3)]" />
+                        <div className="pointer-events-none absolute size-[52px] rounded-full border border-white/25 bg-transparent shadow-[0_0_16px_rgba(255,255,255,0.25)]" />
 
-                        <div className="relative flex size-9 items-center justify-center rounded-full border border-paste bg-navy/90 shadow-[0_0_22px_rgba(1,110,220,0.85)] backdrop-blur-md">
-                          <span className="absolute h-full w-[1.5px] bg-paste" />
-                          <span className="absolute w-full h-[1.5px] bg-paste" />
+                        <div className="relative flex size-9 items-center justify-center rounded-full border border-white/70 bg-transparent shadow-[0_0_22px_rgba(255,255,255,0.55)]">
+                          <span className="absolute h-full w-[1.5px] bg-white/70" />
+                          <span className="absolute w-full h-[1.5px] bg-white/70" />
                           <span className="relative size-2 rounded-full bg-white shadow-[0_0_8px_#ffffff]" />
-                          <span className="absolute size-full animate-ping rounded-full border border-blue opacity-50" />
+                          <span className="absolute size-full animate-ping rounded-full border border-white opacity-45" />
                         </div>
                       </motion.div>
                     </>
@@ -401,13 +401,13 @@ export default function HeroSliderContent({
                         }}
                         className="relative z-30 flex items-center justify-center shrink-0"
                       >
-                        <div className="pointer-events-none absolute size-[52px] rounded-full border border-paste/30 bg-blue/10 shadow-[0_0_16px_rgba(1,110,220,0.3)]" />
+                        <div className="pointer-events-none absolute size-[52px] rounded-full border border-white/25 bg-transparent shadow-[0_0_16px_rgba(255,255,255,0.25)]" />
 
-                        <div className="relative flex size-9 items-center justify-center rounded-full border border-paste bg-navy/90 shadow-[0_0_22px_rgba(1,110,220,0.85)] backdrop-blur-md">
-                          <span className="absolute h-full w-[1.5px] bg-paste" />
-                          <span className="absolute w-full h-[1.5px] bg-paste" />
+                        <div className="relative flex size-9 items-center justify-center rounded-full border border-white/70 bg-transparent shadow-[0_0_22px_rgba(255,255,255,0.55)]">
+                          <span className="absolute h-full w-[1.5px] bg-white/70" />
+                          <span className="absolute w-full h-[1.5px] bg-white/70" />
                           <span className="relative size-2 rounded-full bg-white shadow-[0_0_8px_#ffffff]" />
-                          <span className="absolute size-full animate-ping rounded-full border border-blue opacity-50" />
+                          <span className="absolute size-full animate-ping rounded-full border border-white opacity-45" />
                         </div>
                       </motion.div>
 
@@ -440,23 +440,23 @@ export default function HeroSliderContent({
                             >
                               <stop
                                 offset="0%"
-                                stopColor="#016edc"
-                                stopOpacity="0.8"
-                              />
-                              <stop
-                                offset="30%"
-                                stopColor="#016edc"
+                                stopColor="#ffffff"
                                 stopOpacity="0.45"
                               />
                               <stop
+                                offset="30%"
+                                stopColor="#ffffff"
+                                stopOpacity="0.24"
+                              />
+                              <stop
                                 offset="70%"
-                                stopColor="#9bcfff"
-                                stopOpacity="0.2"
+                                stopColor="#ffffff"
+                                stopOpacity="0.11"
                               />
                               <stop
                                 offset="100%"
-                                stopColor="#9bcfff"
-                                stopOpacity="0.08"
+                                stopColor="#ffffff"
+                                stopOpacity="0.03"
                               />
                             </linearGradient>
                           </defs>
@@ -471,18 +471,18 @@ export default function HeroSliderContent({
                             y1="120"
                             x2="240"
                             y2="20"
-                            stroke="#9bcfff"
+                            stroke="#ffffff"
                             strokeWidth="1.5"
-                            strokeOpacity="0.95"
+                            strokeOpacity="0.6"
                           />
                           <line
                             x1="0"
                             y1="120"
                             x2="240"
                             y2="220"
-                            stroke="#9bcfff"
+                            stroke="#ffffff"
                             strokeWidth="1.5"
-                            strokeOpacity="0.95"
+                            strokeOpacity="0.6"
                           />
                         </svg>
                       </motion.div>
