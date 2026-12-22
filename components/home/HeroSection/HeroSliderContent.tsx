@@ -142,9 +142,9 @@ export default function HeroSliderContent({
         </motion.div>
       </AnimatePresence>
 
-      {/* Subtle soft dark overlay on desktop, smooth bottom gradient on mobile for bottom-left text readability */}
+      {/* Ultra-light white overlay on desktop, minimal bottom white gradient on mobile */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#001726]/95 via-[#001726]/45 to-transparent lg:bg-navy/25"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/20 via-white/5 to-transparent lg:bg-none lg:bg-white/5"
         aria-hidden="true"
       />
 
@@ -169,7 +169,7 @@ export default function HeroSliderContent({
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: isTextRight ? -24 : 24 }}
                 transition={{ duration: 0.45, ease: EASE }}
-                className={`w-full max-w-[640px] text-left rounded-2xl border-0 lg:border border-white/10 bg-transparent lg:bg-navy/25 p-0 lg:p-6 lg:sm:p-8 lg:md:p-10 shadow-none lg:shadow-xl backdrop-blur-none lg:backdrop-blur-md ${
+                className={`w-full max-w-[640px] text-left rounded-2xl border-0 lg:border border-white/5 bg-transparent lg:bg-navy/5 p-0 lg:p-6 lg:sm:p-8 lg:md:p-10 shadow-none lg:shadow-sm backdrop-blur-none lg:backdrop-blur-xs ${
                   isTextRight ? "lg:ml-auto" : "lg:mr-auto"
                 }`}
               >
