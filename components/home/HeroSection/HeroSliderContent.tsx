@@ -4,11 +4,7 @@ import { Button } from "@/components/Button";
 import Container from "@/components/Container";
 import { EASE } from "@/components/animations/variants";
 import { ISlide } from "@/types";
-import {
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   AnimatePresence,
   motion,
@@ -40,7 +36,6 @@ export default function HeroSliderContent({
   const [slides] = useState<ISlide[]>(initialSlides);
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const reduce = useReducedMotion();
 
@@ -51,17 +46,17 @@ export default function HeroSliderContent({
     setIndex((prev) => (prev + dir + slides.length) % slides.length);
   };
 
-  // Autoplay timer with pause on hover / interaction
+  // Autoplay timer (runs continuously every 4 seconds)
   useEffect(() => {
-    if (isPaused) return;
+    if (slides.length <= 1) return;
 
     const timer = setInterval(() => {
       setDirection(1);
       setIndex((prev) => (prev + 1) % slides.length);
-    }, 5500);
+    }, 4000);
 
     return () => clearInterval(timer);
-  }, [index, isPaused, slides.length]);
+  }, [slides.length]);
 
   // Keyboard navigation (ArrowLeft / ArrowRight)
   useEffect(() => {
@@ -105,8 +100,6 @@ export default function HeroSliderContent({
     <section
       className="relative flex min-h-[500px] sm:min-h-[580px] md:min-h-[700px] lg:min-h-[820px] items-end lg:items-center overflow-hidden bg-[#001726]"
       aria-label="EnviroShield Architectural Showcase"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
@@ -583,45 +576,6 @@ export default function HeroSliderContent({
             }}
           />
         ))}
-      </div>
-
-      {/* Navigation Arrows */}
-      <div className="absolute z-[2] flex gap-2 right-4 sm:right-6 lg:right-5 bottom-3.5 sm:bottom-5 lg:bottom-10">
-        <motion.button
-          className="grid size-[36px] sm:size-[40px] lg:size-[42px] place-items-center rounded-full !border !border-white/[0.3] !text-white transition-[border-color,background] duration-200 hover:border-white"
-          aria-label="Previous slide"
-          onClick={() => go(-1)}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <ChevronLeft
-            size={18}
-            className="lg:size-5"
-            aria-hidden="true"
-          />
-        </motion.button>
-
-        <motion.button
-          className="grid size-[36px] sm:size-[40px] lg:size-[42px] place-items-center rounded-full !border !border-white/[0.3] !text-white transition-[border-color,background] duration-200 !hover:border-white"
-          aria-label="Next slide"
-          onClick={() => go(1)}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <ChevronRight
-            size={18}
-            className="lg:size-5"
-            aria-hidden="true"
-          />
-        </motion.button>
-      </div>
-
-      {/* Slide Counter */}
-      <div className="absolute z-[2] text-[12px] text-white right-24 sm:right-28 lg:right-[125px] bottom-4 sm:bottom-6 lg:bottom-10">
-        <strong className="text-[20px] sm:text-[22px] lg:text-[24px]">
-          0{index + 1}
-        </strong>{" "}
-        / 0{slides.length}
       </div>
     </section>
   );
