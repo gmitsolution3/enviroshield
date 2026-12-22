@@ -102,7 +102,7 @@ export default function AboutSection() {
             className="pointer-events-none absolute inset-0 mix-blend-color"
             style={{
               background:
-                "linear-gradient(90deg, #e11d48 0%, #f97316 14%, #eab308 28%, #16a34a 44%, #0284c7 60%, #4338ca 72%, #7c3aed 80%, transparent 84%)",
+                "linear-gradient(90deg, #7c3aed 0%, #4338ca 20%, #016edc 42%, #06b6d4 64%, #10b981 78%, transparent 84%)",
               maskImage: "url('/images/paint-brush-stroke.png')",
               WebkitMaskImage: "url('/images/paint-brush-stroke.png')",
               maskSize: "contain",
