@@ -1,27 +1,9 @@
 import type { ISlide } from "@/types";
-import type { IPublishedProduct } from "@/types/product.type";
 
-export interface IHeroSlideConfig extends Omit<ISlide, "magnifier"> {
-  magnifier?: {
-    targetPoint?: { x: number; y: number };
-    loupePosition?: { top: string; right?: string; left?: string; bottom?: string };
-    beamDirection?: "left-to-right" | "right-to-left";
-    /** Prioritized list of relevant product slugs matching this slide's visual application */
-    targetSlugs: string[];
-    /** Bulletproof fallback values if none of the target products are published in DB */
-    defaultFallback: {
-      zoomImage: string;
-      title: string;
-      spec: string;
-      productSlug: string;
-    };
-  };
-}
-
-export const BASE_HERO_SLIDES: IHeroSlideConfig[] = [
+export const BASE_HERO_SLIDES: ISlide[] = [
   {
     id: 1,
-    bg: "/images/slide-hero-1.png",
+    bg: "/images/hero-slide/slider-1.jpg",
     alt: "Commercial building roof waterproofing application",
     eyebrow: "AUSTRALIAN FORMULATION • BANGLADESH EXCELLENCE",
     heading: "An *Australian Brand*\nin Bangladesh Since 2009",
@@ -36,23 +18,14 @@ export const BASE_HERO_SLIDES: IHeroSlideConfig[] = [
     magnifier: {
       targetPoint: { x: 74, y: 58 },
       beamDirection: "left-to-right",
-      targetSlugs: [
-        "gum-shield",
-        "shieldcem-fastflex",
-        "998-silicone-weatherproof-sealant",
-      ],
-      defaultFallback: {
-        zoomImage:
-          "https://res.cloudinary.com/dknitablq/image/upload/v1794639188/enviroshield/jlry2ofqvywykhfiezjz.png",
-        title: "Gum Shield",
-        spec: "Liquid Elastomeric Waterproofing",
-        productSlug: "gum-shield",
-      },
+      zoomImage: "/images/hero-slide/slider-surface-1.jpg",
+      title: "Waterproofing Membrane Surface",
+      spec: "Elastomeric Protective Coating",
     },
   },
   {
     id: 2,
-    bg: "/images/slide-hero-2.png",
+    bg: "/images/hero-slide/slider-2.jpg",
     alt: "Industrial epoxy and polyurethane flooring application",
     eyebrow: "INDUSTRIAL PERFORMANCE • SEAMLESS RESIN SYSTEMS",
     heading: "Built to protect.\n*Engineered to last.*",
@@ -67,22 +40,14 @@ export const BASE_HERO_SLIDES: IHeroSlideConfig[] = [
     magnifier: {
       targetPoint: { x: 26, y: 68 },
       beamDirection: "right-to-left",
-      targetSlugs: [
-        "epoxy-flooring-kit",
-        "shieldcrete-pu-flooring-kit",
-      ],
-      defaultFallback: {
-        zoomImage:
-          "https://res.cloudinary.com/dknitablq/image/upload/v1794644805/enviroshield/u0pbhn2dlfhxgwy5aieo.png",
-        title: "Shieldcrete PU Flooring Kit",
-        spec: "Seamless High-Build Resinous Flooring",
-        productSlug: "shieldcrete-pu-flooring-kit",
-      },
+      zoomImage: "/images/hero-slide/slider-surface-2.jpg",
+      title: "Seamless Resinous Surface",
+      spec: "High-Build Protective Flooring",
     },
   },
   {
     id: 3,
-    bg: "/images/slide-hero-3.png",
+    bg: "/images/hero-slide/slider-3.jpg",
     alt: "Rooftop terrace protective waterproofing membrane",
     eyebrow: "MONSOON RESILIENCE • MONOLITHIC COATINGS",
     heading: "Stronger protection.\n*Smarter solutions.*",
@@ -97,76 +62,9 @@ export const BASE_HERO_SLIDES: IHeroSlideConfig[] = [
     magnifier: {
       targetPoint: { x: 72, y: 46 },
       beamDirection: "left-to-right",
-      targetSlugs: [
-        "pu-aqua-shield",
-        "weather-coat-exterior-emulsion",
-        "exterior-base-coat-high-elastic-sealer",
-      ],
-      defaultFallback: {
-        zoomImage:
-          "https://res.cloudinary.com/dknitablq/image/upload/v1794484148/enviroshield/rvrxtc4ccyb4hkrhjmie.png",
-        title: "Weather Coat Exterior Emulsion",
-        spec: "Exterior Polymer Protective Barrier",
-        productSlug: "weather-coat-exterior-emulsion",
-      },
+      zoomImage: "/images/hero-slide/slider-surface-3.jpg",
+      title: "Exterior Protective Surface",
+      spec: "Textured Weatherproof Barrier",
     },
   },
 ];
-
-/**
- * Resolves slides dynamically by checking the live published products against each
- * slide's prioritized candidate slugs. If matched, the live Cloudinary image URL,
- * active product title, and specifications are dynamically injected.
- */
-export function resolveDynamicHeroSlides(
-  publishedProducts: IPublishedProduct[] = [],
-): ISlide[] {
-  // Create quick lookup map by slug
-  const productMap = new Map<string, IPublishedProduct>();
-  for (const product of publishedProducts) {
-    if (product.slug) {
-      productMap.set(product.slug.toLowerCase().trim(), product);
-    }
-  }
-
-  return BASE_HERO_SLIDES.map((slide) => {
-    if (!slide.magnifier) {
-      return slide as ISlide;
-    }
-
-    const { targetSlugs, defaultFallback, ...restMagnifier } = slide.magnifier;
-
-    // Search for the first relevant published product in the candidate list
-    let matchedProduct: IPublishedProduct | undefined;
-    for (const slug of targetSlugs) {
-      const found = productMap.get(slug.toLowerCase().trim());
-      if (found && found.primaryImage?.url) {
-        matchedProduct = found;
-        break;
-      }
-    }
-
-    // Dynamic product resolution
-    const dynamicZoomImage =
-      matchedProduct?.primaryImage?.url || defaultFallback.zoomImage;
-    const dynamicTitle =
-      matchedProduct?.name || defaultFallback.title;
-    const dynamicSpec =
-      matchedProduct?.shortDescription ||
-      matchedProduct?.categoryId?.name ||
-      defaultFallback.spec;
-    const dynamicSlug =
-      matchedProduct?.slug || defaultFallback.productSlug;
-
-    return {
-      ...slide,
-      magnifier: {
-        ...restMagnifier,
-        zoomImage: dynamicZoomImage,
-        title: dynamicTitle,
-        spec: dynamicSpec,
-        productSlug: dynamicSlug,
-      },
-    };
-  });
-}

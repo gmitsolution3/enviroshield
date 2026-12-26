@@ -137,7 +137,7 @@ export default function HeroSliderContent({
 
       {/* Ultra-light white overlay on desktop, minimal bottom white gradient on mobile */}
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/20 via-white/5 to-transparent lg:bg-none lg:bg-white/5"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-black/5 to-transparent lg:bg-none lg:bg-black/5"
         aria-hidden="true"
       />
 
@@ -220,7 +220,13 @@ export default function HeroSliderContent({
               <AnimatePresence mode="wait">
                 <motion.div
                   key={slide.id}
-                  className="relative flex items-center"
+                  className={`relative flex items-center ${
+                    slide.id === 1
+                      ? "lg:translate-x-16 xl:translate-x-24 2xl:translate-x-28 -translate-y-4"
+                      : slide.id === 3
+                        ? "lg:translate-x-14 xl:translate-x-20 2xl:translate-x-24 translate-y-[19px]"
+                        : ""
+                  }`}
                 >
                   {isBeamRtl ? (
                     /* Right-To-Left Layout (Slide 2): Lens on Left, Beam in Center, Dot on Right */
@@ -236,56 +242,27 @@ export default function HeroSliderContent({
                         }}
                         className="group/lens relative z-20 shrink-0"
                       >
-                        <Link
-                          href={`/products/${slide.magnifier.productSlug || ""}`}
-                          className="relative block"
-                          aria-label={`View ${slide.magnifier.title} product details`}
-                        >
-                          <div className="relative size-[250px] sm:size-[290px] md:size-[330px] lg:size-[360px] overflow-hidden rounded-full border-[7px] border-white/80 bg-gradient-to-br from-navy via-[#001726] to-[#041d33] shadow-[0_24px_60px_rgba(0,18,34,0.9),0_0_40px_rgba(1,110,220,0.45)] backdrop-blur-xl transition-all duration-500 group-hover/lens:border-paste group-hover/lens:shadow-[0_30px_70px_rgba(0,18,34,0.95),0_0_60px_rgba(1,110,220,0.7)]">
-                            <div
-                              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(1,110,220,0.38)_0%,transparent_70%)]"
-                              aria-hidden="true"
-                            />
+                        <div className="relative size-[250px] sm:size-[290px] md:size-[330px] lg:size-[360px] overflow-hidden rounded-full border-[7px] border-white/80 bg-navy shadow-[0_20px_50px_rgba(0,0,0,0.35),0_0_40px_rgba(255,255,255,0.45)] backdrop-blur-xl transition-all duration-500 group-hover/lens:border-white group-hover/lens:shadow-[0_24px_60px_rgba(0,0,0,0.4),0_0_55px_rgba(255,255,255,0.65)]">
+                          {/* Magnified Surface Texture */}
+                          <Image
+                            src={slide.magnifier.zoomImage}
+                            alt={slide.magnifier.title}
+                            fill
+                            sizes="(max-width: 640px) 250px, (max-width: 1024px) 330px, 360px"
+                            priority
+                            className="object-cover transition-transform duration-700 ease-out group-hover/lens:scale-110"
+                          />
 
-                            {/* Clean Studio Product Packshot */}
-                            <Image
-                              src={slide.magnifier.zoomImage}
-                              alt={slide.magnifier.title}
-                              fill
-                              sizes="(max-width: 640px) 250px, (max-width: 1024px) 330px, 360px"
-                              priority
-                              className="object-contain p-7 sm:p-9 md:p-10 transition-transform duration-700 ease-out group-hover/lens:scale-110 drop-shadow-[0_16px_28px_rgba(0,0,0,0.75)]"
-                            />
-
-                            {/* Lighting and Sheen */}
-                            <div
-                              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent"
-                              aria-hidden="true"
-                            />
-                            <div
-                              className="pointer-events-none absolute inset-0 rounded-full shadow-inner ring-1 ring-inset ring-white/25"
-                              aria-hidden="true"
-                            />
-
-                            {/* Floating Product Badge & CTA */}
-                            <div className="pointer-events-none absolute inset-x-3 bottom-3.5 sm:bottom-4 z-30 flex flex-col items-center justify-center">
-                              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-navy/85 px-3 py-1 shadow-lg backdrop-blur-md transition-all duration-300 group-hover/lens:bg-blue group-hover/lens:border-white/50">
-                                <span className="text-[11px] font-extrabold tracking-wide text-white">
-                                  {slide.magnifier.title}
-                                </span>
-                                <ArrowUpRight
-                                  size={13}
-                                  className="text-paste transition-colors group-hover/lens:text-white"
-                                />
-                              </div>
-                              {slide.magnifier.spec && (
-                                <span className="mt-1 max-w-[85%] truncate text-center text-[9px] font-bold uppercase tracking-wider text-paste/90 drop-shadow">
-                                  {slide.magnifier.spec}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </Link>
+                          {/* Lighting and Sheen */}
+                          <div
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent"
+                            aria-hidden="true"
+                          />
+                          <div
+                            className="pointer-events-none absolute inset-0 rounded-full shadow-inner ring-1 ring-inset ring-white/25"
+                            aria-hidden="true"
+                          />
+                        </div>
                       </motion.div>
 
                       {/* 2. Expanding Light Cone from Right to Left */}
@@ -540,56 +517,27 @@ export default function HeroSliderContent({
                         }}
                         className="group/lens relative z-20 shrink-0"
                       >
-                        <Link
-                          href={`/products/${slide.magnifier.productSlug || ""}`}
-                          className="relative block"
-                          aria-label={`View ${slide.magnifier.title} product details`}
-                        >
-                          <div className="relative size-[250px] sm:size-[290px] md:size-[330px] lg:size-[360px] overflow-hidden rounded-full border-[7px] border-white/80 bg-gradient-to-br from-navy via-[#001726] to-[#041d33] shadow-[0_24px_60px_rgba(0,18,34,0.9),0_0_40px_rgba(1,110,220,0.45)] backdrop-blur-xl transition-all duration-500 group-hover/lens:border-paste group-hover/lens:shadow-[0_30px_70px_rgba(0,18,34,0.95),0_0_60px_rgba(1,110,220,0.7)]">
-                            <div
-                              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(1,110,220,0.38)_0%,transparent_70%)]"
-                              aria-hidden="true"
-                            />
+                        <div className="relative size-[250px] sm:size-[290px] md:size-[330px] lg:size-[360px] overflow-hidden rounded-full border-[7px] border-white/80 bg-navy shadow-[0_20px_50px_rgba(0,0,0,0.35),0_0_40px_rgba(255,255,255,0.45)] backdrop-blur-xl transition-all duration-500 group-hover/lens:border-white group-hover/lens:shadow-[0_24px_60px_rgba(0,0,0,0.4),0_0_55px_rgba(255,255,255,0.65)]">
+                          {/* Magnified Surface Texture */}
+                          <Image
+                            src={slide.magnifier.zoomImage}
+                            alt={slide.magnifier.title}
+                            fill
+                            sizes="(max-width: 640px) 250px, (max-width: 1024px) 330px, 360px"
+                            priority
+                            className="object-cover transition-transform duration-700 ease-out group-hover/lens:scale-110"
+                          />
 
-                            {/* Clean Studio Product Packshot */}
-                            <Image
-                              src={slide.magnifier.zoomImage}
-                              alt={slide.magnifier.title}
-                              fill
-                              sizes="(max-width: 640px) 250px, (max-width: 1024px) 330px, 360px"
-                              priority
-                              className="object-contain p-7 sm:p-9 md:p-10 transition-transform duration-700 ease-out group-hover/lens:scale-110 drop-shadow-[0_16px_28px_rgba(0,0,0,0.75)]"
-                            />
-
-                            {/* Lighting and Sheen */}
-                            <div
-                              className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent"
-                              aria-hidden="true"
-                            />
-                            <div
-                              className="pointer-events-none absolute inset-0 rounded-full shadow-inner ring-1 ring-inset ring-white/25"
-                              aria-hidden="true"
-                            />
-
-                            {/* Floating Product Badge & CTA */}
-                            <div className="pointer-events-none absolute inset-x-3 bottom-3.5 sm:bottom-4 z-30 flex flex-col items-center justify-center">
-                              <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-navy/85 px-3 py-1 shadow-lg backdrop-blur-md transition-all duration-300 group-hover/lens:bg-blue group-hover/lens:border-white/50">
-                                <span className="text-[11px] font-extrabold tracking-wide text-white">
-                                  {slide.magnifier.title}
-                                </span>
-                                <ArrowUpRight
-                                  size={13}
-                                  className="text-paste transition-colors group-hover/lens:text-white"
-                                />
-                              </div>
-                              {slide.magnifier.spec && (
-                                <span className="mt-1 max-w-[85%] truncate text-center text-[9px] font-bold uppercase tracking-wider text-paste/90 drop-shadow">
-                                  {slide.magnifier.spec}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </Link>
+                          {/* Lighting and Sheen */}
+                          <div
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent"
+                            aria-hidden="true"
+                          />
+                          <div
+                            className="pointer-events-none absolute inset-0 rounded-full shadow-inner ring-1 ring-inset ring-white/25"
+                            aria-hidden="true"
+                          />
+                        </div>
                       </motion.div>
                     </>
                   )}
