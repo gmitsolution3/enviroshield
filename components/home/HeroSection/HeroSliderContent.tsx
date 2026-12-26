@@ -21,7 +21,7 @@ interface HeroSliderContentProps {
 function renderHeadingLine(line: string) {
   return line.split(/(\*[^*]+\*)/g).map((part, i) =>
     part.length > 2 && part.startsWith("*") && part.endsWith("*") ? (
-      <span key={i} className="text-paste">
+      <span key={i} className="text-blue">
         {part.slice(1, -1)}
       </span>
     ) : (
@@ -135,12 +135,6 @@ export default function HeroSliderContent({
         </motion.div>
       </AnimatePresence>
 
-      {/* Ultra-light white overlay on desktop, minimal bottom white gradient on mobile */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-black/5 to-transparent lg:bg-none lg:bg-black/5"
-        aria-hidden="true"
-      />
-
       <Container className="relative z-10 w-full pt-16 pb-20 sm:pt-20 sm:pb-24 lg:py-[80px] lg:pb-[90px] text-white">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Text Column: Positioned on bottom-left with no dark box on mobile, glass card on desktop */}
@@ -162,17 +156,17 @@ export default function HeroSliderContent({
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: isTextRight ? -24 : 24 }}
                 transition={{ duration: 0.45, ease: EASE }}
-                className={`w-full max-w-[640px] text-left rounded-2xl border-0 lg:border border-white/5 bg-transparent lg:bg-navy/5 p-0 lg:p-6 lg:sm:p-8 lg:md:p-10 shadow-none lg:shadow-sm backdrop-blur-none lg:backdrop-blur-xs ${
+                className={`w-full max-w-[640px] text-left rounded-2xl border border-white/15 bg-white/10 lg:bg-white/5 p-5 sm:p-7 lg:p-8 lg:md:p-10 shadow-sm backdrop-blur-sm ${
                   isTextRight ? "lg:ml-auto" : "lg:mr-auto"
                 }`}
               >
                 {/* Eyebrow Label (Hidden on mobile) */}
-                <div className="hidden sm:flex mb-2 sm:mb-[20px] items-center gap-[10px] text-[11px] sm:text-[12px] font-extrabold uppercase tracking-[0.14em] text-paste drop-shadow-sm">
+                <div className="hidden sm:flex mb-2 sm:mb-[20px] items-center gap-[10px] text-[11px] sm:text-[12px] font-extrabold uppercase tracking-[0.14em] text-blue">
                   {slide.eyebrow}
                 </div>
 
                 {/* Heading */}
-                <h1 className="mb-2.5 sm:mb-5 text-[clamp(26px,6.8vw,58px)] font-extrabold leading-[1.14] sm:leading-[1.06] tracking-[-0.03em] text-white drop-shadow-md">
+                <h1 className="mb-2.5 sm:mb-5 text-[clamp(26px,6.8vw,58px)] font-extrabold leading-[1.14] sm:leading-[1.06] tracking-[-0.03em] text-navy">
                   {headingLines.map((line, i) => (
                     <span key={i}>
                       {renderHeadingLine(line)}
@@ -182,7 +176,7 @@ export default function HeroSliderContent({
                 </h1>
 
                 {/* Subtitle / Description */}
-                <p className="mb-4 sm:mb-[30px] max-w-[540px] text-[13px] sm:text-[16px] leading-[1.6] text-white/90 line-clamp-2 sm:line-clamp-none drop-shadow">
+                <p className="mb-4 sm:mb-[30px] max-w-[540px] text-[13px] sm:text-[16px] leading-[1.6] text-ink/85 line-clamp-2 sm:line-clamp-none">
                   {slide.text}
                 </p>
 
@@ -196,7 +190,7 @@ export default function HeroSliderContent({
                   </Button>
 
                   <Link
-                    className="hidden sm:inline-flex items-center gap-[7px] text-[13px] font-extrabold text-white transition-[gap,color] duration-200 hover:gap-[11px] hover:text-blue"
+                    className="hidden sm:inline-flex items-center gap-[7px] text-[13px] font-extrabold text-navy transition-[gap,color] duration-200 hover:gap-[11px] hover:text-blue"
                     href={slide.secondaryCta?.href || "/services"}
                   >
                     {slide.secondaryCta?.text ||
