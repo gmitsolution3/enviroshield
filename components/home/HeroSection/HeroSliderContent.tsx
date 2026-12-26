@@ -333,7 +333,30 @@ export default function HeroSliderContent({
                               <stop
                                 offset="100%"
                                 stopColor="#ffffff"
-                                stopOpacity="0.03"
+                                stopOpacity="0"
+                              />
+                            </linearGradient>
+                            <linearGradient
+                              id="beamEdgeRTL"
+                              x1="100%"
+                              y1="50%"
+                              x2="0%"
+                              y2="50%"
+                            >
+                              <stop
+                                offset="0%"
+                                stopColor="#ffffff"
+                                stopOpacity="0.6"
+                              />
+                              <stop
+                                offset="60%"
+                                stopColor="#ffffff"
+                                stopOpacity="0.25"
+                              />
+                              <stop
+                                offset="100%"
+                                stopColor="#ffffff"
+                                stopOpacity="0"
                               />
                             </linearGradient>
                           </defs>
@@ -348,18 +371,16 @@ export default function HeroSliderContent({
                             y1="120"
                             x2="0"
                             y2="20"
-                            stroke="#ffffff"
+                            stroke="url(#beamEdgeRTL)"
                             strokeWidth="1.5"
-                            strokeOpacity="0.6"
                           />
                           <line
                             x1="240"
                             y1="120"
                             x2="0"
                             y2="220"
-                            stroke="#ffffff"
+                            stroke="url(#beamEdgeRTL)"
                             strokeWidth="1.5"
-                            strokeOpacity="0.6"
                           />
                         </svg>
                       </motion.div>
@@ -456,7 +477,30 @@ export default function HeroSliderContent({
                               <stop
                                 offset="100%"
                                 stopColor="#ffffff"
-                                stopOpacity="0.03"
+                                stopOpacity="0"
+                              />
+                            </linearGradient>
+                            <linearGradient
+                              id="beamEdgeLTR"
+                              x1="0%"
+                              y1="50%"
+                              x2="100%"
+                              y2="50%"
+                            >
+                              <stop
+                                offset="0%"
+                                stopColor="#ffffff"
+                                stopOpacity="0.6"
+                              />
+                              <stop
+                                offset="60%"
+                                stopColor="#ffffff"
+                                stopOpacity="0.25"
+                              />
+                              <stop
+                                offset="100%"
+                                stopColor="#ffffff"
+                                stopOpacity="0"
                               />
                             </linearGradient>
                           </defs>
@@ -471,18 +515,16 @@ export default function HeroSliderContent({
                             y1="120"
                             x2="240"
                             y2="20"
-                            stroke="#ffffff"
+                            stroke="url(#beamEdgeLTR)"
                             strokeWidth="1.5"
-                            strokeOpacity="0.6"
                           />
                           <line
                             x1="0"
                             y1="120"
                             x2="240"
                             y2="220"
-                            stroke="#ffffff"
+                            stroke="url(#beamEdgeLTR)"
                             strokeWidth="1.5"
-                            strokeOpacity="0.6"
                           />
                         </svg>
                       </motion.div>
