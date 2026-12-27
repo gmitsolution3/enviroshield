@@ -2,8 +2,13 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
-const MARQUEE_TEXT = "NUMBER 1 WATERPROOFING BRAND IN BANGLADESH AND AUSTRALIA";
-const REPEAT_COUNT = 6;
+const MARQUEE_ITEMS = [
+  "NUMBER 1 WATERPROOFING BRAND SINCE 2009",
+  "AUSTRALIAN BRAND • BANGLADESH EXCELLENCE",
+  "PROVEN 7-LAYER WATERPROOFING SYSTEM",
+  "3M+ SFT COMPLETED • 500+ PROJECTS",
+  "BUILT TO PROTECT • ENGINEERED TO LAST",
+];
 
 function StarburstIcon({ className = "size-4 text-ink/50 fill-current shrink-0" }: { className?: string }) {
   return (
@@ -19,7 +24,7 @@ function StarburstIcon({ className = "size-4 text-ink/50 fill-current shrink-0" 
 
 export default function MarqueeSection() {
   const shouldReduceMotion = useReducedMotion();
-  const items = Array.from({ length: REPEAT_COUNT });
+  const sequence = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 
   return (
     <section
@@ -27,7 +32,7 @@ export default function MarqueeSection() {
       className="relative z-10 w-full overflow-hidden border-y border-line bg-mist py-2.5 sm:py-3 select-none"
     >
       {/* Accessible screen-reader text */}
-      <span className="sr-only">{MARQUEE_TEXT}</span>
+      <span className="sr-only">{MARQUEE_ITEMS.join(" — ")}</span>
 
       <div className="flex w-max" aria-hidden="true">
           <motion.div
@@ -41,34 +46,23 @@ export default function MarqueeSection() {
               x: {
                 repeat: Infinity,
                 repeatType: "loop",
-                duration: 38,
+                duration: 45,
                 ease: "linear",
               },
             }}
           >
-            {/* Sequence 1 */}
-            <div className="flex shrink-0 items-center">
-              {items.map((_, idx) => (
-                <div key={`seq1-${idx}`} className="flex shrink-0 items-center">
-                  <span className="shrink-0 text-xs sm:text-[13px] md:text-sm font-extrabold uppercase tracking-[0.14em] text-navy whitespace-nowrap">
-                    {MARQUEE_TEXT}
-                  </span>
-                  <StarburstIcon className="mx-6 sm:mx-8 size-3.5 sm:size-4 text-ink/50 fill-current shrink-0" />
-                </div>
-              ))}
-            </div>
-
-            {/* Sequence 2 (identical duplicate for continuous seamless infinite loop) */}
-            <div className="flex shrink-0 items-center">
-              {items.map((_, idx) => (
-                <div key={`seq2-${idx}`} className="flex shrink-0 items-center">
-                  <span className="shrink-0 text-xs sm:text-[13px] md:text-sm font-extrabold uppercase tracking-[0.14em] text-navy whitespace-nowrap">
-                    {MARQUEE_TEXT}
-                  </span>
-                  <StarburstIcon className="mx-6 sm:mx-8 size-3.5 sm:size-4 text-ink/50 fill-current shrink-0" />
-                </div>
-              ))}
-            </div>
+            {[0, 1].map((seqIdx) => (
+              <div key={seqIdx} className="flex shrink-0 items-center">
+                {sequence.map((text, idx) => (
+                  <div key={`seq${seqIdx}-${idx}`} className="flex shrink-0 items-center">
+                    <span className="shrink-0 text-xs sm:text-[13px] md:text-sm font-extrabold uppercase tracking-[0.14em] text-navy whitespace-nowrap">
+                      {text}
+                    </span>
+                    <StarburstIcon className="mx-6 sm:mx-8 size-3.5 sm:size-4 text-ink/50 fill-current shrink-0" />
+                  </div>
+                ))}
+              </div>
+            ))}
           </motion.div>
         </div>
     </section>

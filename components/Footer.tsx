@@ -27,6 +27,16 @@ const socials = [
   },
 ];
 
+const PHONE_NUMBERS = [
+  "+880 1613-220101",
+  "+880 1613-220101",
+];
+
+const EMAIL_ADDRESSES = [
+  "enviroshield.bd@gmail.com",
+  "enviroshield.bd@gmail.com",
+];
+
 const cols = [
   {
     title: "Explore",
@@ -153,29 +163,43 @@ export default function Footer() {
           </h4>
 
           <div className="space-y-4">
-            <a
-              href="tel:+8801613220101"
-              className="flex items-start gap-3 text-[13px] leading-[1.7] transition-colors duration-200 hover:text-white"
-            >
+            <div className="flex items-start gap-3 text-[13px] leading-[1.7]">
               <Phone
                 size={16}
-                className="mt-0.5 shrink-0 text-[#91afbd]"
+                className="mt-1 shrink-0 text-[#91afbd]"
                 aria-hidden="true"
               />
-              <span>+880 1613-220101</span>
-            </a>
+              <div className="flex flex-col space-y-1">
+                {PHONE_NUMBERS.map((phone, i) => (
+                  <a
+                    key={`phone-${i}`}
+                    href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                    className="transition-colors duration-200 hover:text-white"
+                  >
+                    {phone}
+                  </a>
+                ))}
+              </div>
+            </div>
 
-            <a
-              href="mailto:enviroshield.bd@gmail.com"
-              className="flex items-start gap-3 text-[13px] leading-[1.7] transition-colors duration-200 hover:text-white"
-            >
+            <div className="flex items-start gap-3 text-[13px] leading-[1.7]">
               <Mail
                 size={16}
-                className="mt-0.5 shrink-0 text-[#91afbd]"
+                className="mt-1 shrink-0 text-[#91afbd]"
                 aria-hidden="true"
               />
-              <span>enviroshield.bd@gmail.com</span>
-            </a>
+              <div className="flex flex-col space-y-1">
+                {EMAIL_ADDRESSES.map((email, i) => (
+                  <a
+                    key={`email-${i}`}
+                    href={`mailto:${email}`}
+                    className="transition-colors duration-200 hover:text-white"
+                  >
+                    {email}
+                  </a>
+                ))}
+              </div>
+            </div>
 
             <div className="flex items-start gap-3 text-[13px] leading-[1.7]">
               <MapPin
