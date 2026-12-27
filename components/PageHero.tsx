@@ -40,17 +40,10 @@ export default function PageHero({
         />
       </motion.div>
 
-      {/* Overlays: left-to-right for the text, bottom shade for depth */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,40,61,0.95)_0%,rgba(0,40,61,0.78)_50%,rgba(0,40,61,0.6)_100%)]"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-      />
+      {/* Subtle 15% deep-navy overlay to keep photography bright while helping white text stand out */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/70 via-transparent to-transparent"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[#001726]/15"
       />
 
       <Container className="relative z-10 pb-[55px] pt-[130px] min-[601px]:pb-[75px] min-[601px]:pt-[150px]">
