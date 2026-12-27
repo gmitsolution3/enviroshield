@@ -77,11 +77,14 @@ export function SevenLayerDiagram({
   };
 
   return (
-    <div ref={containerRef} className={`w-full overflow-hidden ${className}`}>
+    <div
+      ref={containerRef}
+      className={`w-full overflow-x-auto [scrollbar-width:thin] ${className}`}
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 920 560"
-        className="w-full h-auto block select-none"
+        className="block h-auto w-full min-w-[480px] select-none sm:min-w-0"
         role="img"
         aria-label="Enviro Supreme 7-Layer Roof Waterproofing Cross-Section Diagram"
       >
