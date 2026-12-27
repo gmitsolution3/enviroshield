@@ -1,13 +1,8 @@
 "use client";
 
 import { IService } from "@/types";
-import {
-  ArrowUpRight,
-  Briefcase,
-  ListChecks,
-  Sparkles,
-} from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, Briefcase, ListChecks } from "lucide-react";
+import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { fadeUp, viewportOnce } from "../animations/variants";
@@ -19,107 +14,110 @@ export default function ServiceCard({
   service: IService;
   index?: number;
 }) {
-  const reduce = useReducedMotion();
-
   const projectCount = service.projects?.length ?? 0;
   const stepCount = service.process?.items?.length ?? 0;
+  const cardNumber = String(index + 1).padStart(2, "0");
 
   return (
     <motion.article
-      className="group relative isolate flex h-[480px] flex-col overflow-hidden rounded-[28px] bg-navy shadow-[0_2px_8px_rgba(0,51,78,0.08)] transition-shadow duration-500 hover:shadow-[0_28px_56px_-14px_rgba(1,110,220,0.5)] md:h-[520px]"
+      className="group relative isolate flex h-[480px] flex-col justify-end overflow-hidden rounded-2xl border border-slate-200/80 bg-navy shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-md md:h-[512px]"
       variants={fadeUp}
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
-      transition={{ delay: (index % 4) * 0.1 }}
-      whileHover={reduce ? undefined : { y: -8 }}
+      transition={{ delay: (index % 4) * 0.08 }}
     >
-      {/* Image: clear, no overlay on the photo */}
-      <div className="relative min-h-[240px] flex-1 overflow-hidden bg-mist">
+      {/* Full-bleed Photo Canvas */}
+      <div className="absolute inset-0 overflow-hidden bg-mist">
         <Image
           src={service.primaryImage.url}
           alt={service.primaryImage.alt || service.name}
           fill
           sizes="(max-width: 768px) 90vw, (max-width: 1280px) 50vw, 25vw"
-          className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.07]"
+          className="object-cover"
         />
 
-        {/* Diagonal shine on hover */}
-        <span
+        {/* Subtle bottom scrim for floating panel separation */}
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-[1100ms] ease-out group-hover:translate-x-[500%] motion-reduce:hidden"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/75 via-navy/15 to-transparent"
         />
-
-        {service.isFeatured && (
-          <span className="absolute left-4 top-4 inline-flex items-center gap-[6px] rounded-full bg-white px-[12px] py-[7px] text-[12px] font-bold text-navy">
-            <Sparkles
-              size={13}
-              aria-hidden="true"
-              className="text-blue"
-            />
-            Featured
-          </span>
-        )}
-
-        <span
-          aria-hidden="true"
-          className="absolute right-4 top-4 grid size-[44px] place-items-center rounded-full bg-white text-navy transition-colors duration-300 group-hover:bg-blue group-hover:text-white"
-        >
-          <ArrowUpRight
-            size={18}
-            strokeWidth={2.25}
-            className="transition-transform duration-300 group-hover:rotate-45"
-          />
-        </span>
       </div>
 
-      {/* Info panel */}
-      <div className="shrink-0 p-6 max-[600px]:p-5">
-        <h3 className="mb-2 line-clamp-2 text-[24px] font-semibold leading-[1.15] tracking-[-0.025em] text-white">
+      {/* Top Tag */}
+      <div className="pointer-events-none relative z-10 mb-auto flex items-center justify-between p-4">
+        {service.isFeatured ? (
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/95 px-3 py-1 text-xs font-medium text-navy shadow-xs backdrop-blur-sm">
+            <span className="size-1.5 rounded-full bg-blue" aria-hidden="true" />
+            Featured
+          </span>
+        ) : (
+          <span className="inline-flex items-center rounded-full border border-white/20 bg-navy/75 px-2.5 py-1 text-xs font-medium tabular-nums text-white backdrop-blur-sm">
+            {cardNumber}
+          </span>
+        )}
+      </div>
+
+      {/* Floating Architectural Spec Panel */}
+      <div className="relative z-10 mx-3 mb-3 overflow-hidden rounded-xl border border-slate-200/80 bg-white/95 p-5 shadow-sm backdrop-blur-md transition-colors duration-200 group-hover:bg-white">
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <span className="text-xs font-medium tabular-nums text-blue">
+            System {cardNumber}
+          </span>
+
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-navy transition-colors duration-200 group-hover:text-blue">
+            Explore
+            <ArrowUpRight
+              size={15}
+              strokeWidth={1.5}
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </span>
+        </div>
+
+        <h3 className="mb-2 line-clamp-2 text-[20px] font-semibold leading-snug tracking-[-0.02em] text-navy transition-colors duration-200 group-hover:text-blue">
           {service.name}
         </h3>
 
-        <p className="mb-4 line-clamp-2 text-[14px] leading-[1.6] text-white/70">
+        <p className="mb-3 line-clamp-2 text-[13px] leading-relaxed text-slate-600">
           {service.description}
         </p>
 
-        <div className="flex items-center justify-between gap-3 border-t border-white/15 pt-4">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-white/75">
+        {(stepCount > 0 || projectCount > 0) && (
+          <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 text-xs font-medium tabular-nums text-slate-600">
             {stepCount > 0 && (
-              <span className="inline-flex items-center gap-[6px]">
+              <span className="inline-flex items-center gap-2 rounded-lg bg-slate-100/80 px-2.5 py-1">
                 <ListChecks
-                  size={14}
+                  size={15}
+                  strokeWidth={1.5}
                   aria-hidden="true"
-                  className="text-paste"
+                  className="text-slate-400"
                 />
                 {stepCount}-step process
               </span>
             )}
 
             {projectCount > 0 && (
-              <span className="inline-flex items-center gap-[6px]">
+              <span className="inline-flex items-center gap-2 rounded-lg bg-slate-100/80 px-2.5 py-1">
                 <Briefcase
-                  size={14}
+                  size={15}
+                  strokeWidth={1.5}
                   aria-hidden="true"
-                  className="text-paste"
+                  className="text-slate-400"
                 />
-                {projectCount}{" "}
-                {projectCount === 1 ? "project" : "projects"}
+                {projectCount} {projectCount === 1 ? "project" : "projects"}
               </span>
             )}
           </div>
-
-          <span className="shrink-0 text-[13px] font-bold text-white transition-colors duration-300 group-hover:text-paste">
-            Learn more
-          </span>
-        </div>
+        )}
       </div>
 
       {/* Whole-card link */}
       <Link
         href={`/services/${service.slug}`}
         aria-label={`Learn more about ${service.name}`}
-        className="absolute inset-0 z-20 rounded-[28px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+        className="absolute inset-0 z-20 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
       />
     </motion.article>
   );
