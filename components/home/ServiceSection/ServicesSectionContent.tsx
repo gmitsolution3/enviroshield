@@ -227,7 +227,7 @@ export default function ServicesSectionContent({
     <section
       ref={sectionRef}
       aria-labelledby="services-heading"
-      className="relative overflow-hidden bg-[#f8fafc] py-[88px] lg:py-[112px]"
+      className="relative overflow-x-clip bg-[#f8fafc] py-[88px] lg:py-[112px]"
     >
       {/* Subtle architectural dot grid texture */}
       <div
@@ -350,35 +350,37 @@ export default function ServicesSectionContent({
 
         {displayItems.length > 0 ? (
           <>
-            {/* Track Arrow Navigation Controls */}
-            {displayItems.length > 1 && (
-              <div className="mb-3 flex items-center justify-between px-1 sm:px-2">
-                <span className="rounded-full border border-slate-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-navy/75 shadow-xs backdrop-blur-sm">
-                  Featured Services ({displayItems.length})
-                </span>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={handlePrev}
-                    aria-label="Previous service"
-                    className="flex size-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-navy shadow-sm transition-all duration-200 hover:border-blue hover:bg-slate-50 hover:text-blue active:scale-95"
-                  >
-                    <ChevronLeft size={18} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    aria-label="Next service"
-                    className="flex size-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-navy shadow-sm transition-all duration-200 hover:border-blue hover:bg-slate-50 hover:text-blue active:scale-95"
-                  >
-                    <ChevronRight size={18} />
-                  </button>
+            {/* Sticky Navigator (Track Controls + Service Tabs) on Laptop & Desktop */}
+            <div className="mb-8 lg:sticky lg:top-[90px] lg:z-20">
+              {/* Track Arrow Navigation Controls */}
+              {displayItems.length > 1 && (
+                <div className="mb-3 flex items-center justify-between px-1 sm:px-2">
+                  <span className="rounded-full border border-slate-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-navy/75 shadow-xs backdrop-blur-sm">
+                    Featured Services ({displayItems.length})
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handlePrev}
+                      aria-label="Previous service"
+                      className="flex size-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-navy shadow-sm transition-all duration-200 hover:border-blue hover:bg-slate-50 hover:text-blue active:scale-95"
+                    >
+                      <ChevronLeft size={18} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      aria-label="Next service"
+                      className="flex size-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-navy shadow-sm transition-all duration-200 hover:border-blue hover:bg-slate-50 hover:text-blue active:scale-95"
+                    >
+                      <ChevronRight size={18} />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* Horizontal Track of Service Tabs */}
-            <div className="mb-8">
+              {/* Horizontal Track of Service Tabs */}
+              <div>
               <div
                 ref={tabsTrackRef}
                 role="tablist"
@@ -438,6 +440,7 @@ export default function ServicesSectionContent({
                     </button>
                   );
                 })}
+              </div>
               </div>
             </div>
 
