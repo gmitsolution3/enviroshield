@@ -40,14 +40,14 @@ export default function PageHero({
         />
       </motion.div>
 
-      {/* Subtle 15% deep-navy overlay to keep photography bright while helping white text stand out */}
+      {/* Minimal bottom fade where text sits so the rest of the banner stays bright */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[#001726]/15"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#001726]/20 via-transparent to-transparent"
       />
 
-      <Container className="relative z-10 pb-[55px] pt-[130px] min-[601px]:pb-[75px] min-[601px]:pt-[150px]">
-        <div className="max-w-[920px]">
+      <Container className="relative z-10 pb-[45px] pt-[120px] min-[601px]:pb-[65px] min-[601px]:pt-[140px]">
+        <div className="max-w-[820px] rounded-2xl border border-white/15 bg-navy/10 p-6 shadow-sm backdrop-blur-sm sm:p-8">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
