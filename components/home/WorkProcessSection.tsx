@@ -80,7 +80,7 @@ export default function WorkProcessSection() {
   // Concept 1: Scroll-driven layer unmasking
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start 80%", "center 35%"],
+    offset: ["start 85%", "center 65%"],
   });
 
   // Smooth unmasking of the 7-layer diagram from left to right as the user scrolls
