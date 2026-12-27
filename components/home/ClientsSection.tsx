@@ -528,7 +528,7 @@ export default function ClientsSection() {
           >
             {/* ── Desktop / tablet: cluster · fixed centre · cluster ── */}
             <div
-              className="mt-12 hidden md:block lg:mt-14 lg:-mx-8 xl:-mx-20 md:[--hw:68px] lg:[--hw:98px] xl:[--hw:118px]"
+              className="mt-12 hidden md:block lg:mt-14 lg:-mx-8 xl:-mx-20 md:[--hw:62px] min-[901px]:[--hw:74px] lg:[--hw:90px] xl:[--hw:114px]"
               style={GEOMETRY_VARS}
             >
               <StaggerContainer className="flex items-center justify-center gap-[calc(var(--hw)*0.4)]">
@@ -540,7 +540,7 @@ export default function ClientsSection() {
 
             {/* ── Mobile: centre on top, then the honeycomb ── */}
             <div
-              className="mt-10 flex flex-col items-center gap-8 md:hidden [--hw:92px] max-[400px]:[--hw:80px]"
+              className="mt-10 flex flex-col items-center gap-8 md:hidden [--hw:92px] max-[400px]:[--hw:74px]"
               style={GEOMETRY_VARS}
             >
               <StaggerContainer className="flex flex-col items-center gap-8">

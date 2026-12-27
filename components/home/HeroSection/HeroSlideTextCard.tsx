@@ -52,7 +52,7 @@ export default function HeroSlideTextCard({
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: isTextRight ? -24 : 24 }}
           transition={{ duration: 0.45, ease: EASE }}
-          className={`w-full max-w-[640px] text-left rounded-2xl border border-white/15 bg-navy/10 p-5 sm:p-7 lg:p-8 lg:md:p-10 shadow-md backdrop-blur-sm ${
+          className={`w-full max-w-[640px] text-left rounded-2xl border border-white/15 bg-navy/10 p-5 sm:p-6 lg:p-6 xl:p-7 2xl:p-10 shadow-md backdrop-blur-sm ${
             isTextRight ? "lg:ml-auto" : "lg:mr-auto"
           }`}
         >
@@ -62,7 +62,7 @@ export default function HeroSlideTextCard({
           </div>
 
           {/* Heading */}
-          <h1 className="mb-2.5 sm:mb-5 text-[clamp(26px,6.8vw,58px)] font-extrabold leading-[1.14] sm:leading-[1.06] tracking-[-0.03em] text-white">
+          <h1 className="mb-2.5 sm:mb-4 2xl:mb-5 text-[clamp(26px,5.2vw,46px)] 2xl:text-[58px] font-extrabold leading-[1.14] sm:leading-[1.06] tracking-[-0.03em] text-white">
             {headingLines.map((line, i) => (
               <span key={i}>
                 {renderHeadingLine(line)}
@@ -72,7 +72,7 @@ export default function HeroSlideTextCard({
           </h1>
 
           {/* Subtitle / Description */}
-          <p className="mb-4 sm:mb-[30px] max-w-[540px] text-[13px] sm:text-[16px] leading-[1.6] text-white/95 line-clamp-2 sm:line-clamp-none [text-shadow:0_1px_6px_rgba(0,0,0,0.75)]">
+          <p className="mb-4 sm:mb-5 xl:mb-6 2xl:mb-[30px] max-w-[540px] text-[13px] sm:text-[15px] 2xl:text-[16px] leading-[1.6] text-white/95 line-clamp-2 sm:line-clamp-none [text-shadow:0_1px_6px_rgba(0,0,0,0.75)]">
             {slide.text}
           </p>
 

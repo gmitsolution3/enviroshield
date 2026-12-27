@@ -218,7 +218,7 @@ export default async function BlogPage({
 
                   <StaggerContainer
                     key={`blog-grid-page-${currentPage}`}
-                    className={`grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-[25px] max-[600px]:gap-10 ${
+                    className={`grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-[25px] max-[600px]:gap-10 ${
                       featured ? "" : "mt-11"
                     }`}
                   >

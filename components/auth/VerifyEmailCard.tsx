@@ -76,7 +76,7 @@ export function VerifyEmailCard({ email, callbackUrl }: VerifyEmailCardProps) {
         {email ? (
           <>
             We sent a verification link to{" "}
-            <strong className="font-bold text-navy">{email}</strong>.
+            <strong className="break-all font-bold text-navy">{email}</strong>.
           </>
         ) : (
           "We sent a verification link to your email address."

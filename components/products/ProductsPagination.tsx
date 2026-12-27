@@ -89,7 +89,7 @@ export default function ProductsPagination({
   return (
     <nav
       aria-label="Products pagination"
-      className="mt-14 flex items-center justify-center gap-3"
+      className="mt-14 flex flex-wrap items-center justify-center gap-3"
     >
       {currentPage > 1 ? (
         <Link
@@ -112,7 +112,7 @@ export default function ProductsPagination({
         </span>
       )}
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         {pageNumbers.map((item, index) => {
           if (item === "gap") {
             return (

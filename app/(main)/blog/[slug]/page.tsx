@@ -565,7 +565,7 @@ export default async function ArticlePage({
               </Link>
             </div>
 
-            <StaggerContainer className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-[25px]">
+            <StaggerContainer className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-[25px]">
               {related.map((item, index) => (
                 <StaggerItem key={item._id} className="h-full">
                   <BlogCard post={item} index={index} />

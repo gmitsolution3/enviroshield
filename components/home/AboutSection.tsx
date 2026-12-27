@@ -76,7 +76,7 @@ export default function AboutSection() {
     <section
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative overflow-hidden py-[112px] max-[900px]:py-20 max-[600px]:py-16"
+      className="relative overflow-hidden py-16 md:py-20 2xl:py-[112px]"
     >
       {/* Scroll-Driven Paint Brush Stroke (Option 2: unmasks smoothly left-to-right with scroll) */}
       <motion.div
@@ -84,10 +84,10 @@ export default function AboutSection() {
           clipPath: activeClipPath,
           WebkitClipPath: activeClipPath,
         }}
-        className="pointer-events-none absolute -top-6 sm:-top-10 md:-top-14 left-0 w-full h-[260px] sm:h-[320px] md:h-[380px] lg:h-[420px] overflow-hidden z-0 select-none will-change-transform"
+        className="pointer-events-none absolute top-0 md:-top-2 lg:top-0 2xl:-top-14 left-0 w-full h-[260px] sm:h-[320px] md:h-[360px] lg:h-[380px] xl:h-[410px] 2xl:h-[420px] overflow-hidden z-0 select-none will-change-transform"
         aria-hidden="true"
       >
-        <div className="relative w-full h-full min-w-[900px] lg:min-w-[1200px]">
+        <div className="relative w-full h-full min-w-[900px] min-[901px]:min-w-[1100px] xl:min-w-[1300px]">
           <Image
             src="/images/paint-brush-stroke.png"
             alt="Paint brush stroke"
@@ -116,7 +116,7 @@ export default function AboutSection() {
         </div>
       </motion.div>
 
-      <Container className="relative z-10 grid grid-cols-2 items-center gap-16 max-[900px]:grid-cols-1 max-[900px]:gap-[50px]">
+      <Container className="relative z-10 grid grid-cols-2 items-center gap-10 xl:gap-12 2xl:gap-16 max-[900px]:grid-cols-1 max-[900px]:gap-[50px]">
         {/* ---------- Left: image collage ---------- */}
         <Reveal dir="image">
           <div className="flex flex-col gap-4 max-[900px]:mx-auto max-[900px]:w-full max-[900px]:max-w-[580px]">
@@ -199,13 +199,13 @@ export default function AboutSection() {
           <SectionHeader
             eyebrow="ABOUT ENVIRO SHIELD"
             title="Protecting structures. Extending life."
-            eyebrowClassName="text-blue min-[901px]:text-white min-[901px]:drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]"
+            eyebrowClassName="text-blue min-[901px]:text-navy 2xl:text-white 2xl:drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]"
             titleClassName="text-navy min-[901px]:text-white min-[901px]:drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
             text="Founded in Australia in 2009, EnviroShield Pvt. Ltd. is a trusted company in waterproofing, flooring, and protective coating solutions. Operating in Bangladesh since 2017 with in-house construction chemical manufacturing and imported raw materials from the UK, Germany, Australia, and China, we deliver durable, high-performance solutions for residential, commercial, and industrial projects."
             headingId="about-heading"
           />
 
-          <StaggerContainer className="mb-[30px] grid grid-cols-2 gap-x-[22px] gap-y-[15px] max-[600px]:grid-cols-1 max-[600px]:gap-3">
+          <StaggerContainer className="mb-[30px] grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-[22px] sm:gap-y-[15px] min-[901px]:grid-cols-1 xl:grid-cols-2">
             {[
               "Australian Brand Founded in 2009",
               "Operating in Bangladesh Since 2017",
@@ -229,7 +229,7 @@ export default function AboutSection() {
             ))}
           </StaggerContainer>
 
-          <div className="mb-7 grid grid-cols-4 gap-4 border-t border-line pt-6 max-[768px]:grid-cols-2 max-[600px]:gap-4">
+          <div className="mb-7 grid grid-cols-2 gap-4 border-t border-line pt-6 xl:grid-cols-4">
             <div>
               <strong className="block text-[32px] font-extrabold tracking-[-0.04em] text-navy max-[600px]:text-[26px]">
                 <AnimatedCounter value={3} suffix="M+" />

@@ -50,7 +50,7 @@ export function TestimonialCarousel({
   return (
     <div className="relative">
       {/* Glass card with a defined edge */}
-      <div className="relative overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-white/80 via-white/55 to-white/30 px-[50px] pb-[34px] pt-[44px] ring-1 ring-navy/[0.07] backdrop-blur-2xl backdrop-saturate-200 shadow-[0_24px_56px_-14px_rgba(0,51,78,0.22),_inset_0_1px_2px_0_rgba(255,255,255,1)] max-[600px]:px-[25px] max-[600px]:pb-[26px] max-[600px]:pt-[34px]">
+      <div className="relative overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-white/80 via-white/55 to-white/30 px-6 pb-[26px] pt-[34px] ring-1 ring-navy/[0.07] backdrop-blur-2xl backdrop-saturate-200 shadow-[0_24px_56px_-14px_rgba(0,51,78,0.22),_inset_0_1px_2px_0_rgba(255,255,255,1)] sm:px-8 lg:px-[50px] lg:pb-[34px] lg:pt-[44px]">
         {/* Soft sheen */}
         <div className="pointer-events-none absolute -left-[50%] -top-[50%] h-[200%] w-[200%] bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.7)_0%,transparent_50%)] opacity-80" />
 

@@ -273,7 +273,7 @@ export default function WorkProcessSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.25 }}
-                className="mb-3 flex items-center justify-between rounded-xl border border-blue/20 bg-white/95 px-4 py-2.5 shadow-md backdrop-blur-md"
+                className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-blue/20 bg-white/95 px-4 py-2.5 shadow-md backdrop-blur-md"
               >
                 <div className="flex items-center gap-2.5">
                   <span className="flex size-7 items-center justify-center rounded-lg bg-blue text-xs font-black text-white">
@@ -357,7 +357,7 @@ export default function WorkProcessSection() {
                 opacity: reduce ? 1 : badgesOpacity,
                 y: reduce ? 0 : badgesY,
               }}
-              className="mt-4 grid grid-cols-3 gap-2.5 max-[500px]:grid-cols-1"
+              className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3 min-[901px]:grid-cols-1 xl:grid-cols-3"
             >
               <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white p-2.5 shadow-sm transition-all hover:border-blue/30 hover:shadow-md">
                 <ShieldCheck size={18} className="shrink-0 text-blue" />

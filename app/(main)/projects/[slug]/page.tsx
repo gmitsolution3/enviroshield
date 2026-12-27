@@ -329,7 +329,7 @@ export default async function ProjectDetailPage({
         aria-labelledby="project-overview-heading"
         className="py-[112px] max-[900px]:py-20 max-[600px]:py-16"
       >
-        <Container className="grid grid-cols-2 items-center gap-[80px] max-[900px]:grid-cols-1 max-[900px]:gap-[50px]">
+        <Container className="grid grid-cols-2 items-center gap-10 lg:gap-14 xl:gap-[80px] max-[900px]:grid-cols-1 max-[900px]:gap-[50px]">
           <Reveal dir="image">
             <figure>
               <div className="relative h-[600px] overflow-hidden rounded-[16px] max-[600px]:h-[340px]">
@@ -609,7 +609,7 @@ export default async function ProjectDetailPage({
               </Link>
             </div>
 
-            <StaggerContainer className="grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-5">
+            <StaggerContainer className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-5">
               {related.map((item) => (
                 <StaggerItem key={item._id} className="h-[440px]">
                   <ProjectCard project={item} />

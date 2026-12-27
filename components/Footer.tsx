@@ -150,6 +150,7 @@ export default function Footer() {
 
         {/* Contact */}
         <motion.div
+          className="col-span-2 min-[901px]:col-span-1"
           variants={reduce ? undefined : fadeUp}
           initial={reduce ? false : "hidden"}
           whileInView="visible"
@@ -188,12 +189,12 @@ export default function Footer() {
                 className="mt-1 shrink-0 text-[#91afbd]"
                 aria-hidden="true"
               />
-              <div className="flex flex-col space-y-1">
+              <div className="flex min-w-0 flex-col space-y-1">
                 {EMAIL_ADDRESSES.map((email, i) => (
                   <a
                     key={`email-${i}`}
                     href={`mailto:${email}`}
-                    className="transition-colors duration-200 hover:text-white"
+                    className="break-all transition-colors duration-200 hover:text-white"
                   >
                     {email}
                   </a>

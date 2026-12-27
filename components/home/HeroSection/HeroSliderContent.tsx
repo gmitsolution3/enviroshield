@@ -74,7 +74,7 @@ export default function HeroSliderContent({
 
   return (
     <section
-      className="relative flex min-h-[500px] sm:min-h-[580px] md:min-h-[700px] lg:min-h-[820px] items-end lg:items-center overflow-hidden bg-[#001726]"
+      className="relative flex min-h-[500px] sm:min-h-[580px] md:min-h-[640px] lg:min-h-[min(calc(100svh-124px),820px)] items-end lg:items-center overflow-hidden bg-[#001726]"
       aria-label="EnviroShield Architectural Showcase"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -86,7 +86,7 @@ export default function HeroSliderContent({
         reduce={reduce}
       />
 
-      <Container className="relative z-10 w-full pt-16 pb-20 sm:pt-20 sm:pb-24 lg:py-[80px] lg:pb-[90px] text-white">
+      <Container className="relative z-10 w-full pt-16 pb-20 sm:pt-20 sm:pb-24 lg:py-12 xl:py-16 2xl:py-[80px] 2xl:pb-[90px] text-white">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <HeroSlideTextCard
             slide={slide}

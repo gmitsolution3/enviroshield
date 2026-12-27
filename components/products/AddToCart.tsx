@@ -120,7 +120,7 @@ export default function AddToCart({ product, selectedVariant, stock }: Props) {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-stretch gap-3">
+      <div className="flex items-stretch gap-3 max-[380px]:flex-col">
         <div
           role="group"
           aria-label="Quantity"

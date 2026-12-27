@@ -44,7 +44,7 @@ export default function ServicesPagination({
   return (
     <nav
       aria-label="Services pagination"
-      className="mt-14 flex items-center justify-center gap-3"
+      className="mt-14 flex flex-wrap items-center justify-center gap-3"
     >
       {currentPage > 1 ? (
         <Link
@@ -67,7 +67,7 @@ export default function ServicesPagination({
         </span>
       )}
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         {Array.from({ length: totalPages }, (_, index) => {
           const page = index + 1;
           const isCurrent = page === currentPage;

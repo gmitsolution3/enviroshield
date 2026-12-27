@@ -19,7 +19,7 @@ export default function ContactSection({
       className="bg-deep py-[105px] max-[600px]:py-[70px]"
       id="contact"
     >
-      <Container className="grid grid-cols-[0.85fr_1.15fr] items-start gap-[95px] max-[900px]:grid-cols-1 max-[900px]:gap-[50px]">
+      <Container className="grid grid-cols-[0.85fr_1.15fr] items-start gap-10 lg:gap-14 xl:gap-[95px] max-[900px]:grid-cols-1 max-[900px]:gap-[50px]">
         <div className="text-white">
           <motion.div
             variants={reduce ? undefined : fadeUp}

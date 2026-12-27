@@ -353,7 +353,7 @@ export default function ServicesSectionContent({
             {/* Track Arrow Navigation Controls */}
             {displayItems.length > 1 && (
               <div className="mb-3 flex items-center justify-between px-1 sm:px-2">
-                <span className="text-xs font-semibold text-slate-400">
+                <span className="rounded-full border border-slate-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-navy/75 shadow-xs backdrop-blur-sm">
                   Featured Services ({displayItems.length})
                 </span>
                 <div className="flex items-center gap-2">
@@ -443,7 +443,7 @@ export default function ServicesSectionContent({
 
             {/* Main Architectural Showcase Card */}
             {activeSolution && (
-              <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-6 shadow-xl shadow-slate-200/50 sm:p-9 lg:p-12">
+              <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-5 shadow-xl shadow-slate-200/50 sm:p-7 lg:p-8 2xl:p-12">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeSolution.id}
@@ -451,7 +451,7 @@ export default function ServicesSectionContent({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -16 }}
                     transition={{ duration: 0.35, ease: EASE }}
-                    className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
+                    className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10 2xl:gap-14"
                   >
                     {/* Left Column: Solution Narrative & Technical Grid */}
                     <div className="lg:col-span-6 xl:col-span-7">
@@ -468,7 +468,7 @@ export default function ServicesSectionContent({
                       </div>
 
                       {/* Main Heading */}
-                      <h3 className="text-2xl font-extrabold tracking-tight text-navy sm:text-3xl lg:text-[38px] lg:leading-[1.12]">
+                      <h3 className="text-2xl font-extrabold tracking-tight text-navy sm:text-3xl 2xl:text-[38px] 2xl:leading-[1.12]">
                         {activeSolution.title}
                       </h3>
 
@@ -553,7 +553,7 @@ export default function ServicesSectionContent({
                         </div>
 
                         {/* Bottom Surface Badge */}
-                        <div className="absolute bottom-4 left-4 z-10">
+                        <div className="absolute bottom-4 left-4 z-10 max-w-[calc(100%-32px)] sm:max-w-[55%]">
                           <span className="text-[10px] font-extrabold tracking-widest text-paste uppercase">
                             Field Execution
                           </span>
@@ -563,7 +563,7 @@ export default function ServicesSectionContent({
                         </div>
 
                         {/* Signature Texture Inspection Loupe Badge */}
-                        <div className="absolute bottom-4 right-4 z-10 flex items-center gap-2.5 rounded-2xl border border-white/30 bg-white/95 p-2 shadow-2xl backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
+                        <div className="hidden sm:flex absolute bottom-4 right-4 z-10 items-center gap-2.5 rounded-2xl border border-white/30 bg-white/95 p-2 shadow-2xl backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
                           <div className="relative size-12 shrink-0 overflow-hidden rounded-xl border border-paste/60 shadow-inner">
                             <Image
                               src={activeSolution.textureImage}

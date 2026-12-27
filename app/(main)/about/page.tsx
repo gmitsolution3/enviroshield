@@ -299,7 +299,7 @@ export default function AboutPage() {
           className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue/[0.04] blur-3xl"
         />
 
-        <Container className="grid grid-cols-2 items-center gap-[80px] max-[900px]:grid-cols-1 max-[900px]:gap-[50px]">
+        <Container className="grid grid-cols-2 items-center gap-10 lg:gap-14 xl:gap-[80px] max-[900px]:grid-cols-1 max-[900px]:gap-[50px]">
           <Reveal dir="image">
             <div className="flex flex-col gap-4">
               {/* Full-width 16:9 Team Photo (who-we-are-2.png) - Preserves all 5 team members without cropping or downsampling */}
@@ -783,7 +783,7 @@ export default function AboutPage() {
         className="relative overflow-hidden bg-soft py-[112px] max-[900px]:py-20 max-[600px]:py-16"
       >
         <DottedBackground />
-        <Container className="grid grid-cols-2 items-center gap-[70px] max-[900px]:grid-cols-1 max-[900px]:gap-[50px]">
+        <Container className="grid grid-cols-2 items-center gap-10 lg:gap-14 xl:gap-[70px] max-[900px]:grid-cols-1 max-[900px]:gap-[50px]">
           <Reveal dir="up">
             <div>
               <div className="mb-[22px] flex items-center gap-[10px] text-[11px] font-extrabold uppercase tracking-[0.15em] text-blue">

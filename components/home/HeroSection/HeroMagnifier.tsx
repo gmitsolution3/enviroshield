@@ -11,8 +11,8 @@ interface HeroMagnifierProps {
 }
 
 const SLIDE_OFFSET_CLASS: Record<number, string> = {
-  1: "lg:translate-x-16 xl:translate-x-24 2xl:translate-x-28 -translate-y-4",
-  3: "lg:translate-x-14 xl:translate-x-20 2xl:translate-x-24 translate-y-[19px]",
+  1: "2xl:translate-x-24 -translate-y-4",
+  3: "2xl:translate-x-20 translate-y-[19px]",
 };
 
 function MagnifierTargetDot() {
@@ -56,7 +56,7 @@ function MagnifierBeam({ isRtl }: { isRtl: boolean }) {
       }`}
     >
       <svg
-        className="h-[190px] sm:h-[220px] lg:h-[250px] xl:h-[280px] w-24 sm:w-32 md:w-40 lg:w-48 xl:w-56 overflow-visible"
+        className="h-[190px] sm:h-[210px] lg:h-[210px] xl:h-[230px] 2xl:h-[280px] w-24 sm:w-28 md:w-32 lg:w-28 xl:w-36 2xl:w-56 overflow-visible"
         viewBox="0 0 240 240"
         preserveAspectRatio="none"
         fill="none"
@@ -115,7 +115,7 @@ function MagnifierLens({
       transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
       className="group/lens relative z-20 shrink-0"
     >
-      <div className="relative size-[250px] sm:size-[290px] md:size-[330px] lg:size-[360px] overflow-hidden rounded-full border-[7px] border-white/80 bg-navy shadow-[0_20px_50px_rgba(0,0,0,0.35),0_0_40px_rgba(255,255,255,0.45)] backdrop-blur-xl transition-all duration-500 group-hover/lens:border-white group-hover/lens:shadow-[0_24px_60px_rgba(0,0,0,0.4),0_0_55px_rgba(255,255,255,0.65)]">
+      <div className="relative size-[250px] sm:size-[270px] md:size-[290px] lg:size-[260px] xl:size-[295px] 2xl:size-[360px] overflow-hidden rounded-full border-[6px] 2xl:border-[7px] border-white/80 bg-navy shadow-[0_20px_50px_rgba(0,0,0,0.35),0_0_40px_rgba(255,255,255,0.45)] backdrop-blur-xl transition-all duration-500 group-hover/lens:border-white group-hover/lens:shadow-[0_24px_60px_rgba(0,0,0,0.4),0_0_55px_rgba(255,255,255,0.65)]">
         {/* Magnified Surface Texture */}
         <Image
           src={magnifier.zoomImage}

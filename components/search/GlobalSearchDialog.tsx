@@ -197,7 +197,7 @@ export default function GlobalSearchDialog({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search products, services, projects, articles..."
-            className="flex-1 bg-transparent text-base font-medium text-navy placeholder:text-ink/40 focus:outline-none"
+            className="w-full min-w-0 flex-1 bg-transparent text-base font-medium text-navy placeholder:text-ink/40 focus:outline-none"
           />
 
           {loading ? (
@@ -430,7 +430,7 @@ export default function GlobalSearchDialog({
         </div>
 
         {/* Footer info */}
-        <div className="flex items-center justify-between border-t border-line bg-mist/40 px-4 py-2.5 text-[11px] text-ink/50 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-mist/40 px-4 py-2.5 text-[11px] text-ink/50 sm:px-5">
           <div className="flex items-center gap-3">
             <span>
               <kbd className="rounded border border-line bg-white px-1.5 py-0.5 text-[10px] font-semibold">

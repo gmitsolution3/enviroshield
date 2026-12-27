@@ -322,7 +322,7 @@ export default async function ServiceDetailPage({
         aria-labelledby="service-overview-heading"
         className="py-[112px] max-[900px]:py-20 max-[600px]:py-16"
       >
-        <Container className="grid grid-cols-2 items-center gap-[80px] max-[900px]:grid-cols-1 max-[900px]:gap-[50px]">
+        <Container className="grid grid-cols-2 items-center gap-10 lg:gap-14 xl:gap-[80px] max-[900px]:grid-cols-1 max-[900px]:gap-[50px]">
           <Reveal dir="image">
             <figure>
               <div className="relative h-[520px] overflow-hidden rounded-[16px] max-[600px]:h-[340px]">

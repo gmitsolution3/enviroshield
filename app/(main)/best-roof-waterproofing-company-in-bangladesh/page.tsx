@@ -14,6 +14,7 @@ import ArticleCallout from "@/components/article/ArticleCallout";
 import ArticleConversionSection from "@/components/article/ArticleConversionSection";
 import ArticleHero from "@/components/article/ArticleHero";
 import ArticleSidebar from "@/components/article/ArticleSidebar";
+import ArticleTableOfContents from "@/components/article/ArticleTableOfContents";
 import MultilayerWaterproofingDiagram from "@/components/article/MultilayerWaterproofingDiagram";
 import WaterproofingCostCalculator from "@/components/article/WaterproofingCostCalculator";
 import WaterproofingFaqAccordion from "@/components/article/WaterproofingFaqAccordion";
@@ -326,6 +327,11 @@ export default function BestRoofWaterproofingCompanyPage() {
       <section className="bg-white py-12 lg:py-16">
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Mobile / Tablet Table of Contents above the article */}
+            <div className="lg:hidden">
+              <ArticleTableOfContents items={tocItems} />
+            </div>
+
             {/* Main Editorial Column */}
             <article className="lg:col-span-8 min-w-0">
               {/* Introduction Section */}
@@ -1406,7 +1412,7 @@ export default function BestRoofWaterproofingCompanyPage() {
             {/* Sidebar Column */}
             <div className="lg:col-span-4">
               <div className="sticky top-28 space-y-6">
-                <ArticleSidebar tocItems={tocItems} />
+                <ArticleSidebar tocItems={tocItems} hideMobileToc />
               </div>
             </div>
           </div>

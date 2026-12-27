@@ -212,7 +212,7 @@ export default function CartDrawer({
                               <Trash2 size={15} aria-hidden="true" />
                             </button>
                           </div>
-                          <div className="mt-3 flex items-center justify-between gap-3">
+                          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                             <div className="inline-flex h-9 items-center overflow-hidden rounded-full border border-line">
                               <button
                                 type="button"

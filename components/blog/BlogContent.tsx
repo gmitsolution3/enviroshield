@@ -273,7 +273,9 @@ export default function BlogContent({ content }: BlogContentProps) {
         [&_pre_code]:text-white
 
         [&_table]:my-8
+        [&_table]:block
         [&_table]:w-full
+        [&_table]:overflow-x-auto
         [&_table]:border-collapse
 
         [&_th]:border

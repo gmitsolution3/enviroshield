@@ -12,13 +12,17 @@ import ArticleTableOfContents, { type TocItem } from "./ArticleTableOfContents";
 
 export default function ArticleSidebar({
   tocItems,
+  hideMobileToc = false,
 }: {
   tocItems: TocItem[];
+  hideMobileToc?: boolean;
 }) {
   return (
     <aside className="space-y-6">
       {/* Table of Contents */}
-      <ArticleTableOfContents items={tocItems} />
+      <div className={hideMobileToc ? "hidden lg:block" : undefined}>
+        <ArticleTableOfContents items={tocItems} />
+      </div>
 
       {/* Direct Contact & Consultation Card */}
       <div className="rounded-2xl border border-line bg-gradient-to-br from-navy to-[#012d45] p-5 text-white shadow-sm">

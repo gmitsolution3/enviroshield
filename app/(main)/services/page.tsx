@@ -199,7 +199,7 @@ export default async function ServicesPage({
             <>
               <StaggerContainer
                 key={`services-grid-page-${page}`}
-                className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-[22px]"
+                className="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-[22px]"
               >
                 {services.map((service, index) => (
                   <StaggerItem key={service._id}>
