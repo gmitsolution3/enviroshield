@@ -62,20 +62,52 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    q: "Do you offer free quotes?",
-    a: "Yes. Every project begins with a no-obligation conversation and a clear, itemised quote.",
+    q: "What is the best roof waterproofing solution in Bangladesh?",
+    a: "For flat concrete roofs, a multi-layer liquid membrane system works best in Bangladesh's heavy monsoon and summer heat. EnviroShield's 7 Layer Waterproofing combines a penetrating primer, levelling coats, a high-elastic membrane and solar-reflective PU top coats. It seals leaks and reduces roof heat at the same time.",
   },
   {
-    q: "How long does a typical project take?",
-    a: "It depends on the scope, but most residential rooms take one to three days. We will always give you a realistic timeline up front.",
+    q: "How much does roof waterproofing cost per square foot in Dhaka?",
+    a: "The cost depends on the roof's condition, size, cracks and the system you choose. Small roofs and roofs needing major repair cost more per square foot. We visit the site, inspect the roof and give a written quotation with the exact rate, so you pay only for what your roof needs.",
   },
   {
-    q: "Do you work with businesses?",
-    a: "We do — we regularly deliver commercial painting and wall finishing for offices, hospitality and retail spaces.",
+    q: "Is 7 layer waterproofing a good alternative to traditional jolchhad (lime terracing)?",
+    a: "Yes. Traditional jolchhad adds heavy load to the slab, cracks over time and is hard to repair. Our 7 layer system is lightweight, flexible and seamless, so it moves with the building without cracking. It also reflects sunlight, keeping the top floor cooler.",
   },
   {
-    q: "What kind of paints do you use?",
-    a: "We favour premium, low-odour, hard-wearing finishes, and we are happy to recommend the right product for your space.",
+    q: "How long does the 7 layer waterproofing take to complete?",
+    a: "A typical residential roof takes about 7 days. Each layer needs its own curing time before the next is applied, and we never rush this step. Proper curing is what makes the system last.",
+  },
+  {
+    q: "Do you provide a warranty on waterproofing work?",
+    a: "Yes. EnviroShield provides a written warranty on our waterproofing work, with the period stated on your quotation. Our team also visits for any issue within the warranty period.",
+  },
+  {
+    q: "Can you fix a roof that is already leaking during the rainy season?",
+    a: "Yes. We first find the source of the leak, then repair cracks and weak joints before applying the waterproofing. For active leaks in slabs, basements or tanks, we can use injection pressure grouting to stop water even while it is flowing.",
+  },
+  {
+    q: "Does roof waterproofing also reduce heat inside the house?",
+    a: "Yes. The top coats of our system use highly solar-reflective PU AquaShield, which reflects a large part of the sun's heat. Many clients notice a cooler top floor and lower fan and AC use after the work.",
+  },
+  {
+    q: "How do I know if my building needs waterproofing?",
+    a: "Common signs are damp patches or stains on the ceiling, peeling paint, bubbling plaster, fungus or mould smell, cracks on the roof surface and water collecting after rain. If you see any of these, book an inspection before the damage spreads to the steel inside the concrete.",
+  },
+  {
+    q: "Do you waterproof bathrooms, basements and water tanks too?",
+    a: "Yes. Besides roofs, we waterproof bathrooms, kitchens, balconies, basements, underground and overhead water tanks, swimming pools and lift pits. We choose the right system for each, such as cementitious, PU or injection grouting.",
+  },
+  {
+    q: "Which areas do you serve?",
+    a: "We work across Bangladesh, including Dhaka, Savar, Gazipur, Narayanganj, Chattogram, Cumilla and Rajshahi. Contact us with your location and we will arrange a site visit.",
+  },
+  {
+    q: "Is the waterproofing safe for water tanks and the environment?",
+    a: "For drinking water tanks, we use cement-based waterproofing that is safe once fully cured. Our roof coatings are water-based and low in VOCs, so there is no strong smell or harm to your family during application.",
+  },
+  {
+    q: "How can I book a site inspection?",
+    a: "Call or WhatsApp us at 01613-220101, or fill in our online form. Our engineer will visit, inspect the problem and give you a clear written quotation.",
   },
 ];
 
