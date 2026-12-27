@@ -19,6 +19,7 @@ import {
 
 import type {
   IContact,
+  TContactAreaUnit,
   TContactProjectTimeline,
   TContactProjectType,
   TContactSource,
@@ -84,6 +85,16 @@ const timelineLabels: Record<TContactProjectTimeline, string> = {
   "3-6-months": "3–6 Months",
   "6-plus-months": "6+ Months",
   "not-decided": "Not Decided",
+};
+
+const areaUnitLabels: Record<TContactAreaUnit, string> = {
+  sqft: "SFT (Square Feet)",
+  rft: "RFT (Running Feet)",
+  nos: "Nos / Point",
+  cft: "CFT (Cubic Feet)",
+  ls: "Lump Sum (LS)",
+  sqm: "SQM (Square Meter)",
+  rmt: "RMT (Running Meter)",
 };
 
 export default function ViewContactModal({
@@ -331,7 +342,10 @@ export default function ViewContactModal({
                   value={
                     contact.projectAreaSize
                       ? `${contact.projectAreaSize.toLocaleString()} ${
-                          contact.projectAreaUnit || ""
+                          contact.projectAreaUnit
+                            ? areaUnitLabels[contact.projectAreaUnit] ||
+                              contact.projectAreaUnit
+                            : ""
                         }`
                       : "Not provided"
                   }
@@ -398,10 +412,6 @@ export default function ViewContactModal({
                         )}
 
                         <span>{contact.projectLocation.city}</span>
-
-                        <span className="text-slate-300">•</span>
-
-                        <span>{contact.projectLocation.country}</span>
                       </div>
                     </div>
                   </div>

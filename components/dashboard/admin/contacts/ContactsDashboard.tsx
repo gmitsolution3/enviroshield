@@ -309,9 +309,13 @@ export default function ContactsDashboard() {
                 <>
                   <span className="h-1 w-1 rounded-full bg-slate-300" />
 
-                  <span>
-                    {contact.projectLocation.city},{" "}
-                    {contact.projectLocation.country}
+                  <span className="truncate max-w-[220px]">
+                    {[
+                      contact.projectLocation.address,
+                      contact.projectLocation.city,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
                   </span>
                 </>
               )}
@@ -361,7 +365,11 @@ export default function ContactsDashboard() {
             {contact.projectAreaSize ? (
               <div className="font-semibold text-slate-700">
                 {contact.projectAreaSize.toLocaleString()}{" "}
-                {contact.projectAreaUnit || ""}
+                {contact.projectAreaUnit === "sqft"
+                  ? "SFT"
+                  : contact.projectAreaUnit === "nos"
+                    ? "Nos / Point"
+                    : contact.projectAreaUnit?.toUpperCase() || ""}
               </div>
             ) : (
               <span className="text-sm text-slate-400">—</span>

@@ -35,13 +35,19 @@ export type TContactProjectTimeline =
   | "6-plus-months"
   | "not-decided";
 
-export type TContactAreaUnit = "sqft" | "sqm";
+export type TContactAreaUnit =
+  | "sqft"
+  | "rft"
+  | "nos"
+  | "cft"
+  | "ls"
+  | "sqm"
+  | "rmt";
 
 export interface IContactProjectLocation {
   address?: string;
   area?: string;
   city: string;
-  country: string;
 }
 
 export interface IContact {
