@@ -4,10 +4,9 @@ import { motion, useReducedMotion } from "motion/react";
 
 const MARQUEE_ITEMS = [
   "NUMBER 1 WATERPROOFING BRAND SINCE 2009",
-  "AUSTRALIAN BRAND • BANGLADESH EXCELLENCE",
-  "PROVEN 7-LAYER WATERPROOFING SYSTEM",
-  "3M+ SFT COMPLETED • 500+ PROJECTS",
-  "BUILT TO PROTECT • ENGINEERED TO LAST",
+  "It's business to protect your structure",
+  "Protecting structure, Extending life",
+  "Shielding structure, Securing Future",
 ];
 
 function StarburstIcon({ className = "size-4 text-ink/50 fill-current shrink-0" }: { className?: string }) {
