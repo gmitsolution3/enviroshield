@@ -24,8 +24,12 @@ export interface SevenLayerDiagramProps {
   activeStep: number;
   /** When true, highlights activeStep and shows the animated leader line + product modal */
   isInspecting?: boolean;
-  /** Fired when a user clicks or hovers a coating stage inside the SVG */
+  /** Fired when a user hovers a coating stage inside the SVG */
+  onHoverStep?: (stepIndex: number) => void;
+  /** Fired when a user clicks a coating stage inside the SVG */
   onSelectStep?: (stepIndex: number) => void;
+  /** Fired when the cursor enters the floating product modal */
+  onModalEnter?: () => void;
   /** Product data mapped to each of the 4 coating stages */
   stageProducts?: StageProductCard[];
   /** Optional wrapper classes */
@@ -81,7 +85,9 @@ const CALLOUT_GEOMETRY: Record<number, CalloutGeometry> = {
 export function SevenLayerDiagram({
   activeStep,
   isInspecting = false,
+  onHoverStep,
   onSelectStep,
+  onModalEnter,
   stageProducts = [],
   className = "",
 }: SevenLayerDiagramProps) {
@@ -137,7 +143,7 @@ export function SevenLayerDiagram({
           : "none",
       },
       onClick: () => onSelectStep?.(stageIndex),
-      onMouseEnter: () => onSelectStep?.(stageIndex),
+      onMouseEnter: () => (onHoverStep ?? onSelectStep)?.(stageIndex),
     };
   };
 
@@ -308,9 +314,9 @@ export function SevenLayerDiagram({
               opacity={0.45}
             />
             <text
-              x={140}
+              x={130}
               y={346}
-              textAnchor="middle"
+              textAnchor="end"
               fontSize={10.5}
               fontWeight={600}
               fill="#334155"
@@ -318,9 +324,9 @@ export function SevenLayerDiagram({
               After Grinding &amp; Cleaning
             </text>
             <text
-              x={140}
+              x={130}
               y={360}
-              textAnchor="middle"
+              textAnchor="end"
               fontSize={10.5}
               fontWeight={600}
               fill="#334155"
@@ -836,6 +842,7 @@ export function SevenLayerDiagram({
               delay: prefersReducedMotion ? 0 : 0.1,
               ease: [0.22, 1, 0.36, 1],
             }}
+            onMouseEnter={onModalEnter}
             style={activeCallout.modalStyle}
             className="absolute z-20 w-[235px] -translate-y-1/2 sm:w-[270px] md:w-[290px]"
           >

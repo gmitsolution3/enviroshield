@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
+import { MousePointerClick } from "lucide-react";
 import Container from "../Container";
 import DottedBackground from "../DottedBackground";
 import { Reveal } from "../Reveal";
@@ -17,6 +18,64 @@ export default function WorkProcessSectionContent({
 }: WorkProcessSectionContentProps) {
   const [activeStep, setActiveStep] = useState<number>(0);
   const [isInspecting, setIsInspecting] = useState<boolean>(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const switchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelTimers = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    if (switchTimerRef.current) {
+      clearTimeout(switchTimerRef.current);
+      switchTimerRef.current = null;
+    }
+  };
+
+  const cancelSwitch = () => {
+    if (switchTimerRef.current) {
+      clearTimeout(switchTimerRef.current);
+      switchTimerRef.current = null;
+    }
+  };
+
+  const scheduleClose = () => {
+    cancelTimers();
+    closeTimerRef.current = setTimeout(() => {
+      setIsInspecting(false);
+    }, 180);
+  };
+
+  const handleHoverStep = (idx: number) => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+
+    if (!isInspecting) {
+      setActiveStep(idx);
+      setIsInspecting(true);
+      return;
+    }
+
+    if (idx === activeStep) {
+      cancelSwitch();
+      return;
+    }
+
+    // Brief hover-intent delay when already inspecting so moving toward the open modal doesn't accidentally switch layers
+    cancelSwitch();
+    switchTimerRef.current = setTimeout(() => {
+      setActiveStep(idx);
+      setIsInspecting(true);
+    }, 260);
+  };
+
+  const handleSelectStep = (idx: number) => {
+    cancelTimers();
+    setActiveStep(idx);
+    setIsInspecting(true);
+  };
 
   return (
     <section
@@ -53,20 +112,29 @@ export default function WorkProcessSectionContent({
         {/* Full-Width Floating Architectural Canvas (size locked) */}
         <Reveal dir="image" delay={0.15}>
           <div
-            onMouseLeave={() => setIsInspecting(false)}
+            onMouseEnter={() => {
+              if (closeTimerRef.current) {
+                clearTimeout(closeTimerRef.current);
+                closeTimerRef.current = null;
+              }
+            }}
+            onMouseLeave={scheduleClose}
             className="relative mx-auto w-full overflow-hidden rounded-[24px] border border-line/90 bg-white p-4 shadow-[0_24px_64px_-24px_rgba(0,51,78,0.12)] sm:p-8 lg:p-10"
           >
-            {/* Subtle top-right specification badge */}
-            <div className="mb-2 flex items-center justify-end gap-2 sm:mb-0">
-              {isInspecting && (
-                <button
-                  type="button"
-                  onClick={() => setIsInspecting(false)}
-                  className="rounded-full border border-line bg-mist/60 px-3 py-1 text-[11px] font-medium text-navy transition-colors hover:bg-mist"
-                >
-                  Show all layers
-                </button>
-              )}
+            {/* Subtle top bar: instruction on left, specification badge on right */}
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-1">
+              <span className="inline-flex items-center gap-2 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-navy/65 sm:text-[14px]">
+                <MousePointerClick
+                  size={15}
+                  className="shrink-0 text-navy/60"
+                  aria-hidden="true"
+                />
+                <span>
+                  Hover or tap any coating layer to preview its product &amp;
+                  click the card for full specs
+                </span>
+              </span>
+
               <span className="inline-flex items-center gap-2 rounded-full border border-line bg-mist/50 px-3 py-1 text-[11px] font-semibold text-navy">
                 <span className="size-1.5 rounded-full bg-blue" />
                 Australian Specification
@@ -77,9 +145,14 @@ export default function WorkProcessSectionContent({
               activeStep={activeStep}
               isInspecting={isInspecting}
               stageProducts={stageProducts}
-              onSelectStep={(idx) => {
-                setActiveStep(idx);
-                setIsInspecting(true);
+              onHoverStep={handleHoverStep}
+              onSelectStep={handleSelectStep}
+              onModalEnter={() => {
+                if (closeTimerRef.current) {
+                  clearTimeout(closeTimerRef.current);
+                  closeTimerRef.current = null;
+                }
+                cancelSwitch();
               }}
             />
           </div>

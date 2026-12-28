@@ -38,19 +38,25 @@ const STAGE_DEFINITIONS = [
     fallbackDescription:
       "Solar-reflective, UV-stable, and anti-algae polyurethane topcoat for a cooler, watertight rooftop finish.",
     dft: "200–250 µm DFT",
-    matchers: ["pu aquashield", "pu-aquashield", "aquashield"],
+    matchers: ["pu aqua shield", "pu-aqua-shield", "pu aquashield"],
   },
 ];
+
+function normalizeKey(value: string): string {
+  return value.toLowerCase().replace(/[\s-]+/g, "");
+}
 
 function findMatchingProduct(
   products: IPublishedProduct[],
   matchers: string[],
 ): IPublishedProduct | undefined {
   for (const matcher of matchers) {
+    const normalizedMatcher = normalizeKey(matcher);
     const found = products.find((p) => {
-      const name = p.name.toLowerCase();
-      const slug = p.slug.toLowerCase();
-      return name.includes(matcher) || slug.includes(matcher);
+      return (
+        normalizeKey(p.name).includes(normalizedMatcher) ||
+        normalizeKey(p.slug).includes(normalizedMatcher)
+      );
     });
     if (found) return found;
   }
