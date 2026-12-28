@@ -1,83 +1,87 @@
-"use client";
+import { getPublishedProducts } from "@/lib/api/products";
+import type { IPublishedProduct } from "@/types";
+import type { StageProductCard } from "./SevenLayerDiagram";
+import WorkProcessSectionContent from "./WorkProcessSectionContent";
 
-import { useState } from "react";
-import Image from "next/image";
-import Container from "../Container";
-import DottedBackground from "../DottedBackground";
-import { Reveal } from "../Reveal";
-import { SectionHeader } from "../SectionHeader";
-import { SevenLayerDiagram } from "./SevenLayerDiagram";
+const STAGE_DEFINITIONS = [
+  {
+    stageIndex: 0,
+    layerLabel: "Layer 1 • Primer",
+    fallbackName: "LatexShield",
+    fallbackDescription:
+      "Waterproof concrete primer that penetrates pores, improves adhesion, and builds the first moisture barrier.",
+    dft: "150–200 µm DFT",
+    matchers: ["latexshield", "latex shield", "latex-shield"],
+  },
+  {
+    stageIndex: 1,
+    layerLabel: "Layers 2–3 • Levelling",
+    fallbackName: "BondShield",
+    fallbackDescription:
+      "Structural levelling coat blended with 5% LatexShield to fill pores, seal hairline cracks, and smooth the slab.",
+    dft: "2,000–2,500 µm DFT",
+    matchers: ["bondshield", "bond shield", "bond-shield"],
+  },
+  {
+    stageIndex: 2,
+    layerLabel: "Layers 4–5 • Membrane",
+    fallbackName: "GumShield",
+    fallbackDescription:
+      "200% high-elasticity elastomeric membrane that bridges roof cracks and flexes with thermal slab movement.",
+    dft: "200–300 µm DFT",
+    matchers: ["gumshield", "gum shield", "gum-shield", "aquashield base"],
+  },
+  {
+    stageIndex: 3,
+    layerLabel: "Layers 6–7 • Top Coat",
+    fallbackName: "PU AquaShield",
+    fallbackDescription:
+      "Solar-reflective, UV-stable, and anti-algae polyurethane topcoat for a cooler, watertight rooftop finish.",
+    dft: "200–250 µm DFT",
+    matchers: ["pu aquashield", "pu-aquashield", "aquashield"],
+  },
+];
 
-export default function WorkProcessSection() {
-  const [activeStep, setActiveStep] = useState<number>(0);
-  const [isInspecting, setIsInspecting] = useState<boolean>(false);
+function findMatchingProduct(
+  products: IPublishedProduct[],
+  matchers: string[],
+): IPublishedProduct | undefined {
+  for (const matcher of matchers) {
+    const found = products.find((p) => {
+      const name = p.name.toLowerCase();
+      const slug = p.slug.toLowerCase();
+      return name.includes(matcher) || slug.includes(matcher);
+    });
+    if (found) return found;
+  }
+  return undefined;
+}
 
-  return (
-    <section
-      aria-labelledby="process-heading"
-      className="relative overflow-hidden bg-mist py-16 md:py-20 lg:py-28"
-    >
-      <DottedBackground />
+export default async function WorkProcessSection() {
+  let products: IPublishedProduct[] = [];
 
-      {/* Subtle architectural paint roller accent */}
-      <div
-        className="pointer-events-none absolute -top-8 -left-10 z-0 w-[200px] origin-top-left max-[900px]:w-[150px] max-[600px]:w-[104px]"
-        aria-hidden="true"
-      >
-        <Image
-          src="/images/roller-paint-green.png"
-          alt=""
-          width={400}
-          height={400}
-          className="h-auto w-full object-contain opacity-65"
-        />
-      </div>
+  try {
+    const result = await getPublishedProducts({ page: 1, limit: 100 });
+    products = result.data;
+  } catch (error) {
+    console.error("Failed to load specialty stage products:", error);
+  }
 
-      <Container className="relative z-10 flex flex-col gap-10">
-        {/* Top Header */}
-        <Reveal dir="up">
-          <SectionHeader
-            eyebrow="OUR SPECIALTY"
-            title="Seven Layer Rooftop Waterproofing"
-            align="center"
-            headingId="process-heading"
-          />
-        </Reveal>
+  const stageProducts: StageProductCard[] = STAGE_DEFINITIONS.map((stage) => {
+    const matched = findMatchingProduct(products, stage.matchers);
+    return {
+      stageIndex: stage.stageIndex,
+      layerLabel: stage.layerLabel,
+      name: matched?.name ?? stage.fallbackName,
+      shortDescription:
+        matched?.shortDescription?.trim() || stage.fallbackDescription,
+      dft: stage.dft,
+      href: matched?.slug
+        ? `/products/${matched.slug}`
+        : `/products?search=${encodeURIComponent(stage.fallbackName)}`,
+      imageUrl: matched?.primaryImage?.url,
+    };
+  });
 
-        {/* Full-Width Floating Architectural Canvas (size locked) */}
-        <Reveal dir="image" delay={0.15}>
-          <div
-            onMouseLeave={() => setIsInspecting(false)}
-            className="relative mx-auto w-full overflow-hidden rounded-[24px] border border-line/90 bg-white p-4 shadow-[0_24px_64px_-24px_rgba(0,51,78,0.12)] sm:p-8 lg:p-10"
-          >
-            {/* Subtle top-right specification badge */}
-            <div className="mb-2 flex items-center justify-end gap-2 sm:mb-0">
-              {isInspecting && (
-                <button
-                  type="button"
-                  onClick={() => setIsInspecting(false)}
-                  className="rounded-full border border-line bg-mist/60 px-3 py-1 text-[11px] font-medium text-navy transition-colors hover:bg-mist"
-                >
-                  Show all layers
-                </button>
-              )}
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-mist/50 px-3 py-1 text-[11px] font-semibold text-navy">
-                <span className="size-1.5 rounded-full bg-blue" />
-                Australian Specification
-              </span>
-            </div>
-
-            <SevenLayerDiagram
-              activeStep={activeStep}
-              isInspecting={isInspecting}
-              onSelectStep={(idx) => {
-                setActiveStep(idx);
-                setIsInspecting(true);
-              }}
-            />
-          </div>
-        </Reveal>
-      </Container>
-    </section>
-  );
+  return <WorkProcessSectionContent stageProducts={stageProducts} />;
 }
