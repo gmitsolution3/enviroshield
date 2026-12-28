@@ -33,8 +33,8 @@ const PHONE_NUMBERS = [
 ];
 
 const EMAIL_ADDRESSES = [
-  "enviroshield.bd@gmail.com",
-  "enviroshield.bd@gmail.com",
+  "enviroshieldbd@gmail.com",
+  "support@enviroshieldbd.com",
 ];
 
 const cols = [

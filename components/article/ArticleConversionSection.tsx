@@ -81,8 +81,8 @@ export default function ArticleConversionSection() {
           <div className="mt-6 border-t border-white/10 pt-4 text-xs text-slate-300 space-y-1.5">
             <div className="flex items-center gap-2">
               <Mail className="h-3.5 w-3.5 text-paste shrink-0" aria-hidden="true" />
-              <a href="mailto:enviroshield.bd@gmail.com" className="hover:underline">
-                enviroshield.bd@gmail.com
+              <a href="mailto:info@enviroshieldbd.com" className="hover:underline">
+                info@enviroshieldbd.com
               </a>
             </div>
             <div className="flex items-start gap-2">

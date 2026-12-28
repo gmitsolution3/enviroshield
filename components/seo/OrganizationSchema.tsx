@@ -25,7 +25,7 @@ export default function OrganizationSchema() {
         description:
           "Waterproofing, industrial flooring, and protective construction solutions provider in Bangladesh.",
         telephone: "+880 1613-220101",
-        email: "enviroshield.bd@gmail.com",
+        email: "info@enviroshieldbd.com",
         address: {
           "@type": "PostalAddress",
           streetAddress:

@@ -93,8 +93,8 @@ export default function ContactSection({
               {
                 icon: <Mail aria-hidden="true" />,
                 b: "Email us",
-                t: "enviroshield.bd@gmail.com",
-                href: "mailto:enviroshield.bd@gmail.com",
+                t: "info@enviroshieldbd.com",
+                href: "mailto:info@enviroshieldbd.com",
               },
             ].map((item, i) => (
               <motion.div

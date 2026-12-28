@@ -1,0 +1,94 @@
+import {
+  Reveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/animations/reveal";
+import Container from "@/components/Container";
+import DottedBackground from "@/components/DottedBackground";
+import { SectionHeader } from "@/components/SectionHeader";
+import {
+  Award,
+  Building2,
+  Globe,
+  Layers,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+
+const reasons = [
+  {
+    icon: Globe,
+    title: "Imported High-Grade Raw Materials",
+    text: "Directly imported from the UK, Germany, Australia, and China, ensuring chemical durability that stands up to Bangladesh's climate.",
+  },
+  {
+    icon: Layers,
+    title: "Proven 7-Layer Waterproofing System",
+    text: "Our proprietary Enviro Supreme seven-layer method provides a seamless, monolithic 3mm–4mm elastomeric barrier.",
+  },
+  {
+    icon: Award,
+    title: "17+ Years of Industry Experience",
+    text: "Established in Australia in 2009 and operating in Bangladesh since 2017 with decades of combined engineering expertise.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Strong After-Sales Support",
+    text: "Full technical site inspections, comprehensive warranty compliance, and dedicated client follow-up across all projects.",
+  },
+  {
+    icon: Building2,
+    title: "Trusted Across All Sectors",
+    text: "Successfully completed over 3+ Million SFT for residential homes, commercial towers, and heavy industrial complexes.",
+  },
+  {
+    icon: Users,
+    title: "Certified Engineers & Skilled Applicators",
+    text: "Over 20 qualified engineers and 130 trained applicators equipped with modern sprayers, grinders, and testing equipment.",
+  },
+];
+
+export default function WhyEnviroShieldSection() {
+  return (
+    <section
+      aria-labelledby="why-enviroshield-heading"
+      className="relative overflow-hidden bg-soft py-[112px] max-[900px]:py-20 max-[600px]:py-16"
+    >
+      <DottedBackground />
+      <Container>
+        <Reveal dir="up">
+          <SectionHeader
+            eyebrow="WHY CHOOSE ENVIROSHIELD"
+            title="Engineered precision. Proven long-term protection."
+            text="We combine imported raw materials, local in-house chemical manufacturing, and Australian certified application standards to safeguard buildings across Bangladesh."
+            headingId="why-enviroshield-heading"
+          />
+        </Reveal>
+
+        <StaggerContainer className="mt-12 grid grid-cols-3 gap-6 max-[1000px]:grid-cols-2 max-[600px]:grid-cols-1">
+          {reasons.map((reason) => {
+            const Icon = reason.icon;
+
+            return (
+              <StaggerItem key={reason.title}>
+                <div className="group relative h-full rounded-[20px] bg-white p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:bg-navy hover:shadow-2xl">
+                  <span className="mb-6 grid size-13 place-items-center rounded-[14px] bg-blue text-white shadow-sm transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-paste group-hover:text-navy">
+                    <Icon size={24} aria-hidden="true" strokeWidth={2.2} />
+                  </span>
+
+                  <h3 className="mb-3 text-[19px] font-bold leading-[1.3] text-navy transition-colors duration-300 group-hover:text-white">
+                    {reason.title}
+                  </h3>
+
+                  <p className="text-[14px] leading-[1.7] text-ink transition-colors duration-300 group-hover:text-white/75">
+                    {reason.text}
+                  </p>
+                </div>
+              </StaggerItem>
+            );
+          })}
+        </StaggerContainer>
+      </Container>
+    </section>
+  );
+}

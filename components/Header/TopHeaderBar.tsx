@@ -70,11 +70,11 @@ export default function TopHeaderBar({
         <div className="flex h-full items-center gap-3 min-[1150px]:gap-5">
           <span className="flex items-center gap-3 min-[1150px]:gap-6">
             <a
-              href="mailto:enviroshield.bd@gmail.com"
+              href="mailto:info@enviroshieldbd.com"
               className="hidden lg:flex items-center gap-[7px] text-ink/75 transition-colors hover:text-blue"
             >
               <Mail size={15} className="text-blue" aria-hidden="true" />
-              enviroshield.bd@gmail.com
+              info@enviroshieldbd.com
             </a>
 
             <a

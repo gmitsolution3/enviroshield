@@ -146,10 +146,10 @@ export default function PrivacyPolicyPage() {
                 <p>
                   <strong>Email:</strong>{" "}
                   <a
-                    href="mailto:enviroshield.bd@gmail.com"
+                    href="mailto:info@enviroshieldbd.com"
                     className="font-semibold text-blue underline hover:text-navy"
                   >
-                    enviroshield.bd@gmail.com
+                    info@enviroshieldbd.com
                   </a>
                 </p>
                 <p>
