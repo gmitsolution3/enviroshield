@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { fadeUp, viewportOnce } from "./animations/variants";
 
 interface ISectionHeaderProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   text?: string;
   align?: "left" | "center";
@@ -44,16 +44,18 @@ export function SectionHeader({
       whileInView="visible"
       viewport={viewportOnce}
     >
-      <div
-        className={cn(
-          "mb-[22px] flex items-center gap-[10px] text-[11px] font-extrabold uppercase tracking-[0.15em]",
-          align === "center" && "justify-center",
-          light ? "text-paste" : "text-blue",
-          eyebrowClassName,
-        )}
-      >
-        {eyebrow}
-      </div>
+      {eyebrow && (
+        <div
+          className={cn(
+            "mb-[22px] flex items-center gap-[10px] text-[11px] font-extrabold uppercase tracking-[0.15em]",
+            align === "center" && "justify-center",
+            light ? "text-paste" : "text-blue",
+            eyebrowClassName,
+          )}
+        >
+          {eyebrow}
+        </div>
+      )}
 
       <Heading
         id={headingId}

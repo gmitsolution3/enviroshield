@@ -9,32 +9,26 @@ import DottedBackground from "@/components/DottedBackground";
 import ContactSection from "@/components/home/ContactSection";
 import PageHero from "@/components/PageHero";
 import { SectionHeader } from "@/components/SectionHeader";
-import { images } from "@/lib/data/content";
+import { siteUrl } from "@/lib/site-url";
 import {
   Award,
   Building2,
   Check,
-  CheckCircle2,
   Compass,
-  Droplets,
   Eye,
   Globe,
   GraduationCap,
   HandHeart,
   Layers,
   Leaf,
-  Paintbrush,
   ShieldCheck,
   Sparkles,
-  Sun,
   Target,
   Users,
-  ArrowRight,
 } from "lucide-react";
-import Image from "next/image";
 import type { Metadata } from "next";
 import { Fredoka } from "next/font/google";
-import { siteUrl } from "@/lib/site-url";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title:
@@ -118,10 +112,30 @@ const leaders = [
 ];
 
 const stats = [
-  { value: 3, suffix: "M+", label: "Million SFT Completed", desc: "Across Residential, Commercial & Industrial Projects" },
-  { value: 130, suffix: "+", label: "Skilled Applicators", desc: "Trained in Surface Prep & Spray Application" },
-  { value: 20, suffix: "+", label: "Certified Engineers", desc: "Civil & Chemical Material Specialists" },
-  { value: 17, suffix: "+", label: "Years Experience", desc: "Australian Standards Established in 2009" },
+  {
+    value: 3,
+    suffix: "M+",
+    label: "Million SFT Completed",
+    desc: "Across Residential, Commercial & Industrial Projects",
+  },
+  {
+    value: 130,
+    suffix: "+",
+    label: "Skilled Applicators",
+    desc: "Trained in Surface Prep & Spray Application",
+  },
+  {
+    value: 20,
+    suffix: "+",
+    label: "Certified Engineers",
+    desc: "Civil & Chemical Material Specialists",
+  },
+  {
+    value: 17,
+    suffix: "+",
+    label: "Years Experience",
+    desc: "Australian Standards Established in 2009",
+  },
 ];
 
 const reasons = [
@@ -154,59 +168,6 @@ const reasons = [
     icon: Users,
     title: "Certified Engineers & Skilled Applicators",
     text: "Over 20 qualified engineers and 130 trained applicators equipped with modern sprayers, grinders, and testing equipment.",
-  },
-];
-
-const servicesSummary = [
-  { title: "Waterproofing", desc: "Roofs, terraces, basements, water reservoirs & structural foundations." },
-  { title: "Epoxy Flooring", desc: "Seamless, hygienic, heavy-duty industrial and commercial floors." },
-  { title: "PU Flooring", desc: "Thermal-shock and chemical-resistant polyurethane systems." },
-  { title: "Floor Hardener", desc: "Non-metallic and metallic monolithic concrete hardening." },
-  { title: "Sports Flooring", desc: "Cushioned athletic acrylic and polyurethane sporting surfaces." },
-  { title: "Super Flat Flooring", desc: "Laser-guided ultra-flat floors for modern logistic warehouses." },
-  { title: "Fair Face Plaster", desc: "Architectural fair-faced concrete repair and weather protection." },
-  { title: "Conductive ESD Flooring", desc: "Anti-static electrostatic discharge control for high-tech plants." },
-];
-
-const process = [
-  {
-    number: "01",
-    title: "Understand",
-    text: "We inspect the site, diagnose structural vulnerabilities, and analyze moisture ingress patterns before prescribing a solution.",
-  },
-  {
-    number: "02",
-    title: "Assess",
-    text: "Our engineers evaluate concrete slab conditions, tensile requirements, and environmental exposure to design the optimal system.",
-  },
-  {
-    number: "03",
-    title: "Apply",
-    text: "We execute with mechanical surface grinding, imported primers, multi-layer membranes, and high-performance topcoats.",
-  },
-  {
-    number: "04",
-    title: "Protect",
-    text: "The finished installation undergoes rigorous quality checks to deliver monolithic, durable, and guaranteed long-term protection.",
-  },
-];
-
-const sectors = [
-  {
-    title: "Residential",
-    text: "Protecting rooftops, basements, terraces, bathrooms, and exterior walls against dampness and monsoon leaks.",
-  },
-  {
-    title: "Commercial",
-    text: "Durable flooring and waterproof membranes for corporate towers, retail centers, hotels, and hospitals.",
-  },
-  {
-    title: "Industrial",
-    text: "Heavy-duty epoxy/PU floors, chemical containment, ESD floors, and roof insulation for factories and pharmaceuticals.",
-  },
-  {
-    title: "Institutional",
-    text: "Long-lasting protection for universities, public infrastructure, convention centers, and government complexes.",
   },
 ];
 
@@ -418,7 +379,10 @@ export default function AboutPage() {
                         className="fill-navy/80 font-mono text-[8.2px] font-bold uppercase"
                         letterSpacing="1.5"
                       >
-                        <textPath href="#heritage-seal-ring" startOffset="0%">
+                        <textPath
+                          href="#heritage-seal-ring"
+                          startOffset="0%"
+                        >
                           AUSTRALIAN HERITAGE • SINCE 2009 •
                         </textPath>
                       </text>
@@ -448,9 +412,11 @@ export default function AboutPage() {
                       Years Industry Experience
                     </p>
                     <p className="mt-1 text-[12px] font-semibold text-navy/80 tabular-nums">
-                      Australia <span className="text-blue">2009</span>
+                      Australia{" "}
+                      <span className="text-blue">2009</span>
                       <span className="mx-1.5 text-blue/60">·</span>
-                      Bangladesh <span className="text-blue">2017</span>
+                      Bangladesh{" "}
+                      <span className="text-blue">2017</span>
                     </p>
                   </div>
                 </div>
@@ -474,15 +440,25 @@ export default function AboutPage() {
               </h2>
 
               <p className="mb-4 text-[16px] leading-[1.75] font-medium text-navy/90">
-                Founded in Australia in 2009, EnviroShield Pvt. Ltd. is a trusted company in waterproofing, flooring, and protective coating solutions.
+                Founded in Australia in 2009, EnviroShield Pvt. Ltd.
+                is a trusted company in waterproofing, flooring, and
+                protective coating solutions.
               </p>
 
               <p className="mb-4 text-[15px] leading-[1.75] text-ink">
-                Since 2017, EnviroShield has been operating in Bangladesh with advanced Waterproofing systems, Epoxy flooring, PU flooring, and in-house construction chemical manufacturing.
+                Since 2017, EnviroShield has been operating in
+                Bangladesh with advanced Waterproofing systems, Epoxy
+                flooring, PU flooring, and in-house construction
+                chemical manufacturing.
               </p>
 
               <p className="mb-6 text-[15px] leading-[1.75] text-ink">
-                The company provides durable, high-performance solutions for residential, commercial, and industrial projects. With raw materials imported from the UK, Germany, Australia, and China, we formulate systems specifically engineered to endure extreme monsoons, UV exposure, and thermal slab movement.
+                The company provides durable, high-performance
+                solutions for residential, commercial, and industrial
+                projects. With raw materials imported from the UK,
+                Germany, Australia, and China, we formulate systems
+                specifically engineered to endure extreme monsoons, UV
+                exposure, and thermal slab movement.
               </p>
 
               <StaggerContainer className="divide-y divide-line border-y border-line">
@@ -498,7 +474,11 @@ export default function AboutPage() {
                     className="flex items-center gap-3 py-3 text-[14px] font-medium text-navy sm:text-[15px]"
                   >
                     <span className="grid size-5 shrink-0 place-items-center rounded-full bg-blue text-white shadow-xs">
-                      <Check size={13} aria-hidden="true" strokeWidth={3} />
+                      <Check
+                        size={13}
+                        aria-hidden="true"
+                        strokeWidth={3}
+                      />
                     </span>
                     {item}
                   </StaggerItem>
@@ -609,8 +589,7 @@ export default function AboutPage() {
         <Container>
           <Reveal dir="up">
             <SectionHeader
-              eyebrow="OUR LEADERSHIP"
-              title="Guiding vision. Australian certified engineering."
+              title="Guiding vision."
               text="EnviroShield is led by Australian-educated and certified engineers with decades of hands-on expertise in polymer waterproofing chemistry and structural diagnostics."
               headingId="leadership-heading"
             />
@@ -658,7 +637,10 @@ export default function AboutPage() {
                             className="flex items-start gap-2 text-xs font-medium text-slate-700 max-[600px]:justify-center"
                           >
                             <span className="grid size-5 flex-none place-items-center rounded-md bg-blue/10 text-blue shadow-2xs">
-                              <GraduationCap size={13} aria-hidden="true" />
+                              <GraduationCap
+                                size={13}
+                                aria-hidden="true"
+                              />
                             </span>
                             <span>{cred}</span>
                           </div>
@@ -744,7 +726,11 @@ export default function AboutPage() {
                 <StaggerItem key={reason.title}>
                   <div className="group relative h-full rounded-[20px] bg-white p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:bg-navy hover:shadow-2xl">
                     <span className="mb-6 grid size-13 place-items-center rounded-[14px] bg-blue text-white shadow-sm transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-paste group-hover:text-navy">
-                      <Icon size={24} aria-hidden="true" strokeWidth={2.2} />
+                      <Icon
+                        size={24}
+                        aria-hidden="true"
+                        strokeWidth={2.2}
+                      />
                     </span>
 
                     <h3 className="mb-3 text-[19px] font-bold leading-[1.3] text-navy transition-colors duration-300 group-hover:text-white">
@@ -758,124 +744,6 @@ export default function AboutPage() {
                 </StaggerItem>
               );
             })}
-          </StaggerContainer>
-        </Container>
-      </section>
-
-      {/* ------------------------------------------------------------------ */}
-      {/* CORE SERVICES SUMMARY                                              */}
-      {/* ------------------------------------------------------------------ */}
-      <section
-        aria-labelledby="services-summary-heading"
-        className="relative overflow-hidden py-[112px] max-[900px]:py-20 max-[600px]:py-16"
-      >
-        <Container>
-          <Reveal dir="up">
-            <SectionHeader
-              eyebrow="SERVICE SUMMARY"
-              title="Complete building envelope & flooring solutions."
-              text="From waterproofing membranes and advanced industrial flooring to specialized sports and ESD surfaces, we provide comprehensive engineered protection."
-              headingId="services-summary-heading"
-            />
-          </Reveal>
-
-          <StaggerContainer className="mt-12 grid grid-cols-4 gap-5 max-[1100px]:grid-cols-2 max-[600px]:grid-cols-1">
-            {servicesSummary.map((srv, idx) => (
-              <StaggerItem key={srv.title}>
-                <div className="group relative h-full rounded-2xl border border-line bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-2 hover:border-blue/50 hover:shadow-xl">
-                  <span className="mb-3 inline-flex items-center justify-center rounded-lg bg-blue/10 px-2.5 py-1 text-xs font-black tracking-wider text-blue transition-colors duration-300 group-hover:bg-blue group-hover:text-white">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="mb-2 text-lg font-bold text-navy transition-colors duration-200 group-hover:text-blue">
-                    {srv.title}
-                  </h3>
-                  <p className="text-xs leading-relaxed text-ink">
-                    {srv.desc}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </Container>
-      </section>
-
-      {/* ------------------------------------------------------------------ */}
-      {/* HOW WE WORK                                                        */}
-      {/* ------------------------------------------------------------------ */}
-      <section
-        aria-labelledby="how-we-work-heading"
-        className="bg-navy py-[112px] max-[900px]:py-20 max-[600px]:py-16"
-      >
-        <Container>
-          <Reveal dir="up">
-            <SectionHeader
-              eyebrow="HOW WE WORK"
-              title="A systematic engineering approach from diagnostics to delivery."
-              text="Every project is approached with thorough diagnostics, mechanical surface preparation, and rigorous adherence to chemical dry film thickness standards."
-              light
-              headingId="how-we-work-heading"
-            />
-          </Reveal>
-
-          <StaggerContainer className="mt-14 grid grid-cols-4 gap-8 max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
-            {process.map((item) => (
-              <StaggerItem key={item.number}>
-                <div className="group h-full border-t-2 border-blue/40 pt-6 transition-all duration-300 hover:border-blue">
-                  <span className="mb-10 block text-[64px] font-extrabold leading-none tracking-[-0.05em] text-white/90 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-paste">
-                    {item.number}
-                  </span>
-
-                  <h3 className="mb-3 text-[22px] font-semibold text-white">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-[14px] leading-[1.7] text-white/65">
-                    {item.text}
-                  </p>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </Container>
-      </section>
-
-      {/* ------------------------------------------------------------------ */}
-      {/* WHO WE SERVE                                                       */}
-      {/* ------------------------------------------------------------------ */}
-      <section
-        aria-labelledby="sectors-heading"
-        className="py-[112px] max-[900px]:py-20 max-[600px]:py-16"
-      >
-        <Container>
-          <Reveal dir="up">
-            <SectionHeader
-              eyebrow="WHO WE SERVE"
-              title="Protection solutions across every type of property."
-              text="From homes and commercial towers to heavy pharmaceutical and industrial complexes, our solutions adapt to each facility's exacting demands."
-              headingId="sectors-heading"
-            />
-          </Reveal>
-
-          <StaggerContainer className="mt-12 grid grid-cols-4 gap-5 max-[1000px]:grid-cols-2 max-[600px]:grid-cols-1">
-            {sectors.map((sector, index) => (
-              <StaggerItem key={sector.title}>
-                <div className="group flex h-full min-h-[280px] flex-col justify-between rounded-[20px] bg-soft p-7 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:bg-navy hover:shadow-xl">
-                  <span className="grid size-11 place-items-center rounded-full bg-blue text-base font-bold tracking-[0.12em] text-white shadow-xs transition-all duration-300 group-hover:scale-110 group-hover:bg-paste group-hover:text-navy">
-                    0{index + 1}
-                  </span>
-
-                  <div>
-                    <h3 className="mb-2 text-[22px] font-semibold tracking-[-0.02em] text-navy transition-colors duration-300 group-hover:text-white">
-                      {sector.title}
-                    </h3>
-
-                    <p className="text-[14px] leading-[1.7] text-ink transition-colors duration-300 group-hover:text-white/80">
-                      {sector.text}
-                    </p>
-                  </div>
-                </div>
-              </StaggerItem>
-            ))}
           </StaggerContainer>
         </Container>
       </section>
@@ -903,7 +771,11 @@ export default function AboutPage() {
               </h2>
 
               <p className="text-base leading-[1.75] text-ink">
-                Dependable waterproofing and industrial flooring come from chemical formulation, meticulous concrete prep, and disciplined multi-layer execution. That is why EnviroShield controls both manufacturing and application.
+                Dependable waterproofing and industrial flooring come
+                from chemical formulation, meticulous concrete prep,
+                and disciplined multi-layer execution. That is why
+                EnviroShield controls both manufacturing and
+                application.
               </p>
             </div>
           </Reveal>
@@ -916,7 +788,11 @@ export default function AboutPage() {
                   className="group flex items-start gap-3 rounded-[14px] bg-white p-3.5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-blue/30 hover:shadow-md"
                 >
                   <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-blue text-white shadow-2xs transition-transform duration-300 group-hover:scale-115">
-                    <Check size={13} aria-hidden="true" strokeWidth={3} />
+                    <Check
+                      size={13}
+                      aria-hidden="true"
+                      strokeWidth={3}
+                    />
                   </span>
                   <span className="text-[14px] font-medium leading-[1.45] text-navy">
                     {item}
@@ -954,7 +830,11 @@ export default function AboutPage() {
                 <StaggerItem key={value.title}>
                   <div className="group h-full rounded-[20px] border border-line p-8 shadow-xs transition-all duration-500 hover:-translate-y-2 hover:border-blue hover:shadow-xl">
                     <span className="mb-6 grid size-13 place-items-center rounded-[14px] bg-blue/10 text-blue shadow-2xs transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-blue group-hover:text-white">
-                      <Icon size={24} aria-hidden="true" strokeWidth={2.2} />
+                      <Icon
+                        size={24}
+                        aria-hidden="true"
+                        strokeWidth={2.2}
+                      />
                     </span>
 
                     <h3 className="mb-[10px] text-[20px] font-semibold text-navy transition-colors duration-300 group-hover:text-blue">
