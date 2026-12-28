@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { Fredoka } from "next/font/google";
 import { siteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
@@ -253,6 +254,12 @@ const values = [
   },
 ];
 
+const noodleFont = Fredoka({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  display: "swap",
+});
+
 const imgClass =
   "object-cover transition-transform duration-[0.7s] ease-out group-hover:scale-[1.05]";
 
@@ -330,23 +337,121 @@ export default function AboutPage() {
                   <PhotoFx />
                 </div>
 
-                <div className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] bg-gradient-to-br from-blue to-[#0d5ac1] p-6 text-white shadow-lg transition-transform duration-300 hover:scale-[1.02] max-[600px]:p-5">
-                  <div className="flex items-center gap-2">
-                    <span className="relative flex h-2.5 w-2.5">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-paste opacity-75" />
-                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-paste" />
-                    </span>
-                    <span className="text-[11px] font-extrabold uppercase tracking-widest text-paste">
-                      AUSTRALIAN HERITAGE
-                    </span>
+                <div className="relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-line bg-white p-5 shadow-xs sm:p-6">
+                  {/* Subtle elevation contour watermark */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 320 260"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute inset-0 h-full w-full"
+                  >
+                    <path
+                      d="M-20 210 C 40 175, 110 225, 175 180 C 235 140, 275 165, 340 120"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      className="text-blue/15"
+                    />
+                    <path
+                      d="M-20 175 C 55 135, 120 190, 190 145 C 250 105, 285 130, 340 85"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      className="text-blue/15"
+                    />
+                    <path
+                      d="M-20 140 C 70 95, 130 155, 205 110 C 260 75, 295 95, 340 50"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      className="text-navy/10"
+                    />
+                    <path
+                      d="M-20 245 C 35 215, 100 255, 165 215 C 225 180, 270 200, 340 160"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      className="text-navy/10"
+                    />
+                  </svg>
+
+                  {/* Top Row with Circular Heritage Seal */}
+                  <div className="relative z-10 flex items-start justify-between gap-3">
+                    <div className="border-l-2 border-blue pl-2.5 pt-0.5">
+                      <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-blue">
+                        Australian
+                      </span>
+                      <span className="mt-0.5 block text-[17px] font-bold leading-none tracking-[-0.02em] text-navy">
+                        Heritage
+                      </span>
+                    </div>
+
+                    {/* Circular Engineering Heritage Stamp */}
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 100 100"
+                      className="h-[88px] w-[88px] shrink-0 select-none sm:h-24 sm:w-24"
+                    >
+                      <defs>
+                        <path
+                          id="heritage-seal-ring"
+                          d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+                        />
+                      </defs>
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="46"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.2"
+                        strokeDasharray="3 3"
+                        className="text-blue/45"
+                      />
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="26"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.1"
+                        className="text-navy/20"
+                      />
+                      <text
+                        className="fill-navy/80 font-mono text-[8.2px] font-bold uppercase"
+                        letterSpacing="1.5"
+                      >
+                        <textPath href="#heritage-seal-ring" startOffset="0%">
+                          AUSTRALIAN HERITAGE • SINCE 2009 •
+                        </textPath>
+                      </text>
+                      <text
+                        x="50"
+                        y="54"
+                        textAnchor="middle"
+                        className="fill-blue font-mono text-[13px] font-bold"
+                      >
+                        2009
+                      </text>
+                    </svg>
                   </div>
-                  <div>
-                    <div className="text-[42px] font-extrabold leading-none tracking-[-0.04em] max-[600px]:text-[34px]">
-                      17+
+
+                  {/* Centerpiece 17+ */}
+                  <div className="relative z-10 my-2">
+                    <div
+                      className={`${noodleFont.className} text-[62px] font-bold leading-none tracking-[-0.03em] text-navy tabular-nums sm:text-[72px]`}
+                    >
+                      17<span className="text-blue">+</span>
                     </div>
-                    <div className="mt-2 text-[13px] font-medium text-white/90">
-                      Years Industry Experience (Since 2009)
-                    </div>
+                  </div>
+
+                  {/* Bottom Caption */}
+                  <div className="relative z-10 border-t border-slate-200/90 pt-3">
+                    <p className="text-[15px] font-bold leading-snug tracking-[-0.01em] text-navy sm:text-[16px]">
+                      Years Industry Experience
+                    </p>
+                    <p className="mt-1 text-[12px] font-semibold text-navy/80 tabular-nums">
+                      Australia <span className="text-blue">2009</span>
+                      <span className="mx-1.5 text-blue/60">·</span>
+                      Bangladesh <span className="text-blue">2017</span>
+                    </p>
                   </div>
                 </div>
               </div>
