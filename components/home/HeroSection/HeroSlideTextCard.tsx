@@ -1,14 +1,17 @@
 "use client";
 
-import { Button } from "@/components/Button";
+import { Button, type ButtonColor } from "@/components/Button";
 import { EASE } from "@/components/animations/variants";
 import { ISlide } from "@/types";
 import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 
+const HERO_SLIDE_COLORS: ButtonColor[] = ["orange", "sky", "cyan", "purple"];
+
 interface HeroSlideTextCardProps {
   slide: ISlide;
+  slideIndex: number;
   isTextRight: boolean;
   reduce: boolean | null;
 }
@@ -28,10 +31,12 @@ function renderHeadingLine(line: string) {
 /** Frosted glass text column for the active hero slide. */
 export default function HeroSlideTextCard({
   slide,
+  slideIndex,
   isTextRight,
   reduce,
 }: HeroSlideTextCardProps) {
   const headingLines = slide.heading.split("\n");
+  const ctaColor = HERO_SLIDE_COLORS[slideIndex % HERO_SLIDE_COLORS.length];
 
   return (
     <div
@@ -80,6 +85,7 @@ export default function HeroSlideTextCard({
           <div className="flex items-center gap-5">
             <Button
               href={slide.href}
+              color={ctaColor}
               className="max-[600px]:min-h-10 max-[600px]:px-5 max-[600px]:text-[13px] shadow-lg"
             >
               {slide.cta}

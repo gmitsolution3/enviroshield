@@ -180,7 +180,7 @@ export default function TermsPage() {
               <div className="mt-6">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-2.5 text-xs font-bold text-white transition-colors hover:bg-navy"
+                  className="inline-flex items-center gap-2 rounded-full bg-paint-slate px-6 py-2.5 text-xs font-bold text-white transition-colors hover:bg-navy"
                 >
                   Contact Our Team
                 </Link>

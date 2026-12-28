@@ -45,7 +45,7 @@ export default function ArticleSidebar({
         <div className="mt-4 space-y-2.5">
           <a
             href="tel:01613220101"
-            className="flex items-center justify-center gap-2 rounded-xl bg-blue py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="flex items-center justify-center gap-2 rounded-xl bg-paint-green py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-[#4b9146] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Call 01613220101</span>

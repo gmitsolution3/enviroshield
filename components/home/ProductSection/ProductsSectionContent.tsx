@@ -225,7 +225,7 @@ export default function ProductsSectionContent({
           />
 
           <Reveal dir="up" delay={0.1}>
-            <Button href="/products" variant="outline">
+            <Button href="/products" variant="outline" color="purple">
               View all products
             </Button>
           </Reveal>

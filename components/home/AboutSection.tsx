@@ -267,7 +267,7 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <Button href="/about" variant="outline">
+          <Button href="/about" variant="outline" color="slate">
             Discover our story
           </Button>
         </div>

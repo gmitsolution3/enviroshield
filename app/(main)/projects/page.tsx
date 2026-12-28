@@ -245,7 +245,7 @@ export default async function ProjectsPage({
               </p>
 
               <div className="mt-7">
-                <Button href="/contact">Talk to our team</Button>
+                <Button href="/contact" color="orange">Talk to our team</Button>
               </div>
             </div>
           )}

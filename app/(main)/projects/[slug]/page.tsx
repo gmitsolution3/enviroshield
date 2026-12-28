@@ -404,7 +404,7 @@ export default async function ProjectDetailPage({
                 ))}
               </ul>
 
-              <Button href="/contact">Start a project</Button>
+              <Button href="/contact" color="orange">Start a project</Button>
             </div>
           </Reveal>
         </Container>

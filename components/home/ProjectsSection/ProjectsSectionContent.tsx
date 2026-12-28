@@ -44,7 +44,7 @@ export default function ProjectsSectionContent({
             headingId="projects-heading"
           />
 
-          <Button href="/projects" variant="light">
+          <Button href="/projects" variant="light" color="orange">
             Explore our projects
           </Button>
         </div>
@@ -87,7 +87,7 @@ export default function ProjectsSectionContent({
               applications.
             </p>
 
-            <Button href="/projects" variant="light" className="mt-6">
+            <Button href="/projects" variant="light" color="orange" className="mt-6">
               Explore our projects
             </Button>
           </motion.div>

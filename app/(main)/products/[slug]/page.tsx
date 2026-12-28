@@ -739,7 +739,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </div>
 
             <div className="relative flex shrink-0 flex-wrap gap-3">
-              <Button href="/contact" variant="light">
+              <Button href="/contact" variant="light" color="purple">
                 Contact our team
               </Button>
 

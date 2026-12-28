@@ -77,7 +77,7 @@ export default function ProductSearch({ initialSearch = "" }: Props) {
         )}
       </div>
 
-      <Button type="submit" className="shrink-0 !min-h-12">
+      <Button type="submit" color="sky" className="shrink-0 !min-h-12">
         Search
       </Button>
     </form>

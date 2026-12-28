@@ -596,7 +596,7 @@ export default async function ArticlePage({
               </p>
             </div>
 
-            <Button href="/contact" variant="light">
+            <Button href="/contact" variant="light" color="green">
               Talk to an expert
             </Button>
           </div>

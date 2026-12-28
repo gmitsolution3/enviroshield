@@ -159,6 +159,7 @@ export function ProductCard({
         <Button
           href={detailsHref}
           variant="outline"
+          color="purple"
           fullWidth
           className="mt-2"
         >

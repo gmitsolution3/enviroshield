@@ -18,6 +18,14 @@
   --color-white: var(--white);
   --color-paste: var(--paste);
 
+  /* Paint palette tokens */
+  --color-paint-purple: var(--paint-purple);
+  --color-paint-sky: var(--paint-sky);
+  --color-paint-cyan: var(--paint-cyan);
+  --color-paint-green: var(--paint-green);
+  --color-paint-orange: var(--paint-orange);
+  --color-paint-slate: var(--paint-slate);
+
   /* keep all your existing shadcn mappings below */
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -78,6 +86,12 @@
   --mist: #f0f0fa;
   --line: #dfe5e9;
   --white: #fff;
+  --paint-purple: #ad208e;
+  --paint-sky: #2691c9;
+  --paint-cyan: #00a7a3;
+  --paint-green: #5eae59;
+  --paint-orange: #f78d1e;
+  --paint-slate: #4f5468;
   --radius: 0.625rem;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);

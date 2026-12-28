@@ -90,6 +90,7 @@ export default function HeroSliderContent({
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <HeroSlideTextCard
             slide={slide}
+            slideIndex={index}
             isTextRight={isTextRight}
             reduce={reduce}
           />

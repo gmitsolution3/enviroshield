@@ -230,7 +230,7 @@ export default async function ServicesPage({
               </p>
 
               <div className="mt-7">
-                <Button href="/contact">Talk to our team</Button>
+                <Button href="/contact" color="cyan">Talk to our team</Button>
               </div>
             </div>
           )}

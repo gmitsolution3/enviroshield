@@ -249,7 +249,7 @@ export default async function BlogPage({
                 assistance.
               </p>
 
-              <Button href="/contact" className="mt-6">
+              <Button href="/contact" color="green" className="mt-6">
                 Talk to our team
               </Button>
             </div>

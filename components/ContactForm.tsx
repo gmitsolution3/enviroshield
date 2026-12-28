@@ -575,7 +575,7 @@ export function ContactForm() {
               whileHover={reduce ? undefined : { y: -2 }}
               whileTap={reduce ? undefined : { scale: 0.98 }}
               transition={{ duration: 0.2 }}
-              className="mt-1 flex min-h-[48px] items-center justify-center gap-2 rounded-4xl bg-blue text-[13px] font-extrabold text-white transition-colors duration-200 hover:bg-[#005cb9]"
+              className="mt-1 flex min-h-[48px] items-center justify-center gap-2 rounded-4xl bg-paint-sky text-[13px] font-extrabold text-white transition-colors duration-200 hover:bg-[#1d76a6]"
             >
               Next: Project Information
               <ArrowRight size={17} aria-hidden="true" />
@@ -929,7 +929,7 @@ export function ContactForm() {
               </button>
 
               <motion.button
-                className="flex min-h-[48px] flex-1 items-center justify-center gap-2 !rounded-4xl !bg-blue text-[13px] font-extrabold text-white transition-colors duration-200 !hover:bg-[#005cb9] disabled:cursor-not-allowed disabled:opacity-70 max-[420px]:w-full"
+                className="flex min-h-[48px] flex-1 items-center justify-center gap-2 !rounded-4xl !bg-paint-orange text-[13px] font-extrabold text-white transition-colors duration-200 hover:!bg-[#d9770f] disabled:cursor-not-allowed disabled:opacity-70 max-[420px]:w-full"
                 type="submit"
                 disabled={isLoading}
                 whileHover={reduce ? undefined : { y: -2 }}

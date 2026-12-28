@@ -62,9 +62,9 @@ export default function PriceFilter({
       </p>
 
       <div className="flex flex-wrap items-center gap-2 w-full">
-        <Button href={applyHref} fullWidth>Apply</Button>
+        <Button href={applyHref} color="purple" fullWidth>Apply</Button>
         {isFiltered && (
-          <Button href={resetHref} variant="outline">
+          <Button href={resetHref} variant="outline" color="slate">
             Reset
           </Button>
         )}

@@ -235,7 +235,7 @@ export default function ProductPurchaseSection({
               stock={currentStock}
             />
           ) : (
-            <Button href="/contact" fullWidth>
+            <Button href="/contact" color="sky" fullWidth>
               Ask about this product
             </Button>
           )}

@@ -389,7 +389,7 @@ export default async function ServiceDetailPage({
               </ul>
 
               <div className="flex flex-wrap items-center gap-5">
-                <Button href={`/services/${service.slug}/book`}>Book Now</Button>
+                <Button href={`/services/${service.slug}/book`} color="cyan">Book Now</Button>
 
                 <Link
                   href="/projects"

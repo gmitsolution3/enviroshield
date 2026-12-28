@@ -36,7 +36,7 @@ export default async function BlogSection() {
           />
 
           <Reveal dir="up" delay={0.1}>
-            <Button href="/blog" variant="outline">
+            <Button href="/blog" variant="outline" color="green">
               Explore all news
             </Button>
           </Reveal>

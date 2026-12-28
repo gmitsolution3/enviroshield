@@ -512,7 +512,7 @@ export default function ServicesSectionContent({
 
                       {/* CTA Action Buttons */}
                       <div className="mt-8 flex flex-wrap items-center gap-4 pt-2">
-                        <Button href="/contact">
+                        <Button href="/contact" color="cyan">
                           Request On-Site Assessment
                         </Button>
 
@@ -605,7 +605,7 @@ export default function ServicesSectionContent({
               Featured services are currently being updated. Please visit our services page to explore our complete range.
             </p>
             <div className="mt-6">
-              <Button href="/services" variant="outline">
+              <Button href="/services" variant="outline" color="cyan">
                 View All Services
               </Button>
             </div>

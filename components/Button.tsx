@@ -12,10 +12,20 @@ import { useState, type MouseEvent, type ReactNode } from "react";
 
 import { EASE } from "./animations/variants";
 
+export type ButtonColor =
+  | "blue"
+  | "purple"
+  | "sky"
+  | "cyan"
+  | "green"
+  | "orange"
+  | "slate";
+
 type ButtonProps = {
   href?: string;
   children: ReactNode;
   variant?: "primary" | "light" | "outline";
+  color?: ButtonColor;
   className?: string;
   fullWidth?: boolean;
   type?: "button" | "submit" | "reset";
@@ -23,28 +33,134 @@ type ButtonProps = {
   onClick?: (e: MouseEvent<HTMLElement>) => void;
 };
 
-const variantStyles = {
-  primary: {
+const primaryColorMap: Record<
+  ButtonColor,
+  { base: string; fill: string; glow: string }
+> = {
+  blue: {
     base: "bg-blue text-white shadow-[0_4px_14px_rgba(1,110,220,0.22)] hover:shadow-[0_8px_22px_rgba(1,110,220,0.32)]",
     fill: "bg-[#005cb9]",
     glow: "rgba(255,255,255,0.28)",
   },
-  light: {
-    base: "bg-white text-navy shadow-[0_4px_14px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_22px_rgba(0,0,0,0.14)]",
-    fill: "bg-[#e6eef5]",
-    glow: "rgba(1,110,220,0.14)",
+  purple: {
+    base: "bg-paint-purple text-white shadow-[0_4px_14px_rgba(173,32,142,0.24)] hover:shadow-[0_8px_22px_rgba(173,32,142,0.34)]",
+    fill: "bg-[#8a1870]",
+    glow: "rgba(255,255,255,0.28)",
   },
-  outline: {
+  sky: {
+    base: "bg-paint-sky text-white shadow-[0_4px_14px_rgba(38,145,201,0.24)] hover:shadow-[0_8px_22px_rgba(38,145,201,0.34)]",
+    fill: "bg-[#1d76a6]",
+    glow: "rgba(255,255,255,0.28)",
+  },
+  cyan: {
+    base: "bg-paint-cyan text-white shadow-[0_4px_14px_rgba(0,167,163,0.24)] hover:shadow-[0_8px_22px_rgba(0,167,163,0.34)]",
+    fill: "bg-[#008582]",
+    glow: "rgba(255,255,255,0.28)",
+  },
+  green: {
+    base: "bg-paint-green text-white shadow-[0_4px_14px_rgba(94,174,89,0.24)] hover:shadow-[0_8px_22px_rgba(94,174,89,0.34)]",
+    fill: "bg-[#4b9146]",
+    glow: "rgba(255,255,255,0.28)",
+  },
+  orange: {
+    base: "bg-paint-orange text-white shadow-[0_4px_14px_rgba(247,141,30,0.24)] hover:shadow-[0_8px_22px_rgba(247,141,30,0.34)]",
+    fill: "bg-[#d9770f]",
+    glow: "rgba(255,255,255,0.28)",
+  },
+  slate: {
+    base: "bg-paint-slate text-white shadow-[0_4px_14px_rgba(79,84,104,0.24)] hover:shadow-[0_8px_22px_rgba(79,84,104,0.34)]",
+    fill: "bg-[#3d4152]",
+    glow: "rgba(255,255,255,0.28)",
+  },
+};
+
+const outlineColorMap: Record<
+  ButtonColor,
+  { base: string; fill: string; glow: string }
+> = {
+  blue: {
     base: "border border-blue bg-transparent text-blue hover:text-white",
     fill: "bg-blue",
     glow: "rgba(255,255,255,0.25)",
   },
-} as const;
+  purple: {
+    base: "border border-paint-purple bg-transparent text-paint-purple hover:text-white",
+    fill: "bg-paint-purple",
+    glow: "rgba(255,255,255,0.25)",
+  },
+  sky: {
+    base: "border border-paint-sky bg-transparent text-paint-sky hover:text-white",
+    fill: "bg-paint-sky",
+    glow: "rgba(255,255,255,0.25)",
+  },
+  cyan: {
+    base: "border border-paint-cyan bg-transparent text-paint-cyan hover:text-white",
+    fill: "bg-paint-cyan",
+    glow: "rgba(255,255,255,0.25)",
+  },
+  green: {
+    base: "border border-paint-green bg-transparent text-paint-green hover:text-white",
+    fill: "bg-paint-green",
+    glow: "rgba(255,255,255,0.25)",
+  },
+  orange: {
+    base: "border border-paint-orange bg-transparent text-paint-orange hover:text-white",
+    fill: "bg-paint-orange",
+    glow: "rgba(255,255,255,0.25)",
+  },
+  slate: {
+    base: "border border-paint-slate bg-transparent text-paint-slate hover:text-white",
+    fill: "bg-paint-slate",
+    glow: "rgba(255,255,255,0.25)",
+  },
+};
+
+const lightColorMap: Record<
+  ButtonColor,
+  { base: string; fill: string; glow: string }
+> = {
+  blue: {
+    base: "bg-white text-navy shadow-[0_4px_14px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_22px_rgba(0,0,0,0.14)]",
+    fill: "bg-[#e6eef5]",
+    glow: "rgba(1,110,220,0.14)",
+  },
+  purple: {
+    base: "bg-white text-navy shadow-[0_4px_14px_rgba(0,0,0,0.08)] hover:text-white hover:shadow-[0_8px_22px_rgba(173,32,142,0.28)]",
+    fill: "bg-paint-purple",
+    glow: "rgba(255,255,255,0.25)",
+  },
+  sky: {
+    base: "bg-white text-navy shadow-[0_4px_14px_rgba(0,0,0,0.08)] hover:text-white hover:shadow-[0_8px_22px_rgba(38,145,201,0.28)]",
+    fill: "bg-paint-sky",
+    glow: "rgba(255,255,255,0.25)",
+  },
+  cyan: {
+    base: "bg-white text-navy shadow-[0_4px_14px_rgba(0,0,0,0.08)] hover:text-white hover:shadow-[0_8px_22px_rgba(0,167,163,0.28)]",
+    fill: "bg-paint-cyan",
+    glow: "rgba(255,255,255,0.25)",
+  },
+  green: {
+    base: "bg-white text-navy shadow-[0_4px_14px_rgba(0,0,0,0.08)] hover:text-white hover:shadow-[0_8px_22px_rgba(94,174,89,0.28)]",
+    fill: "bg-paint-green",
+    glow: "rgba(255,255,255,0.25)",
+  },
+  orange: {
+    base: "bg-white text-navy shadow-[0_4px_14px_rgba(0,0,0,0.08)] hover:text-white hover:shadow-[0_8px_22px_rgba(247,141,30,0.28)]",
+    fill: "bg-paint-orange",
+    glow: "rgba(255,255,255,0.25)",
+  },
+  slate: {
+    base: "bg-white text-navy shadow-[0_4px_14px_rgba(0,0,0,0.08)] hover:text-white hover:shadow-[0_8px_22px_rgba(79,84,104,0.28)]",
+    fill: "bg-paint-slate",
+    glow: "rgba(255,255,255,0.25)",
+  },
+};
 
 export function Button({
   href,
   children,
   variant = "primary",
+  color = "blue",
   className = "",
   fullWidth = false,
   type = "button",
@@ -52,7 +168,12 @@ export function Button({
   onClick,
 }: ButtonProps) {
   const reduce = useReducedMotion();
-  const v = variantStyles[variant];
+  const v =
+    variant === "primary"
+      ? primaryColorMap[color]
+      : variant === "outline"
+        ? outlineColorMap[color]
+        : lightColorMap[color];
 
   const [hovered, setHovered] = useState(false);
   const [side, setSide] = useState<"left" | "right">("left");

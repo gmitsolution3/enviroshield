@@ -168,8 +168,8 @@ export default function AddToCart({ product, selectedVariant, stock }: Props) {
           disabled={outOfStock}
           className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-5 text-[13px] font-bold tracking-[0.01em] text-white shadow-[0_4px_14px_rgba(1,110,220,0.22)] transition-all duration-300 active:scale-[0.97] disabled:cursor-not-allowed disabled:bg-ink/30 disabled:shadow-none ${
             added
-              ? "bg-deep"
-              : "bg-blue hover:bg-deep hover:shadow-[0_8px_22px_rgba(1,110,220,0.32)]"
+              ? "bg-paint-green"
+              : "bg-paint-purple hover:bg-[#8a1870] hover:shadow-[0_8px_22px_rgba(173,32,142,0.34)]"
           }`}
         >
           {outOfStock ? (
