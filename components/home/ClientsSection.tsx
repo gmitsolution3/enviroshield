@@ -527,7 +527,7 @@ export default function ClientsSection() {
       `}</style>
 
       {/* Full-bleed background: dotted grid + soft colour blobs */}
-      <DottedBackground />
+      <DottedBackground color="multi" />
 
       <Container>
         <div className="relative">

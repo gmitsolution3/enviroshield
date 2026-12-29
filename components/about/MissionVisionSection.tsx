@@ -61,7 +61,7 @@ export default function MissionVisionSection() {
       aria-labelledby="mission-vision-heading"
       className="relative overflow-hidden bg-mist/80 py-[112px] max-[900px]:py-20 max-[600px]:py-16"
     >
-      <DottedBackground />
+      <DottedBackground color="purple" />
 
       <Container>
         <Reveal dir="up">

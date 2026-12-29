@@ -141,7 +141,7 @@ export default function ContactPage() {
         aria-labelledby="faq-heading"
         className="relative overflow-hidden bg-mist/50 py-[112px] max-[900px]:py-20 max-[600px]:py-16"
       >
-        <DottedBackground />
+        <DottedBackground color="orange" />
         <Container>
           <div className="mx-auto max-w-[820px]">
             <Reveal dir="up">

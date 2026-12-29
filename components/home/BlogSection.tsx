@@ -4,6 +4,7 @@ import { StaggerContainer, StaggerItem } from "../animations/reveal";
 import BlogCard from "../blog/BlogCard";
 import { Button } from "../Button";
 import Container from "../Container";
+import DottedBackground from "../DottedBackground";
 import { Reveal } from "../Reveal";
 import { SectionHeader } from "../SectionHeader";
 
@@ -24,9 +25,10 @@ export default async function BlogSection() {
   return (
     <section
       aria-labelledby="blog-heading"
-      className="py-[112px] pb-[120px] max-[900px]:py-20 max-[900px]:pb-[120px] max-[600px]:py-16 max-[600px]:pb-[120px] shadow"
+      className="relative overflow-hidden py-[112px] pb-[120px] max-[900px]:py-20 max-[900px]:pb-[120px] max-[600px]:py-16 max-[600px]:pb-[120px] shadow"
     >
-      <Container>
+      <DottedBackground color="green" />
+      <Container className="relative z-10">
         <div className="mb-12 flex items-end justify-between max-[900px]:flex-col max-[900px]:items-start max-[900px]:gap-[25px]">
           <SectionHeader
             eyebrow="LATEST NEWS"

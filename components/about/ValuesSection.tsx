@@ -4,8 +4,10 @@ import {
   StaggerItem,
 } from "@/components/animations/reveal";
 import Container from "@/components/Container";
+import DottedBackground from "@/components/DottedBackground";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Check, Compass, HandHeart, Leaf, Sparkles, Users } from "lucide-react";
+import Image from "next/image";
 
 const values = [
   {
@@ -83,20 +85,42 @@ export default function ValuesSection() {
   return (
     <section
       aria-labelledby="values-heading"
-      className="py-[112px] max-[900px]:py-20 max-[600px]:py-16"
+      className="relative overflow-hidden pb-[112px] max-[900px]:pb-20 max-[600px]:pb-16"
     >
-      <Container>
-        <Reveal dir="up">
-          <SectionHeader
-            eyebrow="WHAT WE VALUE"
-            title="The principles behind every solution."
-            text="The standards that guide how we formulate chemicals, execute projects, and build long-term relationships with clients."
-            align="left"
-            headingId="values-heading"
-          />
-        </Reveal>
+      <DottedBackground color="slate" />
 
-        <StaggerContainer className="mt-12 grid grid-cols-3 gap-6 max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
+      {/* Dark Editorial Header Band with Handshake Visual */}
+      <div className="relative flex min-h-[340px] items-center overflow-hidden bg-navy pt-16 pb-28 sm:min-h-[380px] sm:pt-20 sm:pb-32">
+        <Image
+          src="/images/about-us/Values Visual.png"
+          alt="EnviroShield partnership and commitment to quality"
+          fill
+          quality={95}
+          sizes="100vw"
+          className="pointer-events-none object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy/85 via-navy/70 to-navy/55"
+        />
+
+        <Container className="relative z-10">
+          <Reveal dir="up">
+            <SectionHeader
+              eyebrow="WHAT WE VALUE"
+              title="The principles behind every solution."
+              text="The standards that guide how we formulate chemicals, execute projects, and build long-term relationships with clients."
+              light
+              align="left"
+              headingId="values-heading"
+            />
+          </Reveal>
+        </Container>
+      </div>
+
+      {/* Overlapping 6-Card Grid */}
+      <Container className="relative z-10 -mt-16 sm:-mt-20">
+        <StaggerContainer className="grid grid-cols-3 gap-6 max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
           {values.map((value, idx) => {
             const Icon = value.icon;
             const theme = VALUE_THEMES[idx % VALUE_THEMES.length];
@@ -104,7 +128,7 @@ export default function ValuesSection() {
             return (
               <StaggerItem key={value.title}>
                 <div
-                  className={`group h-full rounded-[20px] border border-line p-8 shadow-xs transition-all duration-500 hover:-translate-y-2 hover:shadow-xl ${theme.cardHover}`}
+                  className={`group h-full rounded-[20px] border border-line bg-white p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl ${theme.cardHover}`}
                 >
                   <span
                     className={`mb-6 grid size-13 place-items-center rounded-[14px] shadow-2xs transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 ${theme.iconBox}`}

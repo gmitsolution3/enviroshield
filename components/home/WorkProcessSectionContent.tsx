@@ -82,7 +82,7 @@ export default function WorkProcessSectionContent({
       aria-labelledby="process-heading"
       className="relative overflow-hidden bg-mist py-16 md:py-20 lg:py-28"
     >
-      <DottedBackground />
+      <DottedBackground color="cyan" />
 
       {/* Subtle architectural paint roller accent */}
       <div

@@ -26,7 +26,7 @@ export default async function TestimonialSection() {
       aria-labelledby="testimonials-heading"
       className="relative overflow-hidden bg-mist py-[112px] max-[900px]:py-20 max-[600px]:py-16"
     >
-      <DottedBackground />
+      <DottedBackground color="purple" />
       <Container className="grid grid-cols-2 items-center gap-10 lg:gap-14 xl:gap-[90px] max-[900px]:grid-cols-1 max-[900px]:gap-[30px]">
         <SectionHeader
           eyebrow="CLIENT TESTIMONIALS"

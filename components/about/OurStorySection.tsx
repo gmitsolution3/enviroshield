@@ -4,6 +4,7 @@ import {
   StaggerItem,
 } from "@/components/animations/reveal";
 import Container from "@/components/Container";
+import DottedBackground from "@/components/DottedBackground";
 import { Check } from "lucide-react";
 import { Fredoka } from "next/font/google";
 import Image from "next/image";
@@ -37,25 +38,21 @@ export default function OurStorySection() {
       aria-labelledby="our-story-heading"
       className="relative overflow-hidden py-[112px] max-[900px]:py-20 max-[600px]:py-16"
     >
-      {/* Ambient background decoration */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-blue/[0.04] blur-3xl"
-      />
+      <DottedBackground color="sky" />
 
       <Container className="grid grid-cols-2 items-center gap-10 lg:gap-14 xl:gap-[80px] max-[900px]:grid-cols-1 max-[900px]:gap-[50px]">
         <Reveal dir="image">
           <div className="flex flex-col gap-4">
-            {/* Full-width 16:9 Team Photo (who-we-are-2.png) */}
+            {/* Full-width 16:9 Who We Are Photo */}
             <div className="group relative aspect-[16/9] w-full overflow-hidden rounded-[20px] shadow-md">
               <Image
-                src="/images/who-we-are-2.png"
-                alt="Enviro Shield leadership and engineering team"
+                src="/images/about-us/Who We Are Photo.png"
+                alt="Enviro Shield leadership and Australian heritage"
                 fill
                 priority
                 quality={95}
                 sizes="(max-width: 900px) 100vw, 600px"
-                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <PhotoFx />
             </div>

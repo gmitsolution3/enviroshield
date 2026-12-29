@@ -4,6 +4,7 @@ import {
   StaggerItem,
 } from "@/components/animations/reveal";
 import Container from "@/components/Container";
+import DottedBackground from "@/components/DottedBackground";
 import { SectionHeader } from "@/components/SectionHeader";
 import { GraduationCap } from "lucide-react";
 import Image from "next/image";
@@ -57,6 +58,7 @@ export default function LeadershipSection() {
       aria-labelledby="leadership-heading"
       className="relative overflow-hidden py-[112px] max-[900px]:py-20 max-[600px]:py-16"
     >
+      <DottedBackground color="cyan" />
       <Container>
         <Reveal dir="up">
           <SectionHeader
