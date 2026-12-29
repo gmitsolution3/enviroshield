@@ -220,7 +220,7 @@ export default async function ProjectsPage({
                       key={project._id}
                       className={`mb-[18px] break-inside-avoid ${height} max-[600px]:h-[400px]`}
                     >
-                      <ProjectCard project={project} />
+                      <ProjectCard project={project} index={index} />
                     </StaggerItem>
                   );
                 })}

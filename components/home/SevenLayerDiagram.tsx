@@ -51,6 +51,49 @@ interface CalloutGeometry {
   };
 }
 
+interface StageTheme {
+  hex: string;
+  cardBorder: string;
+  badge: string;
+  linkText: string;
+  titleHover: string;
+}
+
+const STAGE_THEMES: Record<number, StageTheme> = {
+  0: {
+    hex: "#f78d1e",
+    cardBorder:
+      "border-paint-orange/40 hover:border-paint-orange hover:shadow-[0_22px_48px_-10px_rgba(247,141,30,0.32)]",
+    badge: "bg-paint-orange/12 text-paint-orange",
+    linkText: "text-paint-orange",
+    titleHover: "group-hover:text-paint-orange",
+  },
+  1: {
+    hex: "#ad208e",
+    cardBorder:
+      "border-paint-purple/40 hover:border-paint-purple hover:shadow-[0_22px_48px_-10px_rgba(173,32,142,0.32)]",
+    badge: "bg-paint-purple/12 text-paint-purple",
+    linkText: "text-paint-purple",
+    titleHover: "group-hover:text-paint-purple",
+  },
+  2: {
+    hex: "#00a7a3",
+    cardBorder:
+      "border-paint-cyan/40 hover:border-paint-cyan hover:shadow-[0_22px_48px_-10px_rgba(0,167,163,0.32)]",
+    badge: "bg-paint-cyan/12 text-paint-cyan",
+    linkText: "text-paint-cyan",
+    titleHover: "group-hover:text-paint-cyan",
+  },
+  3: {
+    hex: "#5eae59",
+    cardBorder:
+      "border-paint-green/40 hover:border-paint-green hover:shadow-[0_22px_48px_-10px_rgba(94,174,89,0.32)]",
+    badge: "bg-paint-green/12 text-paint-green",
+    linkText: "text-paint-green",
+    titleHover: "group-hover:text-paint-green",
+  },
+};
+
 const CALLOUT_GEOMETRY: Record<number, CalloutGeometry> = {
   0: {
     dotX: 198,
@@ -99,6 +142,7 @@ export function SevenLayerDiagram({
   const isVisible = Boolean(prefersReducedMotion || isInView);
 
   const activeCallout = CALLOUT_GEOMETRY[activeStep] ?? CALLOUT_GEOMETRY[0];
+  const activeTheme = STAGE_THEMES[activeStep] ?? STAGE_THEMES[0];
   const activeProduct = stageProducts[activeStep];
 
   const getStageMotionProps = (stageIndex: number) => {
@@ -760,7 +804,7 @@ export function SevenLayerDiagram({
                 cx={activeCallout.dotX}
                 cy={activeCallout.dotY}
                 r={10}
-                fill="#0b66c3"
+                fill={activeTheme.hex}
                 initial={{ scale: 0.6, opacity: 0 }}
                 animate={{
                   scale: [0.9, 1.35, 0.9],
@@ -777,7 +821,7 @@ export function SevenLayerDiagram({
                 cx={activeCallout.dotX}
                 cy={activeCallout.dotY}
                 r={4.5}
-                fill="#0b66c3"
+                fill={activeTheme.hex}
                 stroke="#ffffff"
                 strokeWidth={2}
                 initial={{ scale: 0, opacity: 0 }}
@@ -802,11 +846,11 @@ export function SevenLayerDiagram({
                   ease: [0.22, 1, 0.36, 1],
                 }}
               />
-              {/* Animated primary blue elbow line */}
+              {/* Animated colored elbow line */}
               <motion.path
                 d={activeCallout.path}
                 fill="none"
-                stroke="#0b66c3"
+                stroke={activeTheme.hex}
                 strokeWidth={2.25}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -848,7 +892,7 @@ export function SevenLayerDiagram({
           >
             <Link
               href={activeProduct.href}
-              className="group block overflow-hidden rounded-2xl border border-blue/25 bg-white/95 p-3.5 shadow-[0_18px_42px_-10px_rgba(0,51,78,0.28)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-blue hover:shadow-[0_22px_48px_-10px_rgba(11,102,195,0.34)] sm:p-4"
+              className={`group block overflow-hidden rounded-2xl border bg-white/95 p-3.5 shadow-[0_18px_42px_-10px_rgba(0,51,78,0.28)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 sm:p-4 ${activeTheme.cardBorder}`}
             >
               <div className="flex items-start gap-3">
                 {/* Product thumbnail */}
@@ -863,17 +907,21 @@ export function SevenLayerDiagram({
                   ) : (
                     <Layers
                       size={20}
-                      className="text-blue"
+                      className={activeTheme.linkText}
                       aria-hidden="true"
                     />
                   )}
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <span className="inline-block rounded-md bg-blue/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-blue">
+                  <span
+                    className={`inline-block rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] ${activeTheme.badge}`}
+                  >
                     {activeProduct.layerLabel}
                   </span>
-                  <h4 className="mt-1 truncate text-[14px] font-bold leading-snug text-navy transition-colors group-hover:text-blue sm:text-[15px]">
+                  <h4
+                    className={`mt-1 truncate text-[14px] font-bold leading-snug text-navy transition-colors sm:text-[15px] ${activeTheme.titleHover}`}
+                  >
                     {activeProduct.name}
                   </h4>
                   <span className="block font-mono text-[10px] font-medium text-ink/65">
@@ -886,7 +934,9 @@ export function SevenLayerDiagram({
                 {activeProduct.shortDescription}
               </p>
 
-              <div className="mt-3 flex items-center justify-between border-t border-line/70 pt-2.5 text-[11px] font-semibold text-blue">
+              <div
+                className={`mt-3 flex items-center justify-between border-t border-line/70 pt-2.5 text-[11px] font-semibold ${activeTheme.linkText}`}
+              >
                 <span>View product details</span>
                 <ArrowUpRight
                   size={14}

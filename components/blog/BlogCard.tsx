@@ -32,6 +32,51 @@ function PhotoFx() {
   );
 }
 
+interface BlogHoverTheme {
+  cardBorderHover: string;
+  titleHover: string;
+  arrowHover: string;
+}
+
+const BLOG_HOVER_THEMES: BlogHoverTheme[] = [
+  {
+    cardBorderHover: "hover:border-paint-green/45",
+    titleHover: "group-hover:text-paint-green",
+    arrowHover:
+      "group-hover:border-paint-green group-hover:bg-paint-green group-hover:text-white",
+  },
+  {
+    cardBorderHover: "hover:border-paint-purple/45",
+    titleHover: "group-hover:text-paint-purple",
+    arrowHover:
+      "group-hover:border-paint-purple group-hover:bg-paint-purple group-hover:text-white",
+  },
+  {
+    cardBorderHover: "hover:border-paint-orange/45",
+    titleHover: "group-hover:text-paint-orange",
+    arrowHover:
+      "group-hover:border-paint-orange group-hover:bg-paint-orange group-hover:text-white",
+  },
+  {
+    cardBorderHover: "hover:border-paint-cyan/45",
+    titleHover: "group-hover:text-paint-cyan",
+    arrowHover:
+      "group-hover:border-paint-cyan group-hover:bg-paint-cyan group-hover:text-white",
+  },
+  {
+    cardBorderHover: "hover:border-paint-sky/45",
+    titleHover: "group-hover:text-paint-sky",
+    arrowHover:
+      "group-hover:border-paint-sky group-hover:bg-paint-sky group-hover:text-white",
+  },
+  {
+    cardBorderHover: "hover:border-paint-slate/45",
+    titleHover: "group-hover:text-paint-slate",
+    arrowHover:
+      "group-hover:border-paint-slate group-hover:bg-paint-slate group-hover:text-white",
+  },
+];
+
 export default function BlogCard({
   post,
   index = 0,
@@ -40,6 +85,7 @@ export default function BlogCard({
   index?: number;
 }) {
   const reduce = useReducedMotion();
+  const hoverTheme = BLOG_HOVER_THEMES[index % BLOG_HOVER_THEMES.length];
 
   const publishedDate = post.publishedAt ? formatDate(post.publishedAt, { day: "2-digit" }) : null;
 
@@ -62,7 +108,7 @@ export default function BlogCard({
       <Link
         href={`/blog/${post.slug}`}
         aria-label={`Read ${post.title}`}
-        className="flex h-full flex-col overflow-hidden rounded-[18px] border border-line bg-white transition-[border-color,box-shadow] duration-300 hover:border-blue/40 hover:shadow-[0_18px_40px_-16px_rgba(0,51,78,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+        className={`flex h-full flex-col overflow-hidden rounded-[18px] border border-line bg-white transition-[border-color,box-shadow] duration-300 hover:shadow-[0_18px_40px_-16px_rgba(0,51,78,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue ${hoverTheme.cardBorderHover}`}
       >
         {/* Cover */}
         <div className="relative aspect-[16/10] shrink-0 overflow-hidden bg-mist">
@@ -101,7 +147,9 @@ export default function BlogCard({
             </time>
           )}
 
-          <h3 className="mb-3 line-clamp-2 text-[22px] font-extrabold leading-[1.2] tracking-[-0.03em] text-navy transition-colors duration-300 group-hover:text-blue">
+          <h3
+            className={`mb-3 line-clamp-2 text-[22px] font-extrabold leading-[1.2] tracking-[-0.03em] text-navy transition-colors duration-300 ${hoverTheme.titleHover}`}
+          >
             {post.title}
           </h3>
 
@@ -139,7 +187,7 @@ export default function BlogCard({
 
             <span
               aria-hidden="true"
-              className="grid size-10 shrink-0 place-items-center rounded-full border border-line text-navy transition-colors duration-300 group-hover:border-blue group-hover:bg-blue group-hover:text-white"
+              className={`grid size-10 shrink-0 place-items-center rounded-full border border-line text-navy transition-colors duration-300 ${hoverTheme.arrowHover}`}
             >
               <ArrowUpRight
                 size={18}

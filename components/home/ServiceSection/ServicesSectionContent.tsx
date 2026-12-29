@@ -24,7 +24,7 @@ import {
 } from "lucide-react";
 import Container from "@/components/Container";
 import { SectionHeader } from "@/components/SectionHeader";
-import { Button } from "@/components/Button";
+import { Button, type ButtonColor } from "@/components/Button";
 import { EASE } from "@/components/animations/variants";
 import type { IService } from "@/types";
 
@@ -63,6 +63,74 @@ function getServiceIcon(name?: string, slug?: string) {
     return Flame;
   return Layers;
 }
+
+interface ServiceTabTheme {
+  buttonColor: ButtonColor;
+  activeTab: string;
+  idleIcon: string;
+  idleNumber: string;
+  idleHover: string;
+  ring: string;
+}
+
+const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
+  {
+    buttonColor: "cyan",
+    activeTab: "bg-paint-cyan text-white shadow-md shadow-paint-cyan/25",
+    idleIcon: "bg-paint-cyan/12 text-paint-cyan",
+    idleNumber: "text-paint-cyan",
+    idleHover: "hover:bg-paint-cyan/[0.06] hover:text-navy",
+    ring: "focus-visible:ring-paint-cyan",
+  },
+  {
+    buttonColor: "sky",
+    activeTab: "bg-paint-sky text-white shadow-md shadow-paint-sky/25",
+    idleIcon: "bg-paint-sky/12 text-paint-sky",
+    idleNumber: "text-paint-sky",
+    idleHover: "hover:bg-paint-sky/[0.06] hover:text-navy",
+    ring: "focus-visible:ring-paint-sky",
+  },
+  {
+    buttonColor: "purple",
+    activeTab: "bg-paint-purple text-white shadow-md shadow-paint-purple/25",
+    idleIcon: "bg-paint-purple/12 text-paint-purple",
+    idleNumber: "text-paint-purple",
+    idleHover: "hover:bg-paint-purple/[0.06] hover:text-navy",
+    ring: "focus-visible:ring-paint-purple",
+  },
+  {
+    buttonColor: "green",
+    activeTab: "bg-paint-green text-white shadow-md shadow-paint-green/25",
+    idleIcon: "bg-paint-green/12 text-paint-green",
+    idleNumber: "text-paint-green",
+    idleHover: "hover:bg-paint-green/[0.06] hover:text-navy",
+    ring: "focus-visible:ring-paint-green",
+  },
+  {
+    buttonColor: "orange",
+    activeTab: "bg-paint-orange text-white shadow-md shadow-paint-orange/25",
+    idleIcon: "bg-paint-orange/12 text-paint-orange",
+    idleNumber: "text-paint-orange",
+    idleHover: "hover:bg-paint-orange/[0.06] hover:text-navy",
+    ring: "focus-visible:ring-paint-orange",
+  },
+  {
+    buttonColor: "slate",
+    activeTab: "bg-paint-slate text-white shadow-md shadow-paint-slate/25",
+    idleIcon: "bg-paint-slate/12 text-paint-slate",
+    idleNumber: "text-paint-slate",
+    idleHover: "hover:bg-paint-slate/[0.06] hover:text-navy",
+    ring: "focus-visible:ring-paint-slate",
+  },
+  {
+    buttonColor: "blue",
+    activeTab: "bg-blue text-white shadow-md shadow-blue/25",
+    idleIcon: "bg-blue/12 text-blue",
+    idleNumber: "text-blue",
+    idleHover: "hover:bg-blue/[0.06] hover:text-navy",
+    ring: "focus-visible:ring-blue",
+  },
+];
 
 export default function ServicesSectionContent({
   services,
@@ -193,6 +261,8 @@ export default function ServicesSectionContent({
   const activeIndex = displayItems.findIndex((it) => it.id === activeId);
   const currentSafeIndex = activeIndex >= 0 ? activeIndex : 0;
   const activeSolution = displayItems[currentSafeIndex] ?? displayItems[0];
+  const activeTheme =
+    SERVICE_TAB_THEMES[currentSafeIndex % SERVICE_TAB_THEMES.length];
 
   const selectIndex = (index: number) => {
     if (index >= 0 && index < displayItems.length) {
@@ -390,6 +460,8 @@ export default function ServicesSectionContent({
                 {displayItems.map((item, index) => {
                   const isSelected = activeSolution?.id === item.id;
                   const IconComponent = item.icon;
+                  const theme =
+                    SERVICE_TAB_THEMES[index % SERVICE_TAB_THEMES.length];
 
                   return (
                     <button
@@ -398,17 +470,17 @@ export default function ServicesSectionContent({
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => selectIndex(index)}
-                      className={`group relative flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue ${
+                      className={`group relative flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 ${theme.ring} ${
                         isSelected
-                          ? "bg-navy text-white shadow-md shadow-navy/25"
-                          : "bg-slate-50/80 text-slate-700 hover:bg-slate-100 hover:text-navy"
+                          ? theme.activeTab
+                          : `bg-slate-50/80 text-slate-700 ${theme.idleHover}`
                       }`}
                     >
                       <div
                         className={`flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
                           isSelected
-                            ? "bg-white/15 text-paste"
-                            : "bg-white text-slate-500 shadow-sm group-hover:text-blue"
+                            ? "bg-white/20 text-white"
+                            : `${theme.idleIcon} shadow-xs`
                         }`}
                       >
                         <IconComponent size={18} />
@@ -418,7 +490,7 @@ export default function ServicesSectionContent({
                         <div className="flex items-center gap-1.5">
                           <span
                             className={`text-[10px] font-black tracking-wider uppercase ${
-                              isSelected ? "text-paste" : "text-blue"
+                              isSelected ? "text-white/90" : theme.idleNumber
                             }`}
                           >
                             {item.number}
@@ -430,7 +502,7 @@ export default function ServicesSectionContent({
                         <span
                           className={`block max-w-[140px] truncate text-[10px] font-medium transition-colors ${
                             isSelected
-                              ? "text-slate-300"
+                              ? "text-white/80"
                               : "text-slate-400 group-hover:text-slate-500"
                           }`}
                         >
@@ -512,7 +584,7 @@ export default function ServicesSectionContent({
 
                       {/* CTA Action Buttons */}
                       <div className="mt-8 flex flex-wrap items-center gap-4 pt-2">
-                        <Button href="/contact" color="cyan">
+                        <Button href="/contact" color={activeTheme.buttonColor}>
                           Request On-Site Assessment
                         </Button>
 

@@ -610,9 +610,9 @@ export default async function ProjectDetailPage({
             </div>
 
             <StaggerContainer className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-5">
-              {related.map((item) => (
+              {related.map((item, index) => (
                 <StaggerItem key={item._id} className="h-[440px]">
-                  <ProjectCard project={item} />
+                  <ProjectCard project={item} index={index} />
                 </StaggerItem>
               ))}
             </StaggerContainer>

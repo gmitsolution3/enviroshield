@@ -135,6 +135,23 @@ function HexSpacer() {
 /* A single white hexagon holding one PNG logo.
    The animation lives on an OUTER wrapper so it never fights with
    the hover transform on the inner element. */
+const CLIENT_HEX_SHADOWS = [
+  "drop-shadow-[0_6px_14px_rgba(173,32,142,0.14)] hover:drop-shadow-[0_16px_26px_rgba(173,32,142,0.34)]",
+  "drop-shadow-[0_6px_14px_rgba(38,145,201,0.14)] hover:drop-shadow-[0_16px_26px_rgba(38,145,201,0.34)]",
+  "drop-shadow-[0_6px_14px_rgba(0,167,163,0.14)] hover:drop-shadow-[0_16px_26px_rgba(0,167,163,0.34)]",
+  "drop-shadow-[0_6px_14px_rgba(94,174,89,0.14)] hover:drop-shadow-[0_16px_26px_rgba(94,174,89,0.34)]",
+  "drop-shadow-[0_6px_14px_rgba(247,141,30,0.14)] hover:drop-shadow-[0_16px_26px_rgba(247,141,30,0.34)]",
+  "drop-shadow-[0_6px_14px_rgba(79,84,104,0.14)] hover:drop-shadow-[0_16px_26px_rgba(79,84,104,0.34)]",
+];
+
+function getClientShadowClass(seed: string): string {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i += 1) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  return CLIENT_HEX_SHADOWS[hash % CLIENT_HEX_SHADOWS.length];
+}
+
 function PartnerHex({
   client,
   order,
@@ -144,6 +161,8 @@ function PartnerHex({
   order: number; // position in the wave (0 = first to appear)
   phase: Phase;
 }) {
+  const shadowClass = getClientShadowClass(client.name);
+
   return (
     <div
       className={`hex-anim hex-${phase}`}
@@ -156,7 +175,7 @@ function PartnerHex({
     >
       <div
         title={client.name}
-        className="group relative cursor-pointer drop-shadow-[0_6px_14px_rgba(0,51,78,0.08)] transition-all duration-300 hover:z-20 hover:-translate-y-1 hover:scale-[1.07] hover:drop-shadow-[0_16px_26px_rgba(1,110,220,0.22)]"
+        className={`group relative cursor-pointer transition-all duration-300 hover:z-20 hover:-translate-y-1 hover:scale-[1.07] ${shadowClass}`}
         style={{ width: "var(--hw)", height: "var(--hh)" }}
       >
         <div className={`absolute inset-0 bg-white ${HEX_CLIP}`}>

@@ -706,8 +706,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </Reveal>
 
               <div className="grid grid-cols-3 gap-6 max-[1000px]:grid-cols-2 max-[600px]:grid-cols-1">
-                {related.map((item) => (
-                  <ProductCard key={item._id} product={item} />
+                {related.map((item, index) => (
+                  <ProductCard key={item._id} product={item} index={index} />
                 ))}
               </div>
             </div>

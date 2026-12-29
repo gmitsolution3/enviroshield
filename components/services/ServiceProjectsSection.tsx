@@ -68,7 +68,7 @@ export default function ServiceProjectsSection({
                 key={project._id}
                 className={`mb-5 break-inside-avoid ${height}`}
               >
-                <ProjectCard project={project} />
+                <ProjectCard project={project} index={index} />
               </StaggerItem>
             );
           })}

@@ -2,18 +2,78 @@ import { FileText, ImageOff } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { Button } from "@/components/Button";
+import { Button, type ButtonColor } from "@/components/Button";
 import { getProductImageUrl } from "@/lib/products/images";
 import { getTrustedTdsUrl } from "@/lib/products/tds";
 import type { IPublishedProduct } from "@/types/product.type";
 
 const CURRENCY = "৳";
 
+interface ProductCardTheme {
+  buttonColor: ButtonColor;
+  cardClass: string;
+  priceText: string;
+}
+
+const PRODUCT_CARD_THEMES: ProductCardTheme[] = [
+  {
+    buttonColor: "purple",
+    cardClass:
+      "border-paint-purple/25 shadow-[0_8px_24px_rgba(173,32,142,0.08)] hover:border-paint-purple hover:shadow-[0_18px_40px_rgba(173,32,142,0.22)]",
+    priceText: "text-paint-purple",
+  },
+  {
+    buttonColor: "cyan",
+    cardClass:
+      "border-paint-cyan/25 shadow-[0_8px_24px_rgba(0,167,163,0.08)] hover:border-paint-cyan hover:shadow-[0_18px_40px_rgba(0,167,163,0.22)]",
+    priceText: "text-paint-cyan",
+  },
+  {
+    buttonColor: "orange",
+    cardClass:
+      "border-paint-orange/25 shadow-[0_8px_24px_rgba(247,141,30,0.08)] hover:border-paint-orange hover:shadow-[0_18px_40px_rgba(247,141,30,0.22)]",
+    priceText: "text-paint-orange",
+  },
+  {
+    buttonColor: "sky",
+    cardClass:
+      "border-paint-sky/25 shadow-[0_8px_24px_rgba(38,145,201,0.08)] hover:border-paint-sky hover:shadow-[0_18px_40px_rgba(38,145,201,0.22)]",
+    priceText: "text-paint-sky",
+  },
+  {
+    buttonColor: "green",
+    cardClass:
+      "border-paint-green/25 shadow-[0_8px_24px_rgba(94,174,89,0.08)] hover:border-paint-green hover:shadow-[0_18px_40px_rgba(94,174,89,0.22)]",
+    priceText: "text-paint-green",
+  },
+  {
+    buttonColor: "slate",
+    cardClass:
+      "border-paint-slate/25 shadow-[0_8px_24px_rgba(79,84,104,0.08)] hover:border-paint-slate hover:shadow-[0_18px_40px_rgba(79,84,104,0.22)]",
+    priceText: "text-paint-slate",
+  },
+];
+
+function getProductThemeIndex(seed: string): number {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i += 1) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  return hash % PRODUCT_CARD_THEMES.length;
+}
+
 export function ProductCard({
   product,
+  index,
 }: {
   product: IPublishedProduct;
+  index?: number;
 }) {
+  const themeIndex =
+    typeof index === "number"
+      ? index % PRODUCT_CARD_THEMES.length
+      : getProductThemeIndex(product._id || product.slug || product.name);
+  const theme = PRODUCT_CARD_THEMES[themeIndex];
   const name = product.name;
   const slug = product.slug;
   const category = product.categoryId?.name || "Product";
@@ -44,7 +104,9 @@ export function ProductCard({
     !outOfStock && availableQuantity <= threshold;
 
   return (
-    <article className="group/card relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-500 hover:-translate-y-1 hover:border-blue/30 hover:shadow-[0_18px_40px_rgba(0,51,78,0.12)]">
+    <article
+      className={`group/card relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white transition-all duration-500 hover:-translate-y-1 ${theme.cardClass}`}
+    >
       <Link
         href={detailsHref}
         aria-label={`View ${name}`}
@@ -124,7 +186,7 @@ export function ProductCard({
               {product.variants && product.variants.length > 1 ? "Starting from" : "Price"}
             </p>
 
-            <p className="text-[22px] font-extrabold leading-none text-blue">
+            <p className={`text-[22px] font-extrabold leading-none ${theme.priceText}`}>
               {(() => {
                 const variants = product.variants || [];
                 const lowestPrice =
@@ -159,7 +221,7 @@ export function ProductCard({
         <Button
           href={detailsHref}
           variant="outline"
-          color="purple"
+          color={theme.buttonColor}
           fullWidth
           className="mt-2"
         >

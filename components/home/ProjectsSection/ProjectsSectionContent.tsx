@@ -64,7 +64,7 @@ export default function ProjectsSectionContent({
                   delay: (index % 4) * 0.08,
                 }}
               >
-                <ProjectCard project={project} />
+                <ProjectCard project={project} index={index} />
               </motion.div>
             ))}
           </div>

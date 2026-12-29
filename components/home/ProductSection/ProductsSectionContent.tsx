@@ -233,12 +233,12 @@ export default function ProductsSectionContent({
 
         {products.length > 0 ? (
           <StaggerContainer className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-[25px]">
-            {products.map((product) => (
+            {products.map((product, index) => (
               <StaggerItem
                 key={product._id}
                 data-category={product.categoryId?.name}
               >
-                <ProductCard product={product} />
+                <ProductCard product={product} index={index} />
               </StaggerItem>
             ))}
           </StaggerContainer>

@@ -6,12 +6,59 @@ import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 
+interface ProjectHoverTheme {
+  captionHoverBg: string;
+  arrowHoverText: string;
+}
+
+const PROJECT_HOVER_THEMES: ProjectHoverTheme[] = [
+  {
+    captionHoverBg: "group-hover:bg-paint-orange",
+    arrowHoverText: "group-hover:text-paint-orange",
+  },
+  {
+    captionHoverBg: "group-hover:bg-paint-purple",
+    arrowHoverText: "group-hover:text-paint-purple",
+  },
+  {
+    captionHoverBg: "group-hover:bg-paint-cyan",
+    arrowHoverText: "group-hover:text-paint-cyan",
+  },
+  {
+    captionHoverBg: "group-hover:bg-paint-green",
+    arrowHoverText: "group-hover:text-paint-green",
+  },
+  {
+    captionHoverBg: "group-hover:bg-paint-sky",
+    arrowHoverText: "group-hover:text-paint-sky",
+  },
+  {
+    captionHoverBg: "group-hover:bg-paint-slate",
+    arrowHoverText: "group-hover:text-paint-slate",
+  },
+];
+
+function getHoverThemeIndex(seed: string): number {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i += 1) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+  return hash % PROJECT_HOVER_THEMES.length;
+}
+
 export default function ProjectCard({
   project,
+  index,
 }: {
   project: IProject;
+  index?: number;
 }) {
   const reduce = useReducedMotion();
+  const hoverThemeIndex =
+    typeof index === "number"
+      ? index % PROJECT_HOVER_THEMES.length
+      : getHoverThemeIndex(project._id || project.slug || project.title);
+  const hoverTheme = PROJECT_HOVER_THEMES[hoverThemeIndex];
 
   const location = [
     project?.location?.area,
@@ -67,9 +114,11 @@ export default function ProjectCard({
         )}
 
         {/* Caption tab, cut into the bottom-left corner */}
-        <div className="absolute bottom-0 left-0 w-[calc(100%-72px)] rounded-tr-[24px] bg-white px-6 pb-6 pt-5 transition-colors duration-300 group-hover:bg-navy max-[600px]:px-5 max-[600px]:pb-5">
+        <div
+          className={`absolute bottom-0 left-0 w-[calc(100%-72px)] rounded-tr-[24px] bg-white px-6 pb-6 pt-5 transition-colors duration-300 max-[600px]:px-5 max-[600px]:pb-5 ${hoverTheme.captionHoverBg}`}
+        >
           {location && (
-            <p className="mb-2 flex items-center gap-1.5 text-[12px] font-bold text-blue transition-colors duration-300 group-hover:text-paste">
+            <p className="mb-2 flex items-center gap-1.5 text-[12px] font-bold text-blue transition-colors duration-300 group-hover:text-white/90">
               <MapPin
                 size={13}
                 aria-hidden="true"
@@ -84,7 +133,7 @@ export default function ProjectCard({
           </h3>
 
           {completionDate && (
-            <p className="mt-3 flex items-center gap-1.5 text-[12px] font-medium text-ink/70 transition-colors duration-300 group-hover:text-white/70">
+            <p className="mt-3 flex items-center gap-1.5 text-[12px] font-medium text-ink/70 transition-colors duration-300 group-hover:text-white/80">
               <CalendarDays
                 size={13}
                 aria-hidden="true"
@@ -98,7 +147,7 @@ export default function ProjectCard({
         {/* Arrow tab, cut into the bottom-right corner */}
         <span
           aria-hidden="true"
-          className="absolute bottom-0 right-0 grid size-[72px] place-items-center rounded-tl-[24px] bg-blue text-white transition-colors duration-300 group-hover:bg-white group-hover:text-navy"
+          className={`absolute bottom-0 right-0 grid size-[72px] place-items-center rounded-tl-[24px] bg-blue text-white transition-colors duration-300 group-hover:bg-white ${hoverTheme.arrowHoverText}`}
         >
           <ArrowUpRight
             size={24}

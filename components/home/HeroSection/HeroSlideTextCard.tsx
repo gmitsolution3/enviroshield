@@ -7,7 +7,13 @@ import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 
-const HERO_SLIDE_COLORS: ButtonColor[] = ["orange", "sky", "cyan", "purple"];
+const HERO_SLIDE_THEMES: { color: ButtonColor; highlightClass: string }[] = [
+  { color: "green", highlightClass: "text-paint-green" },
+  { color: "sky", highlightClass: "text-paint-sky" },
+  { color: "cyan", highlightClass: "text-paint-cyan" },
+  { color: "purple", highlightClass: "text-paint-purple" },
+  { color: "slate", highlightClass: "text-paint-slate" },
+];
 
 interface HeroSlideTextCardProps {
   slide: ISlide;
@@ -16,10 +22,10 @@ interface HeroSlideTextCardProps {
   reduce: boolean | null;
 }
 
-function renderHeadingLine(line: string) {
+function renderHeadingLine(line: string, highlightClass: string) {
   return line.split(/(\*[^*]+\*)/g).map((part, i) =>
     part.length > 2 && part.startsWith("*") && part.endsWith("*") ? (
-      <span key={i} className="text-blue">
+      <span key={i} className={highlightClass}>
         {part.slice(1, -1)}
       </span>
     ) : (
@@ -36,7 +42,8 @@ export default function HeroSlideTextCard({
   reduce,
 }: HeroSlideTextCardProps) {
   const headingLines = slide.heading.split("\n");
-  const ctaColor = HERO_SLIDE_COLORS[slideIndex % HERO_SLIDE_COLORS.length];
+  const slideTheme =
+    HERO_SLIDE_THEMES[slideIndex % HERO_SLIDE_THEMES.length];
 
   return (
     <div
@@ -70,7 +77,7 @@ export default function HeroSlideTextCard({
           <h1 className="mb-2.5 sm:mb-4 2xl:mb-5 text-[clamp(26px,5.2vw,46px)] 2xl:text-[58px] font-extrabold leading-[1.14] sm:leading-[1.06] tracking-[-0.03em] text-white">
             {headingLines.map((line, i) => (
               <span key={i}>
-                {renderHeadingLine(line)}
+                {renderHeadingLine(line, slideTheme.highlightClass)}
                 {i < headingLines.length - 1 && <br />}
               </span>
             ))}
@@ -85,7 +92,7 @@ export default function HeroSlideTextCard({
           <div className="flex items-center gap-5">
             <Button
               href={slide.href}
-              color={ctaColor}
+              color={slideTheme.color}
               className="max-[600px]:min-h-10 max-[600px]:px-5 max-[600px]:text-[13px] shadow-lg"
             >
               {slide.cta}

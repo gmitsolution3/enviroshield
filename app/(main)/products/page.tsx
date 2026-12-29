@@ -592,12 +592,12 @@ export default async function ProductsPage({
                     className="grid grid-cols-3 gap-x-6 gap-y-10 max-[1200px]:grid-cols-2 max-[600px]:grid-cols-1"
                     id="product-grid"
                   >
-                    {productResponse.data.map((product) => (
+                    {productResponse.data.map((product, index) => (
                       <div
                         key={product._id}
                         data-category={product.categoryId?.name}
                       >
-                        <ProductCard product={product} />
+                        <ProductCard product={product} index={index} />
                       </div>
                     ))}
                   </div>
