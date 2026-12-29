@@ -32,7 +32,7 @@ function StarburstIcon({ className = "size-4 text-ink/50 fill-current shrink-0" 
 
 export default function MarqueeSection() {
   const shouldReduceMotion = useReducedMotion();
-  const sequence = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+  const sequence = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 
   return (
     <section
@@ -54,7 +54,7 @@ export default function MarqueeSection() {
               x: {
                 repeat: Infinity,
                 repeatType: "loop",
-                duration: 45,
+                duration: 67,
                 ease: "linear",
               },
             }}
@@ -62,19 +62,20 @@ export default function MarqueeSection() {
             {[0, 1].map((seqIdx) => (
               <div key={seqIdx} className="flex shrink-0 items-center">
                 {sequence.map((text, idx) => {
-                  const textColor = MARQUEE_COLORS[idx % MARQUEE_COLORS.length];
-                  const iconColor =
-                    MARQUEE_COLORS[(idx + 1) % MARQUEE_COLORS.length];
+                  const itemColor = MARQUEE_COLORS[idx % MARQUEE_COLORS.length];
                   return (
-                    <div key={`seq${seqIdx}-${idx}`} className="flex shrink-0 items-center">
+                    <div
+                      key={`seq${seqIdx}-${idx}`}
+                      className="flex shrink-0 items-center pr-5 sm:pr-7"
+                    >
+                      <StarburstIcon
+                        className={`mr-3 sm:mr-3.5 size-3.5 sm:size-4 fill-current shrink-0 ${itemColor}`}
+                      />
                       <span
-                        className={`shrink-0 text-xs sm:text-[13px] md:text-sm font-extrabold uppercase tracking-[0.14em] whitespace-nowrap ${textColor}`}
+                        className={`shrink-0 text-xs sm:text-[13px] md:text-sm font-extrabold uppercase tracking-[0.14em] whitespace-nowrap ${itemColor}`}
                       >
                         {text}
                       </span>
-                      <StarburstIcon
-                        className={`mx-6 sm:mx-8 size-3.5 sm:size-4 fill-current shrink-0 ${iconColor}`}
-                      />
                     </div>
                   );
                 })}
