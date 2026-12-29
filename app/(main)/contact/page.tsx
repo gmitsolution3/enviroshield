@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     url: `${siteUrl}/contact`,
     images: [
       {
-        url: "/images/contact-banner.png",
+        url: "/images/page banners/contact-banner.png",
         width: 1200,
         height: 630,
         alt: "Contact Enviroshield for waterproofing, flooring and protective coating consultation",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     title: "Contact Enviro Shield | Waterproofing & Flooring Bangladesh",
     description:
       "Contact Enviro Shield in Bangladesh for waterproofing, waterproofing paint, heatproofing, epoxy flooring, PU flooring, injection grouting, expansion joint sealing, sports flooring, polished concrete, 3D epoxy flooring, floor hardener, and ETP coating. Request a consultation for your project.",
-    images: ["/images/contact-banner.png"],
+    images: ["/images/page banners/contact-banner.png"],
   },
 };
 
@@ -130,7 +130,7 @@ export default function ContactPage() {
         eyebrow="CONTACT US"
         title="Let's create something beautiful together."
         text="Tell us a little about your space and what you have in mind. We will get back to you with clear next steps."
-        image="/images/contact-banner.png"
+        image="/images/page banners/contact-banner.png"
         imageAlt="Contact Enviroshield"
       />
 

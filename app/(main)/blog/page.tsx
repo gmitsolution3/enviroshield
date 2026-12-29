@@ -88,7 +88,7 @@ export async function generateMetadata({
       url: canonical,
       images: [
         {
-          url: "/images/blog-banner.png",
+          url: "/images/page banners/news-banner.png",
           width: 1200,
           height: 630,
           alt: "Enviroshield painting, flooring and protective coating journal",
@@ -100,7 +100,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/blog-banner.png"],
+      images: ["/images/page banners/news-banner.png"],
     },
   };
 }
@@ -165,7 +165,7 @@ export default async function BlogPage({
         eyebrow="NEWS"
         title="Ideas, guides, and news for better spaces."
         text="Practical advice, industry news, and expert updates from our team."
-        image="/images/blog-banner.png"
+        image="/images/page banners/news-banner.png"
         imageAlt="Enviroshield news and insights"
       />
 

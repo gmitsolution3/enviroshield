@@ -110,28 +110,29 @@ export function ProductCard({
       <Link
         href={detailsHref}
         aria-label={`View ${name}`}
-        className="relative block aspect-[4/3] overflow-hidden bg-mist"
+        className="relative block aspect-[4/3] overflow-hidden bg-white p-4 sm:p-5"
       >
         {safeImageUrl ? (
-          <Image
-            src={safeImageUrl}
-            alt={imageAlt || name}
-            fill
-            sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className={`object-cover transition-transform duration-700 ease-out group-hover/card:scale-105 ${
-              outOfStock ? "opacity-60 grayscale" : ""
-            }`}
-          />
+          <div className="relative h-full w-full">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-10 bottom-0 h-5 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,51,78,0.16)_0%,transparent_72%)] transition-transform duration-500 ease-out group-hover/card:scale-90 group-hover/card:opacity-75"
+            />
+            <Image
+              src={safeImageUrl}
+              alt={imageAlt || name}
+              fill
+              sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              className={`object-contain mix-blend-multiply drop-shadow-[0_14px_18px_rgba(0,51,78,0.16)] transition-all duration-500 ease-out group-hover/card:-translate-y-1.5 group-hover/card:scale-105 group-hover/card:drop-shadow-[0_22px_26px_rgba(0,51,78,0.24)] ${
+                outOfStock ? "opacity-60 grayscale" : ""
+              }`}
+            />
+          </div>
         ) : (
           <span className="flex h-full w-full items-center justify-center text-ink/30">
             <ImageOff size={40} aria-hidden="true" />
           </span>
         )}
-
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white/60 to-transparent"
-        />
       </Link>
 
       <div className="pointer-events-none absolute left-4 top-4 flex flex-col items-start gap-2">
