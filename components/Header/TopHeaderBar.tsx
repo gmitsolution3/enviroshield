@@ -63,7 +63,7 @@ export default function TopHeaderBar({
       <Container className="flex h-full items-center justify-between">
         {/* Contact Information */}
         <span className="flex items-center gap-[7px] font-normal text-ink/75 truncate max-w-[280px] min-[1150px]:max-w-[420px] 2xl:max-w-none">
-          <MapPin size={15} className="shrink-0 text-blue" aria-hidden="true" />
+          <MapPin size={15} className="shrink-0 text-paint-cyan" aria-hidden="true" />
           <span className="truncate">House #13~15, Road # 22, Block # B, Bauniabad R/A, Mirpur-11, Dhaka-1216</span>
         </span>
 
@@ -71,17 +71,17 @@ export default function TopHeaderBar({
           <span className="flex items-center gap-3 min-[1150px]:gap-6">
             <a
               href="mailto:info@enviroshieldbd.com"
-              className="hidden lg:flex items-center gap-[7px] text-ink/75 transition-colors hover:text-blue"
+              className="hidden lg:flex items-center gap-[7px] text-ink/75 transition-colors hover:text-paint-purple"
             >
-              <Mail size={15} className="text-blue" aria-hidden="true" />
+              <Mail size={15} className="text-paint-purple" aria-hidden="true" />
               info@enviroshieldbd.com
             </a>
 
             <a
               href="tel:+8801613220101"
-              className="flex items-center gap-[7px] text-ink/75 transition-colors hover:text-blue whitespace-nowrap"
+              className="flex items-center gap-[7px] text-ink/75 transition-colors hover:text-paint-orange whitespace-nowrap"
             >
-              <Phone size={15} className="text-blue" aria-hidden="true" />
+              <Phone size={15} className="text-paint-orange" aria-hidden="true" />
               +880 1613-220101
             </a>
           </span>

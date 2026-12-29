@@ -207,24 +207,33 @@ export default function AboutSection() {
 
           <StaggerContainer className="mb-[30px] grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-[22px] sm:gap-y-[15px] min-[901px]:grid-cols-1 xl:grid-cols-2">
             {[
-              "Australian Brand Founded in 2009",
-              "Operating in Bangladesh Since 2017",
-              "Proven 7-Layer Waterproofing System",
-              "Imported Raw Materials (UK, Germany, Australia, China)",
-              "In-House Construction Chemical Manufacturing",
-              "20+ Certified Engineers & 130 Applicators",
+              { text: "Australian Brand Founded in 2009", dot: "bg-paint-purple" },
+              { text: "Operating in Bangladesh Since 2017", dot: "bg-paint-sky" },
+              { text: "Proven 7-Layer Waterproofing System", dot: "bg-paint-cyan" },
+              {
+                text: "Imported Raw Materials (UK, Germany, Australia, China)",
+                dot: "bg-paint-green",
+              },
+              {
+                text: "In-House Construction Chemical Manufacturing",
+                dot: "bg-paint-orange",
+              },
+              {
+                text: "20+ Certified Engineers & 130 Applicators",
+                dot: "bg-paint-slate",
+              },
             ].map((item) => (
               <StaggerItem
-                key={item}
+                key={item.text}
                 className="flex items-center gap-2 text-[14px] font-medium text-navy"
               >
                 <span
-                  className="grid h-5 w-5 flex-none place-items-center rounded-full bg-blue text-white"
+                  className={`grid h-5 w-5 flex-none place-items-center rounded-full text-white ${item.dot}`}
                   aria-hidden="true"
                 >
                   <Check size={12} strokeWidth={3.5} />
                 </span>
-                {item}
+                {item.text}
               </StaggerItem>
             ))}
           </StaggerContainer>

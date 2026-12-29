@@ -165,35 +165,89 @@ export default function ContactPage() {
             </Reveal>
 
             <StaggerContainer className="grid gap-3">
-              {faqs.map((faq, index) => (
-                <StaggerItem key={faq.q}>
-                  <details
-                    name="faq"
-                    className="group relative overflow-hidden rounded-[14px] border border-line bg-white transition-all duration-300 hover:border-blue/40 open:border-blue/40 open:shadow-[0_10px_30px_-14px_rgba(1,110,220,0.35)]"
-                  >
-                    {/* active accent bar */}
-                    <span className="pointer-events-none absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-gradient-to-b from-blue to-deep transition-transform duration-300 group-open:scale-y-100" />
+              {faqs.map((faq, index) => {
+                const faqThemes = [
+                  {
+                    details:
+                      "hover:border-paint-purple/45 open:border-paint-purple/45 open:shadow-[0_10px_30px_-14px_rgba(173,32,142,0.32)]",
+                    bar: "bg-paint-purple",
+                    num: "text-paint-purple/55 group-open:text-paint-purple",
+                    plus: "group-hover:border-paint-purple/45 group-open:border-paint-purple group-open:bg-paint-purple",
+                  },
+                  {
+                    details:
+                      "hover:border-paint-sky/45 open:border-paint-sky/45 open:shadow-[0_10px_30px_-14px_rgba(38,145,201,0.32)]",
+                    bar: "bg-paint-sky",
+                    num: "text-paint-sky/55 group-open:text-paint-sky",
+                    plus: "group-hover:border-paint-sky/45 group-open:border-paint-sky group-open:bg-paint-sky",
+                  },
+                  {
+                    details:
+                      "hover:border-paint-cyan/45 open:border-paint-cyan/45 open:shadow-[0_10px_30px_-14px_rgba(0,167,163,0.32)]",
+                    bar: "bg-paint-cyan",
+                    num: "text-paint-cyan/55 group-open:text-paint-cyan",
+                    plus: "group-hover:border-paint-cyan/45 group-open:border-paint-cyan group-open:bg-paint-cyan",
+                  },
+                  {
+                    details:
+                      "hover:border-paint-green/45 open:border-paint-green/45 open:shadow-[0_10px_30px_-14px_rgba(94,174,89,0.32)]",
+                    bar: "bg-paint-green",
+                    num: "text-paint-green/55 group-open:text-paint-green",
+                    plus: "group-hover:border-paint-green/45 group-open:border-paint-green group-open:bg-paint-green",
+                  },
+                  {
+                    details:
+                      "hover:border-paint-orange/45 open:border-paint-orange/45 open:shadow-[0_10px_30px_-14px_rgba(247,141,30,0.32)]",
+                    bar: "bg-paint-orange",
+                    num: "text-paint-orange/55 group-open:text-paint-orange",
+                    plus: "group-hover:border-paint-orange/45 group-open:border-paint-orange group-open:bg-paint-orange",
+                  },
+                  {
+                    details:
+                      "hover:border-paint-slate/45 open:border-paint-slate/45 open:shadow-[0_10px_30px_-14px_rgba(79,84,104,0.32)]",
+                    bar: "bg-paint-slate",
+                    num: "text-paint-slate/55 group-open:text-paint-slate",
+                    plus: "group-hover:border-paint-slate/45 group-open:border-paint-slate group-open:bg-paint-slate",
+                  },
+                ];
+                const theme = faqThemes[index % faqThemes.length];
 
-                    <summary className="flex cursor-pointer list-none items-center gap-4 px-[22px] py-[18px] outline-none focus-visible:ring-2 focus-visible:ring-blue/40 [&::-webkit-details-marker]:hidden">
-                      <span className="text-sm font-bold tabular-nums text-blue/50 transition-colors group-open:text-blue">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
+                return (
+                  <StaggerItem key={faq.q}>
+                    <details
+                      name="faq"
+                      className={`group relative overflow-hidden rounded-[14px] border border-line bg-white transition-all duration-300 ${theme.details}`}
+                    >
+                      {/* active accent bar */}
+                      <span
+                        className={`pointer-events-none absolute inset-y-0 left-0 w-1 origin-top scale-y-0 transition-transform duration-300 group-open:scale-y-100 ${theme.bar}`}
+                      />
 
-                      <span className="flex-1 text-base font-bold text-navy">
-                        {faq.q}
-                      </span>
+                      <summary className="flex cursor-pointer list-none items-center gap-4 px-[22px] py-[18px] outline-none focus-visible:ring-2 focus-visible:ring-blue/40 [&::-webkit-details-marker]:hidden">
+                        <span
+                          className={`text-sm font-bold tabular-nums transition-colors ${theme.num}`}
+                        >
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
 
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-mist text-navy transition-all duration-300 group-hover:border-blue/40 group-open:rotate-[135deg] group-open:border-blue group-open:bg-blue group-open:text-white">
-                        <Plus className="h-4 w-4" />
-                      </span>
-                    </summary>
+                        <span className="flex-1 text-base font-bold text-navy">
+                          {faq.q}
+                        </span>
 
-                    <div className="animate-in fade-in slide-in-from-top-1 px-[22px] pb-5 pl-[62px] duration-300 max-[600px]:pl-[22px]">
-                      <p className="leading-[1.7] text-ink">{faq.a}</p>
-                    </div>
-                  </details>
-                </StaggerItem>
-              ))}
+                        <span
+                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-mist text-navy transition-all duration-300 group-open:rotate-[135deg] group-open:text-white ${theme.plus}`}
+                        >
+                          <Plus className="h-4 w-4" />
+                        </span>
+                      </summary>
+
+                      <div className="animate-in fade-in slide-in-from-top-1 px-[22px] pb-5 pl-[62px] duration-300 max-[600px]:pl-[22px]">
+                        <p className="leading-[1.7] text-ink">{faq.a}</p>
+                      </div>
+                    </details>
+                  </StaggerItem>
+                );
+              })}
             </StaggerContainer>
           </div>
         </Container>
@@ -222,14 +276,14 @@ export default function ContactPage() {
 
               {/* Floating info card (stacks under the map on mobile) */}
               <div className="p-4 min-[901px]:pointer-events-none min-[901px]:absolute min-[901px]:left-6 min-[901px]:top-6 min-[901px]:w-[320px] min-[901px]:p-0">
-                <div className="pointer-events-auto rounded-[16px] border border-line bg-white p-5 shadow-[0_12px_40px_-12px_rgba(0,51,78,0.3)]">
+                <div className="pointer-events-auto rounded-[16px] border border-paint-cyan/30 border-t-4 border-t-paint-cyan bg-white p-5 shadow-[0_12px_40px_-12px_rgba(0,51,78,0.3)]">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue/10 text-blue">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-paint-cyan/12 text-paint-cyan">
                       <MapPin className="h-5 w-5" />
                     </span>
 
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue">
+                      <p className="text-xs font-bold uppercase tracking-[0.14em] text-paint-cyan">
                         Visit us
                       </p>
 
@@ -251,7 +305,7 @@ export default function ContactPage() {
                     href={mapDirectionsHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue text-sm font-bold text-white transition-colors hover:bg-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue/40 focus-visible:ring-offset-2"
+                    className="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-paint-orange text-sm font-bold text-white shadow-[0_4px_14px_rgba(247,141,30,0.28)] transition-colors hover:bg-[#d9770f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-paint-orange/40 focus-visible:ring-offset-2"
                   >
                     Get directions
                     <ArrowUpRight className="h-4 w-4" />

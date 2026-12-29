@@ -7,6 +7,58 @@ import Image from "next/image";
 import Link from "next/link";
 import { fadeUp, viewportOnce } from "../animations/variants";
 
+interface ServiceCardTheme {
+  cardBorderShadow: string;
+  dotBg: string;
+  accentText: string;
+  hoverText: string;
+}
+
+const SERVICE_CARD_THEMES: ServiceCardTheme[] = [
+  {
+    cardBorderShadow:
+      "border-paint-cyan/30 shadow-[0_8px_24px_rgba(0,167,163,0.10)] hover:border-paint-cyan hover:shadow-[0_20px_44px_rgba(0,167,163,0.24)]",
+    dotBg: "bg-paint-cyan",
+    accentText: "text-paint-cyan",
+    hoverText: "group-hover:text-paint-cyan",
+  },
+  {
+    cardBorderShadow:
+      "border-paint-purple/30 shadow-[0_8px_24px_rgba(173,32,142,0.10)] hover:border-paint-purple hover:shadow-[0_20px_44px_rgba(173,32,142,0.24)]",
+    dotBg: "bg-paint-purple",
+    accentText: "text-paint-purple",
+    hoverText: "group-hover:text-paint-purple",
+  },
+  {
+    cardBorderShadow:
+      "border-paint-orange/30 shadow-[0_8px_24px_rgba(247,141,30,0.10)] hover:border-paint-orange hover:shadow-[0_20px_44px_rgba(247,141,30,0.24)]",
+    dotBg: "bg-paint-orange",
+    accentText: "text-paint-orange",
+    hoverText: "group-hover:text-paint-orange",
+  },
+  {
+    cardBorderShadow:
+      "border-paint-sky/30 shadow-[0_8px_24px_rgba(38,145,201,0.10)] hover:border-paint-sky hover:shadow-[0_20px_44px_rgba(38,145,201,0.24)]",
+    dotBg: "bg-paint-sky",
+    accentText: "text-paint-sky",
+    hoverText: "group-hover:text-paint-sky",
+  },
+  {
+    cardBorderShadow:
+      "border-paint-green/30 shadow-[0_8px_24px_rgba(94,174,89,0.10)] hover:border-paint-green hover:shadow-[0_20px_44px_rgba(94,174,89,0.24)]",
+    dotBg: "bg-paint-green",
+    accentText: "text-paint-green",
+    hoverText: "group-hover:text-paint-green",
+  },
+  {
+    cardBorderShadow:
+      "border-paint-slate/30 shadow-[0_8px_24px_rgba(79,84,104,0.10)] hover:border-paint-slate hover:shadow-[0_20px_44px_rgba(79,84,104,0.24)]",
+    dotBg: "bg-paint-slate",
+    accentText: "text-paint-slate",
+    hoverText: "group-hover:text-paint-slate",
+  },
+];
+
 export default function ServiceCard({
   service,
   index = 0,
@@ -17,10 +69,11 @@ export default function ServiceCard({
   const projectCount = service.projects?.length ?? 0;
   const stepCount = service.process?.items?.length ?? 0;
   const cardNumber = String(index + 1).padStart(2, "0");
+  const theme = SERVICE_CARD_THEMES[index % SERVICE_CARD_THEMES.length];
 
   return (
     <motion.article
-      className="group relative isolate flex h-[480px] flex-col justify-end overflow-hidden rounded-2xl border border-slate-200/80 bg-navy shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-slate-300 hover:shadow-md md:h-[512px]"
+      className={`group relative isolate flex h-[480px] flex-col justify-end overflow-hidden rounded-2xl border bg-navy transition-[border-color,box-shadow] duration-300 md:h-[512px] ${theme.cardBorderShadow}`}
       variants={fadeUp}
       initial="hidden"
       whileInView="visible"
@@ -48,7 +101,7 @@ export default function ServiceCard({
       <div className="pointer-events-none relative z-10 mb-auto flex items-center justify-between p-4">
         {service.isFeatured ? (
           <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/95 px-3 py-1 text-xs font-medium text-navy shadow-xs backdrop-blur-sm">
-            <span className="size-1.5 rounded-full bg-blue" aria-hidden="true" />
+            <span className={`size-1.5 rounded-full ${theme.dotBg}`} aria-hidden="true" />
             Featured
           </span>
         ) : (
@@ -61,11 +114,13 @@ export default function ServiceCard({
       {/* Floating Architectural Spec Panel */}
       <div className="relative z-10 mx-3 mb-3 overflow-hidden rounded-xl border border-slate-200/80 bg-white/95 p-5 shadow-sm backdrop-blur-md transition-colors duration-200 group-hover:bg-white">
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-xs font-medium tabular-nums text-blue">
+          <span className={`text-xs font-medium tabular-nums ${theme.accentText}`}>
             System {cardNumber}
           </span>
 
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-navy transition-colors duration-200 group-hover:text-blue">
+          <span
+            className={`inline-flex items-center gap-1 text-xs font-semibold text-navy transition-colors duration-200 ${theme.hoverText}`}
+          >
             Explore
             <ArrowUpRight
               size={15}
@@ -76,7 +131,9 @@ export default function ServiceCard({
           </span>
         </div>
 
-        <h3 className="mb-2 line-clamp-2 text-[20px] font-semibold leading-snug tracking-[-0.02em] text-navy transition-colors duration-200 group-hover:text-blue">
+        <h3
+          className={`mb-2 line-clamp-2 text-[20px] font-semibold leading-snug tracking-[-0.02em] text-navy transition-colors duration-200 ${theme.hoverText}`}
+        >
           {service.name}
         </h3>
 
