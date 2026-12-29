@@ -14,6 +14,15 @@ const commitments = [
   "Over 3+ Million sq. ft. completed nationwide",
 ];
 
+const COMMITMENT_THEMES = [
+  { checkBg: "bg-paint-purple", hoverBorder: "hover:border-paint-purple/40" },
+  { checkBg: "bg-paint-cyan", hoverBorder: "hover:border-paint-cyan/40" },
+  { checkBg: "bg-paint-orange", hoverBorder: "hover:border-paint-orange/40" },
+  { checkBg: "bg-paint-sky", hoverBorder: "hover:border-paint-sky/40" },
+  { checkBg: "bg-paint-green", hoverBorder: "hover:border-paint-green/40" },
+  { checkBg: "bg-paint-slate", hoverBorder: "hover:border-paint-slate/40" },
+];
+
 export default function CommitmentSection() {
   return (
     <section
@@ -46,19 +55,24 @@ export default function CommitmentSection() {
 
         <Reveal dir="image" delay={0.15}>
           <ul className="grid grid-cols-2 gap-3 max-[600px]:grid-cols-1">
-            {commitments.map((item) => (
-              <li
-                key={item}
-                className="group flex items-start gap-3 rounded-[14px] bg-white p-3.5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-blue/30 hover:shadow-md"
-              >
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-blue text-white shadow-2xs transition-transform duration-300 group-hover:scale-115">
-                  <Check size={13} aria-hidden="true" strokeWidth={3} />
-                </span>
-                <span className="text-[14px] font-medium leading-[1.45] text-navy">
-                  {item}
-                </span>
-              </li>
-            ))}
+            {commitments.map((item, idx) => {
+              const theme = COMMITMENT_THEMES[idx % COMMITMENT_THEMES.length];
+              return (
+                <li
+                  key={item}
+                  className={`group flex items-start gap-3 rounded-[14px] border border-transparent bg-white p-3.5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${theme.hoverBorder}`}
+                >
+                  <span
+                    className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full text-white shadow-2xs transition-transform duration-300 group-hover:scale-115 ${theme.checkBg}`}
+                  >
+                    <Check size={13} aria-hidden="true" strokeWidth={3} />
+                  </span>
+                  <span className="text-[14px] font-medium leading-[1.45] text-navy">
+                    {item}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         </Reveal>
       </Container>

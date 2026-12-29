@@ -23,6 +23,14 @@ const storyHighlights = [
   "Over 3+ Million SFT Completed Nationwide",
 ];
 
+const STORY_CHECK_COLORS = [
+  "bg-paint-sky",
+  "bg-paint-cyan",
+  "bg-paint-green",
+  "bg-paint-purple",
+  "bg-paint-orange",
+];
+
 export default function OurStorySection() {
   return (
     <section
@@ -223,12 +231,14 @@ export default function OurStorySection() {
             </p>
 
             <StaggerContainer className="divide-y divide-line border-y border-line">
-              {storyHighlights.map((item) => (
+              {storyHighlights.map((item, idx) => (
                 <StaggerItem
                   key={item}
                   className="flex items-center gap-3 py-3 text-[14px] font-medium text-navy sm:text-[15px]"
                 >
-                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-blue text-white shadow-xs">
+                  <span
+                    className={`grid size-5 shrink-0 place-items-center rounded-full text-white shadow-xs ${STORY_CHECK_COLORS[idx % STORY_CHECK_COLORS.length]}`}
+                  >
                     <Check size={13} aria-hidden="true" strokeWidth={3} />
                   </span>
                   {item}

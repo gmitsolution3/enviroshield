@@ -78,8 +78,8 @@ export async function generateMetadata({
     : `Paints, Primers & Finishing Products — Page ${page} | Enviroshield`;
 
   const description = isFirstPage
-    ? "Explore Enviroshield's range of paints, primers, decorative finishes, surface preparation products, protective coatings, and wallcoverings in Bangladesh."
-    : `Explore more of Enviroshield's paints, primers, decorative finishes, protective coatings, and wallcoverings on product catalogue page ${page}.`;
+    ? "Shielding Structure, Securing Future"
+    : `Shielding Structure, Securing Future — Page ${page}`;
 
   const canonical = isFirstPage
     ? `${siteUrl}/products`
@@ -348,8 +348,8 @@ export default async function ProductsPage({
     <>
       <PageHero
         eyebrow="PRODUCTS"
-        title="Finishes and materials you can trust."
-        text="A curated range of paints, primers, coatings and wallcoverings — chosen for performance, feel, and longevity."
+        title="List of our Environmental Protection Materials"
+        text="Shielding Structure, Securing Future"
         image="/images/product-banner.png"
         imageAlt="Enviroshield products catalogue"
       />

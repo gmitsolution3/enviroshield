@@ -48,6 +48,39 @@ const reasons = [
   },
 ];
 
+const REASON_THEMES = [
+  {
+    cardHover: "hover:bg-paint-purple",
+    iconBox:
+      "bg-paint-purple text-white group-hover:bg-white group-hover:text-paint-purple",
+  },
+  {
+    cardHover: "hover:bg-paint-sky",
+    iconBox:
+      "bg-paint-sky text-white group-hover:bg-white group-hover:text-paint-sky",
+  },
+  {
+    cardHover: "hover:bg-paint-cyan",
+    iconBox:
+      "bg-paint-cyan text-white group-hover:bg-white group-hover:text-paint-cyan",
+  },
+  {
+    cardHover: "hover:bg-paint-green",
+    iconBox:
+      "bg-paint-green text-white group-hover:bg-white group-hover:text-paint-green",
+  },
+  {
+    cardHover: "hover:bg-paint-orange",
+    iconBox:
+      "bg-paint-orange text-white group-hover:bg-white group-hover:text-paint-orange",
+  },
+  {
+    cardHover: "hover:bg-paint-slate",
+    iconBox:
+      "bg-paint-slate text-white group-hover:bg-white group-hover:text-paint-slate",
+  },
+];
+
 export default function WhyEnviroShieldSection() {
   return (
     <section
@@ -66,13 +99,18 @@ export default function WhyEnviroShieldSection() {
         </Reveal>
 
         <StaggerContainer className="mt-12 grid grid-cols-3 gap-6 max-[1000px]:grid-cols-2 max-[600px]:grid-cols-1">
-          {reasons.map((reason) => {
+          {reasons.map((reason, idx) => {
             const Icon = reason.icon;
+            const theme = REASON_THEMES[idx % REASON_THEMES.length];
 
             return (
               <StaggerItem key={reason.title}>
-                <div className="group relative h-full rounded-[20px] bg-white p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:bg-navy hover:shadow-2xl">
-                  <span className="mb-6 grid size-13 place-items-center rounded-[14px] bg-blue text-white shadow-sm transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 group-hover:bg-paste group-hover:text-navy">
+                <div
+                  className={`group relative h-full rounded-[20px] bg-white p-8 shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl ${theme.cardHover}`}
+                >
+                  <span
+                    className={`mb-6 grid size-13 place-items-center rounded-[14px] shadow-sm transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 ${theme.iconBox}`}
+                  >
                     <Icon size={24} aria-hidden="true" strokeWidth={2.2} />
                   </span>
 
@@ -80,7 +118,7 @@ export default function WhyEnviroShieldSection() {
                     {reason.title}
                   </h3>
 
-                  <p className="text-[14px] leading-[1.7] text-ink transition-colors duration-300 group-hover:text-white/75">
+                  <p className="text-[14px] leading-[1.7] text-ink transition-colors duration-300 group-hover:text-white/85">
                     {reason.text}
                   </p>
                 </div>

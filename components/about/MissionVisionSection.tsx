@@ -14,7 +14,17 @@ const missionVision = [
     title: "Mission",
     text: "To provide high quality, cost effective, and durable solution through top-grade material application, and consistent execution ensuring customer satisfaction at every step.",
     icon: Target,
-    accent: "blue",
+    barBg: "bg-paint-cyan",
+    cardHover:
+      "hover:border-paint-cyan/45 hover:shadow-[0_24px_54px_rgba(0,167,163,0.16)]",
+    watermarkHover: "group-hover:text-paint-cyan/[0.07]",
+    badgeBg: "bg-paint-cyan/10 text-paint-cyan",
+    dotBg: "bg-paint-cyan",
+    iconBox:
+      "bg-paint-cyan/10 text-paint-cyan group-hover:bg-paint-cyan group-hover:text-white",
+    titleHover: "group-hover:text-paint-cyan",
+    checkBox:
+      "bg-paint-cyan/12 text-paint-cyan group-hover:bg-paint-cyan group-hover:text-white",
     highlights: [
       "Cost-effective & durable formulations",
       "Top-grade material application",
@@ -26,7 +36,17 @@ const missionVision = [
     title: "Vision",
     text: "To be the leading and most trusted waterproofing & protective solutions company in Bangladesh, covering brands in quality, innovation, and long-term performance.",
     icon: Eye,
-    accent: "navy",
+    barBg: "bg-paint-purple",
+    cardHover:
+      "hover:border-paint-purple/45 hover:shadow-[0_24px_54px_rgba(173,32,142,0.16)]",
+    watermarkHover: "group-hover:text-paint-purple/[0.07]",
+    badgeBg: "bg-paint-purple/10 text-paint-purple",
+    dotBg: "bg-paint-purple",
+    iconBox:
+      "bg-paint-purple/10 text-paint-purple group-hover:bg-paint-purple group-hover:text-white",
+    titleHover: "group-hover:text-paint-purple",
+    checkBox:
+      "bg-paint-purple/12 text-paint-purple group-hover:bg-paint-purple group-hover:text-white",
     highlights: [
       "Leading & most trusted waterproofing partner",
       "Uncompromising quality & technical innovation",
@@ -58,39 +78,42 @@ export default function MissionVisionSection() {
             const Icon = item.icon;
             return (
               <StaggerItem key={item.eyebrow}>
-                <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-line/90 bg-white p-8 shadow-[0_4px_24px_rgba(0,51,78,0.06)] transition-all duration-500 hover:-translate-y-2 hover:border-blue/40 hover:shadow-[0_24px_54px_rgba(0,51,78,0.14)] sm:p-10">
+                <div
+                  className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-line/90 bg-white p-8 shadow-[0_4px_24px_rgba(0,51,78,0.06)] transition-all duration-500 hover:-translate-y-2 sm:p-10 ${item.cardHover}`}
+                >
                   {/* Top colored signature accent line */}
                   <div
-                    className={`absolute top-0 left-0 right-0 h-1.5 transition-all duration-500 group-hover:h-2 ${
-                      item.accent === "blue" ? "bg-blue" : "bg-navy"
-                    }`}
+                    className={`absolute top-0 left-0 right-0 h-1.5 transition-all duration-500 group-hover:h-2 ${item.barBg}`}
                   />
 
                   {/* Faint watermark icon in background with hover tilt */}
                   <Icon
                     size={240}
-                    className="pointer-events-none absolute -bottom-12 -right-12 text-navy/[0.025] transition-all duration-700 ease-out group-hover:scale-115 group-hover:-rotate-12 group-hover:text-blue/[0.06]"
+                    className={`pointer-events-none absolute -bottom-12 -right-12 text-navy/[0.025] transition-all duration-700 ease-out group-hover:scale-115 group-hover:-rotate-12 ${item.watermarkHover}`}
                     aria-hidden="true"
                   />
 
                   <div>
                     {/* Header badge & interactive animated icon */}
                     <div className="mb-7 flex items-center justify-between">
-                      <span className="inline-flex items-center gap-2 rounded-full bg-blue/10 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-blue shadow-2xs">
-                        <span className="relative flex h-2 w-2">
-                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue opacity-75" />
-                          <span className="relative inline-flex h-2 w-2 rounded-full bg-blue" />
-                        </span>
+                      <span
+                        className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.14em] shadow-2xs ${item.badgeBg}`}
+                      >
+                        <span className={`h-2 w-2 rounded-full ${item.dotBg}`} />
                         {item.eyebrow}
                       </span>
 
-                      <span className="grid size-14 place-items-center rounded-2xl bg-mist text-navy shadow-xs transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-blue group-hover:text-white group-hover:shadow-md">
+                      <span
+                        className={`grid size-14 place-items-center rounded-2xl shadow-xs transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-md ${item.iconBox}`}
+                      >
                         <Icon size={26} strokeWidth={2.2} />
                       </span>
                     </div>
 
                     {/* Title */}
-                    <h3 className="mb-4 text-[26px] font-extrabold tracking-[-0.03em] text-navy transition-colors duration-300 group-hover:text-blue sm:text-[32px]">
+                    <h3
+                      className={`mb-4 text-[26px] font-extrabold tracking-[-0.03em] text-navy transition-colors duration-300 sm:text-[32px] ${item.titleHover}`}
+                    >
                       {item.title}
                     </h3>
 
@@ -108,7 +131,9 @@ export default function MissionVisionSection() {
                           key={highlight}
                           className="flex items-center gap-3 text-xs font-semibold text-navy/90 transition-transform duration-200 group-hover:translate-x-1 sm:text-[13px]"
                         >
-                          <span className="grid size-5 flex-none place-items-center rounded-full bg-blue/10 text-blue transition-colors duration-300 group-hover:bg-blue group-hover:text-white">
+                          <span
+                            className={`grid size-5 flex-none place-items-center rounded-full transition-colors duration-300 ${item.checkBox}`}
+                          >
                             <Check size={12} strokeWidth={3} />
                           </span>
                           <span>{highlight}</span>

@@ -29,6 +29,13 @@ const stats = [
   },
 ];
 
+const STAT_SWATCHES = [
+  "bg-paint-orange",
+  "bg-paint-green",
+  "bg-paint-purple",
+  "bg-paint-cyan",
+];
+
 export default function StatsSection() {
   return (
     <section
@@ -43,11 +50,15 @@ export default function StatsSection() {
 
       <Container>
         <StaggerContainer className="grid grid-cols-4 max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
-          {stats.map((stat) => (
+          {stats.map((stat, idx) => (
             <StaggerItem
               key={stat.label}
               className="group relative border-l border-white/20 px-8 py-14 transition-colors duration-300 hover:bg-white/10 first:border-l-0 max-[900px]:border-b max-[900px]:[&:nth-child(odd)]:border-l-0 max-[600px]:border-l-0 max-[600px]:px-0 max-[600px]:py-8"
             >
+              <span
+                aria-hidden="true"
+                className={`mb-4 block h-1.5 w-10 rounded-full transition-all duration-300 group-hover:w-14 ${STAT_SWATCHES[idx % STAT_SWATCHES.length]}`}
+              />
               <div className="mb-2 text-[clamp(42px,4.6vw,64px)] font-extrabold leading-none tracking-[-0.05em] transition-transform duration-300 group-hover:scale-105">
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </div>
