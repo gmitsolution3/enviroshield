@@ -9,6 +9,15 @@ const MARQUEE_ITEMS = [
   "Shielding structure, Securing Future",
 ];
 
+const MARQUEE_COLORS = [
+  "text-paint-purple",
+  "text-paint-sky",
+  "text-paint-cyan",
+  "text-paint-green",
+  "text-paint-orange",
+  "text-paint-slate",
+];
+
 function StarburstIcon({ className = "size-4 text-ink/50 fill-current shrink-0" }: { className?: string }) {
   return (
     <svg
@@ -52,14 +61,23 @@ export default function MarqueeSection() {
           >
             {[0, 1].map((seqIdx) => (
               <div key={seqIdx} className="flex shrink-0 items-center">
-                {sequence.map((text, idx) => (
-                  <div key={`seq${seqIdx}-${idx}`} className="flex shrink-0 items-center">
-                    <span className="shrink-0 text-xs sm:text-[13px] md:text-sm font-extrabold uppercase tracking-[0.14em] text-navy whitespace-nowrap">
-                      {text}
-                    </span>
-                    <StarburstIcon className="mx-6 sm:mx-8 size-3.5 sm:size-4 text-ink/50 fill-current shrink-0" />
-                  </div>
-                ))}
+                {sequence.map((text, idx) => {
+                  const textColor = MARQUEE_COLORS[idx % MARQUEE_COLORS.length];
+                  const iconColor =
+                    MARQUEE_COLORS[(idx + 1) % MARQUEE_COLORS.length];
+                  return (
+                    <div key={`seq${seqIdx}-${idx}`} className="flex shrink-0 items-center">
+                      <span
+                        className={`shrink-0 text-xs sm:text-[13px] md:text-sm font-extrabold uppercase tracking-[0.14em] whitespace-nowrap ${textColor}`}
+                      >
+                        {text}
+                      </span>
+                      <StarburstIcon
+                        className={`mx-6 sm:mx-8 size-3.5 sm:size-4 fill-current shrink-0 ${iconColor}`}
+                      />
+                    </div>
+                  );
+                })}
               </div>
             ))}
           </motion.div>
