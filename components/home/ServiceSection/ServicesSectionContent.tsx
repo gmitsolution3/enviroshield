@@ -1,8 +1,24 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { Button } from "@/components/Button";
+import Container from "@/components/Container";
+import { SectionHeader } from "@/components/SectionHeader";
+import { EASE } from "@/components/animations/variants";
+import type { IService } from "@/types";
+import {
+  ArrowUpRight,
+  Building2,
+  Droplets,
+  Factory,
+  Flame,
+  Layers,
+  ShieldCheck,
+  SunMedium,
+} from "lucide-react";
+import {
+  SERVICE_TAB_THEMES,
+  ServiceTabsNavigator,
+} from "./ServiceTabsNavigator";
 import {
   AnimatePresence,
   motion,
@@ -10,23 +26,9 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import {
-  ArrowUpRight,
-  Building2,
-  ChevronLeft,
-  ChevronRight,
-  Droplets,
-  Factory,
-  Layers,
-  ShieldCheck,
-  SunMedium,
-  Flame,
-} from "lucide-react";
-import Container from "@/components/Container";
-import { SectionHeader } from "@/components/SectionHeader";
-import { Button, type ButtonColor } from "@/components/Button";
-import { EASE } from "@/components/animations/variants";
-import type { IService } from "@/types";
+import Image from "next/image";
+import Link from "next/link";
+import { useMemo, useRef, useState } from "react";
 
 interface ServicesSectionContentProps {
   services: IService[];
@@ -53,140 +55,33 @@ interface ServiceDisplayItem {
 
 function getServiceIcon(name?: string, slug?: string) {
   const text = `${name ?? ""} ${slug ?? ""}`.toLowerCase();
-  if (text.includes("water") || text.includes("leak") || text.includes("roof") || text.includes("basement"))
+  if (
+    text.includes("water") ||
+    text.includes("leak") ||
+    text.includes("roof") ||
+    text.includes("basement")
+  )
     return Droplets;
-  if (text.includes("epoxy") || text.includes("floor") || text.includes("industry"))
+  if (
+    text.includes("epoxy") ||
+    text.includes("floor") ||
+    text.includes("industry")
+  )
     return Factory;
-  if (text.includes("heat") || text.includes("thermal") || text.includes("cool"))
+  if (
+    text.includes("heat") ||
+    text.includes("thermal") ||
+    text.includes("cool")
+  )
     return SunMedium;
-  if (text.includes("joint") || text.includes("crack") || text.includes("seal"))
+  if (
+    text.includes("joint") ||
+    text.includes("crack") ||
+    text.includes("seal")
+  )
     return Flame;
   return Layers;
 }
-
-interface ServiceTabTheme {
-  buttonColor: ButtonColor;
-  activeTab: string;
-  idleIcon: string;
-  idleNumber: string;
-  idleHover: string;
-  ring: string;
-  categoryPill: string;
-  accentText: string;
-  specHover: string;
-  linkHover: string;
-  topPillBg: string;
-  photoFrameBorder: string;
-  loupeBorder: string;
-}
-
-const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
-  {
-    buttonColor: "cyan",
-    activeTab: "bg-paint-cyan text-white shadow-md shadow-paint-cyan/25",
-    idleIcon: "bg-paint-cyan/12 text-paint-cyan",
-    idleNumber: "text-paint-cyan",
-    idleHover: "hover:bg-paint-cyan/[0.06] hover:text-navy",
-    ring: "focus-visible:ring-paint-cyan",
-    categoryPill: "border-paint-cyan/25 bg-paint-cyan/8 text-paint-cyan",
-    accentText: "text-paint-cyan",
-    specHover: "hover:border-paint-cyan/35",
-    linkHover: "hover:text-paint-cyan",
-    topPillBg: "bg-paint-cyan/90",
-    photoFrameBorder: "border-paint-cyan/25",
-    loupeBorder: "border-paint-cyan/50",
-  },
-  {
-    buttonColor: "sky",
-    activeTab: "bg-paint-sky text-white shadow-md shadow-paint-sky/25",
-    idleIcon: "bg-paint-sky/12 text-paint-sky",
-    idleNumber: "text-paint-sky",
-    idleHover: "hover:bg-paint-sky/[0.06] hover:text-navy",
-    ring: "focus-visible:ring-paint-sky",
-    categoryPill: "border-paint-sky/25 bg-paint-sky/8 text-paint-sky",
-    accentText: "text-paint-sky",
-    specHover: "hover:border-paint-sky/35",
-    linkHover: "hover:text-paint-sky",
-    topPillBg: "bg-paint-sky/90",
-    photoFrameBorder: "border-paint-sky/25",
-    loupeBorder: "border-paint-sky/50",
-  },
-  {
-    buttonColor: "purple",
-    activeTab: "bg-paint-purple text-white shadow-md shadow-paint-purple/25",
-    idleIcon: "bg-paint-purple/12 text-paint-purple",
-    idleNumber: "text-paint-purple",
-    idleHover: "hover:bg-paint-purple/[0.06] hover:text-navy",
-    ring: "focus-visible:ring-paint-purple",
-    categoryPill: "border-paint-purple/25 bg-paint-purple/8 text-paint-purple",
-    accentText: "text-paint-purple",
-    specHover: "hover:border-paint-purple/35",
-    linkHover: "hover:text-paint-purple",
-    topPillBg: "bg-paint-purple/90",
-    photoFrameBorder: "border-paint-purple/25",
-    loupeBorder: "border-paint-purple/50",
-  },
-  {
-    buttonColor: "green",
-    activeTab: "bg-paint-green text-white shadow-md shadow-paint-green/25",
-    idleIcon: "bg-paint-green/12 text-paint-green",
-    idleNumber: "text-paint-green",
-    idleHover: "hover:bg-paint-green/[0.06] hover:text-navy",
-    ring: "focus-visible:ring-paint-green",
-    categoryPill: "border-paint-green/25 bg-paint-green/8 text-paint-green",
-    accentText: "text-paint-green",
-    specHover: "hover:border-paint-green/35",
-    linkHover: "hover:text-paint-green",
-    topPillBg: "bg-paint-green/90",
-    photoFrameBorder: "border-paint-green/25",
-    loupeBorder: "border-paint-green/50",
-  },
-  {
-    buttonColor: "orange",
-    activeTab: "bg-paint-orange text-white shadow-md shadow-paint-orange/25",
-    idleIcon: "bg-paint-orange/12 text-paint-orange",
-    idleNumber: "text-paint-orange",
-    idleHover: "hover:bg-paint-orange/[0.06] hover:text-navy",
-    ring: "focus-visible:ring-paint-orange",
-    categoryPill: "border-paint-orange/25 bg-paint-orange/8 text-paint-orange",
-    accentText: "text-paint-orange",
-    specHover: "hover:border-paint-orange/35",
-    linkHover: "hover:text-paint-orange",
-    topPillBg: "bg-paint-orange/90",
-    photoFrameBorder: "border-paint-orange/25",
-    loupeBorder: "border-paint-orange/50",
-  },
-  {
-    buttonColor: "slate",
-    activeTab: "bg-paint-slate text-white shadow-md shadow-paint-slate/25",
-    idleIcon: "bg-paint-slate/12 text-paint-slate",
-    idleNumber: "text-paint-slate",
-    idleHover: "hover:bg-paint-slate/[0.06] hover:text-navy",
-    ring: "focus-visible:ring-paint-slate",
-    categoryPill: "border-paint-slate/25 bg-paint-slate/8 text-paint-slate",
-    accentText: "text-paint-slate",
-    specHover: "hover:border-paint-slate/35",
-    linkHover: "hover:text-paint-slate",
-    topPillBg: "bg-paint-slate/90",
-    photoFrameBorder: "border-paint-slate/25",
-    loupeBorder: "border-paint-slate/50",
-  },
-  {
-    buttonColor: "blue",
-    activeTab: "bg-blue text-white shadow-md shadow-blue/25",
-    idleIcon: "bg-blue/12 text-blue",
-    idleNumber: "text-blue",
-    idleHover: "hover:bg-blue/[0.06] hover:text-navy",
-    ring: "focus-visible:ring-blue",
-    categoryPill: "border-blue/20 bg-blue/5 text-blue",
-    accentText: "text-blue",
-    specHover: "hover:border-blue/30",
-    linkHover: "hover:text-blue",
-    topPillBg: "bg-navy/80",
-    photoFrameBorder: "border-slate-200/80",
-    loupeBorder: "border-paste/60",
-  },
-];
 
 export default function ServicesSectionContent({
   services,
@@ -202,27 +97,47 @@ export default function ServicesSectionContent({
   });
 
   // 1. Upper-Left Swatch Base Coat (scroll: 0.00 -> 0.22)
-  const x1 = useTransform(scrollYProgress, [0.0, 0.22], ["-140%", "0%"]);
+  const x1 = useTransform(
+    scrollYProgress,
+    [0.0, 0.22],
+    ["-140%", "0%"],
+  );
   const rot1 = useTransform(scrollYProgress, [0.0, 0.22], [-18, 0]);
   const op1 = useTransform(scrollYProgress, [0.0, 0.15], [0, 0.85]);
 
   // 2. Upper-Right Navy Roller (scroll: 0.10 -> 0.32)
-  const x2 = useTransform(scrollYProgress, [0.1, 0.32], ["140%", "0%"]);
+  const x2 = useTransform(
+    scrollYProgress,
+    [0.1, 0.32],
+    ["140%", "0%"],
+  );
   const rot2 = useTransform(scrollYProgress, [0.1, 0.32], [14, 0]);
   const op2 = useTransform(scrollYProgress, [0.1, 0.25], [0, 1]);
 
   // 3. Upper-Left Green Roller (scroll: 0.20 -> 0.42)
-  const x3 = useTransform(scrollYProgress, [0.2, 0.42], ["-140%", "0%"]);
+  const x3 = useTransform(
+    scrollYProgress,
+    [0.2, 0.42],
+    ["-140%", "0%"],
+  );
   const rot3 = useTransform(scrollYProgress, [0.2, 0.42], [-14, 0]);
   const op3 = useTransform(scrollYProgress, [0.2, 0.35], [0, 1]);
 
   // 4. Mid-Left Navy Roller Accent (scroll: 0.35 -> 0.60)
-  const x4 = useTransform(scrollYProgress, [0.35, 0.6], ["-140%", "0%"]);
+  const x4 = useTransform(
+    scrollYProgress,
+    [0.35, 0.6],
+    ["-140%", "0%"],
+  );
   const rot4 = useTransform(scrollYProgress, [0.35, 0.6], [20, 0]);
   const op4 = useTransform(scrollYProgress, [0.35, 0.5], [0, 0.9]);
 
   // 5. Lower-Right Green Roller Accent (scroll: 0.55 -> 0.80)
-  const x5 = useTransform(scrollYProgress, [0.55, 0.8], ["140%", "0%"]);
+  const x5 = useTransform(
+    scrollYProgress,
+    [0.55, 0.8],
+    ["140%", "0%"],
+  );
   const rot5 = useTransform(scrollYProgress, [0.55, 0.8], [-16, 0]);
   const op5 = useTransform(scrollYProgress, [0.55, 0.7], [0, 0.85]);
 
@@ -251,23 +166,31 @@ export default function ServicesSectionContent({
       }
 
       if (service.whyEnviroshield?.items?.length) {
-        service.whyEnviroshield.items.slice(0, 2).forEach((item, i) => {
-          combinedSpecs.push({
-            label: i === 0 ? "System Advantage" : "Quality Standard",
-            value: item.title,
-            detail: item.description,
+        service.whyEnviroshield.items
+          .slice(0, 2)
+          .forEach((item, i) => {
+            combinedSpecs.push({
+              label:
+                i === 0 ? "System Advantage" : "Quality Standard",
+              value: item.title,
+              detail: item.description,
+            });
           });
-        });
       }
 
-      if (service.process?.items?.length && combinedSpecs.length < 4) {
-        service.process.items.slice(0, 4 - combinedSpecs.length).forEach((item) => {
-          combinedSpecs.push({
-            label: "Application Process",
-            value: item.title,
-            detail: item.description,
+      if (
+        service.process?.items?.length &&
+        combinedSpecs.length < 4
+      ) {
+        service.process.items
+          .slice(0, 4 - combinedSpecs.length)
+          .forEach((item) => {
+            combinedSpecs.push({
+              label: "Application Process",
+              value: item.title,
+              detail: item.description,
+            });
           });
-        });
       }
 
       const locationTag = project?.location?.city
@@ -297,7 +220,9 @@ export default function ServicesSectionContent({
         icon: Icon,
         number: String(idx + 1).padStart(2, "0"),
         title: service.name,
-        category: service.detailHeading ? "Protective System" : "Featured Service",
+        category: service.detailHeading
+          ? "Protective System"
+          : "Featured Service",
         systemName: service.detailHeading || service.name,
         description: service.description || "",
         image,
@@ -311,12 +236,17 @@ export default function ServicesSectionContent({
     });
   }, [services]);
 
-  const [activeId, setActiveId] = useState<string>(() => displayItems[0]?.id || "");
+  const [activeId, setActiveId] = useState<string>(
+    () => displayItems[0]?.id || "",
+  );
 
   // Ensure activeId remains valid if data changes
-  const activeIndex = displayItems.findIndex((it) => it.id === activeId);
+  const activeIndex = displayItems.findIndex(
+    (it) => it.id === activeId,
+  );
   const currentSafeIndex = activeIndex >= 0 ? activeIndex : 0;
-  const activeSolution = displayItems[currentSafeIndex] ?? displayItems[0];
+  const activeSolution =
+    displayItems[currentSafeIndex] ?? displayItems[0];
   const activeTheme =
     SERVICE_TAB_THEMES[currentSafeIndex % SERVICE_TAB_THEMES.length];
 
@@ -325,7 +255,9 @@ export default function ServicesSectionContent({
       const targetItem = displayItems[index];
       setActiveId(targetItem.id);
 
-      const tabEl = document.getElementById(`opt4-tab-${targetItem.id}`);
+      const tabEl = document.getElementById(
+        `opt4-tab-${targetItem.id}`,
+      );
       if (tabEl) {
         tabEl.scrollIntoView({
           behavior: "smooth",
@@ -339,7 +271,8 @@ export default function ServicesSectionContent({
   const handlePrev = () => {
     if (displayItems.length <= 1) return;
     const nextIdx =
-      (currentSafeIndex - 1 + displayItems.length) % displayItems.length;
+      (currentSafeIndex - 1 + displayItems.length) %
+      displayItems.length;
     selectIndex(nextIdx);
   };
 
@@ -477,100 +410,14 @@ export default function ServicesSectionContent({
         {displayItems.length > 0 ? (
           <>
             {/* Sticky Navigator (Track Controls + Service Tabs) across all devices */}
-            <div className="sticky top-[88px] z-20 mb-8 min-[901px]:top-[90px]">
-              {/* Track Arrow Navigation Controls */}
-              {displayItems.length > 1 && (
-                <div className="mb-3 flex items-center justify-between px-1 sm:px-2">
-                  <span className="rounded-full border border-slate-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-navy/75 shadow-xs backdrop-blur-sm">
-                    Featured Services ({displayItems.length})
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handlePrev}
-                      aria-label="Previous service"
-                      className="flex size-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-navy shadow-sm transition-all duration-200 hover:border-blue hover:bg-slate-50 hover:text-blue active:scale-95"
-                    >
-                      <ChevronLeft size={18} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleNext}
-                      aria-label="Next service"
-                      className="flex size-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-navy shadow-sm transition-all duration-200 hover:border-blue hover:bg-slate-50 hover:text-blue active:scale-95"
-                    >
-                      <ChevronRight size={18} />
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* Horizontal Track of Service Tabs */}
-              <div>
-              <div
-                ref={tabsTrackRef}
-                role="tablist"
-                aria-label="Featured services"
-                className="flex max-w-full items-center gap-2.5 overflow-x-auto rounded-2xl border border-slate-200/90 bg-white/90 p-2.5 shadow-sm backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              >
-                {displayItems.map((item, index) => {
-                  const isSelected = activeSolution?.id === item.id;
-                  const IconComponent = item.icon;
-                  const theme =
-                    SERVICE_TAB_THEMES[index % SERVICE_TAB_THEMES.length];
-
-                  return (
-                    <button
-                      key={item.id}
-                      id={`opt4-tab-${item.id}`}
-                      role="tab"
-                      aria-selected={isSelected}
-                      onClick={() => selectIndex(index)}
-                      className={`group relative flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 ${theme.ring} ${
-                        isSelected
-                          ? theme.activeTab
-                          : `bg-slate-50/80 text-slate-700 ${theme.idleHover}`
-                      }`}
-                    >
-                      <div
-                        className={`flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
-                          isSelected
-                            ? "bg-white/20 text-white"
-                            : `${theme.idleIcon} shadow-xs`
-                        }`}
-                      >
-                        <IconComponent size={18} />
-                      </div>
-
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            className={`text-[10px] font-black tracking-wider uppercase ${
-                              isSelected ? "text-white/90" : theme.idleNumber
-                            }`}
-                          >
-                            {item.number}
-                          </span>
-                          <span className="block text-xs font-extrabold tracking-tight sm:text-sm">
-                            {item.tabLabel}
-                          </span>
-                        </div>
-                        <span
-                          className={`block max-w-[140px] truncate text-[10px] font-medium transition-colors ${
-                            isSelected
-                              ? "text-white/80"
-                              : "text-slate-400 group-hover:text-slate-500"
-                          }`}
-                        >
-                          {item.tabSublabel}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-              </div>
-            </div>
+            <ServiceTabsNavigator
+              items={displayItems}
+              activeId={activeSolution?.id}
+              tabsTrackRef={tabsTrackRef}
+              onSelectIndex={selectIndex}
+              onPrev={handlePrev}
+              onNext={handleNext}
+            />
 
             {/* Main Architectural Showcase Card */}
             {activeSolution && (
@@ -578,7 +425,9 @@ export default function ServicesSectionContent({
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeSolution.id}
-                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
+                    initial={
+                      reduce ? { opacity: 0 } : { opacity: 0, y: 16 }
+                    }
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -16 }}
                     transition={{ duration: 0.35, ease: EASE }}
@@ -591,12 +440,18 @@ export default function ServicesSectionContent({
                         <span
                           className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-extrabold tracking-wider uppercase ${activeTheme.categoryPill}`}
                         >
-                          <ShieldCheck size={13} className={activeTheme.accentText} />
+                          <ShieldCheck
+                            size={13}
+                            className={activeTheme.accentText}
+                          />
                           {activeSolution.category}
                         </span>
                         <span className="text-xs font-semibold text-slate-400">
                           Service {activeSolution.number} of{" "}
-                          {String(displayItems.length).padStart(2, "0")}
+                          {String(displayItems.length).padStart(
+                            2,
+                            "0",
+                          )}
                         </span>
                       </div>
 
@@ -607,7 +462,10 @@ export default function ServicesSectionContent({
 
                       {/* System Subtitle */}
                       <div className="mt-2 flex items-center gap-2 text-xs font-bold text-slate-500 sm:text-sm">
-                        <Layers size={15} className={`shrink-0 ${activeTheme.accentText}`} />
+                        <Layers
+                          size={15}
+                          className={`shrink-0 ${activeTheme.accentText}`}
+                        />
                         <span className="line-clamp-2">
                           {activeSolution.systemName}
                         </span>
@@ -642,7 +500,10 @@ export default function ServicesSectionContent({
 
                       {/* CTA Action Buttons */}
                       <div className="mt-8 flex flex-wrap items-center gap-4 pt-2">
-                        <Button href="/contact" color={activeTheme.buttonColor}>
+                        <Button
+                          href="/contact"
+                          color={activeTheme.buttonColor}
+                        >
                           Request On-Site Assessment
                         </Button>
 
@@ -735,9 +596,12 @@ export default function ServicesSectionContent({
             <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-500">
               <Layers size={24} />
             </div>
-            <h4 className="text-base font-bold text-navy">No Featured Services Available</h4>
+            <h4 className="text-base font-bold text-navy">
+              No Featured Services Available
+            </h4>
             <p className="mt-2 text-sm text-slate-500">
-              Featured services are currently being updated. Please visit our services page to explore our complete range.
+              Featured services are currently being updated. Please
+              visit our services page to explore our complete range.
             </p>
             <div className="mt-6">
               <Button href="/services" variant="outline" color="cyan">

@@ -3,10 +3,10 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { MousePointerClick } from "lucide-react";
-import Container from "../Container";
-import DottedBackground from "../DottedBackground";
-import { Reveal } from "../Reveal";
-import { SectionHeader } from "../SectionHeader";
+import Container from "../../Container";
+import DottedBackground from "../../DottedBackground";
+import { Reveal } from "../../Reveal";
+import { SectionHeader } from "../../SectionHeader";
 import { SevenLayerDiagram, type StageProductCard } from "./SevenLayerDiagram";
 
 interface WorkProcessSectionContentProps {

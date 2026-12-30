@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 
 import AboutSection from "@/components/home/AboutSection";
 import BlogSection from "@/components/home/BlogSection";
-import ClientsSection from "@/components/home/ClientsSection";
+import ClientsSection from "@/components/home/ClientsSection/ClientsSection";
 import ContactSection from "@/components/home/ContactSection";
 import HeroSlider from "@/components/home/HeroSection/HeroSlider";
 import MarqueeSection from "@/components/home/MarqueeSection";
 import ProductsSection from "@/components/home/ProductSection/ProductsSection";
 import ProjectsSection from "@/components/home/ProjectsSection/ProjectsSection";
 import ServicesSection from "@/components/home/ServiceSection/ServicesSection";
-import TestimonialSection from "@/components/home/TestimonialSection";
-import WorkProcessSection from "@/components/home/WorkProcessSection";
+import TestimonialSection from "@/components/home/TestimonialSection/TestimonialSection";
+import WorkProcessSection from "@/components/home/WorkProcessSection/WorkProcessSection";
 import { siteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {

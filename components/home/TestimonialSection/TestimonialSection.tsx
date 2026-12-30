@@ -1,11 +1,11 @@
 import { getPublishedTestimonials } from "@/lib/api/testimonials";
 import { ITestimonial } from "@/types";
 import { MessageSquareQuote } from "lucide-react";
-import Container from "../Container";
-import DottedBackground from "../DottedBackground";
-import { Reveal } from "../Reveal";
-import { SectionHeader } from "../SectionHeader";
-import { TestimonialCarousel } from "../TestimonialCarousel";
+import Container from "../../Container";
+import DottedBackground from "../../DottedBackground";
+import { Reveal } from "../../Reveal";
+import { SectionHeader } from "../../SectionHeader";
+import { TestimonialCarousel } from "./TestimonialCarousel";
 
 export default async function TestimonialSection() {
   let testimonials: ITestimonial[] = [];

@@ -4,7 +4,7 @@ import type { ITestimonial } from "@/types/testimonial.type";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import { EASE } from "./animations/variants";
+import { EASE } from "../../animations/variants";
 
 type TestimonialCarouselProps = {
   testimonials: ITestimonial[];
