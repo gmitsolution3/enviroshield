@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { PhotoFx } from "@/components/PhotoFx";
-import { Check } from "lucide-react";
+import { Check, Layers, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import { AnimatedCounter } from "../animations/animated-counter";
 import { StaggerContainer, StaggerItem } from "../animations/reveal";
@@ -18,12 +18,12 @@ const aboutImages = {
     alt: "Enviro Shield rooftop waterproofing protective dome",
   },
   application: {
-    src: "/images/about-2.png",
-    alt: "Enviro Shield specialist applying protective waterproofing coating with roller",
+    src: "/images/about-us-home-2.png",
+    alt: "Enviro Shield applicator installing seamless industrial epoxy floor coating",
   },
   completed: {
-    src: "/images/about-3.png",
-    alt: "Completed seamless waterproof protective flooring on rooftop terrace",
+    src: "/images/about-us-home-3.png",
+    alt: "Completed seamless waterproof protective rooftop coating",
   },
 };
 
@@ -161,7 +161,7 @@ export default function AboutSection() {
 
             {/* Bottom Row: 2 Complementary Images Side by Side (~2:1 Landscape) */}
             <div className="grid grid-cols-2 gap-4 max-[500px]:gap-3">
-              <div className="group relative aspect-[2/1] overflow-hidden rounded-[18px] shadow-md">
+              <div className="group relative aspect-[2/1] overflow-hidden rounded-[18px] shadow-md ring-1 ring-navy/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:ring-paint-orange/40">
                 <Image
                   src={aboutImages.application.src}
                   alt={aboutImages.application.alt}
@@ -171,9 +171,25 @@ export default function AboutSection() {
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <PhotoFx />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/75 via-navy/15 to-transparent"
+                />
+                <div className="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-paint-orange/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white shadow-sm backdrop-blur-md transition-transform duration-300 group-hover:translate-x-0.5 max-[600px]:hidden">
+                  <Layers size={11} className="text-white" />
+                  <span>Epoxy &amp; PU</span>
+                </div>
+                <div className="absolute inset-x-3 bottom-2.5 z-10 flex items-center justify-between gap-2 transition-transform duration-300 group-hover:-translate-y-0.5 max-[600px]:inset-x-2.5 max-[600px]:bottom-2">
+                  <span className="text-[12px] font-bold leading-tight text-white drop-shadow-sm max-[600px]:text-[11px]">
+                    Seamless Flooring
+                  </span>
+                  <span className="rounded-full border border-white/25 bg-paint-purple/75 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-sm backdrop-blur-md max-[600px]:hidden">
+                    In-House Chem
+                  </span>
+                </div>
               </div>
 
-              <div className="group relative aspect-[2/1] overflow-hidden rounded-[18px] shadow-md">
+              <div className="group relative aspect-[2/1] overflow-hidden rounded-[18px] shadow-md ring-1 ring-navy/10 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:ring-paint-cyan/40">
                 <Image
                   src={aboutImages.completed.src}
                   alt={aboutImages.completed.alt}
@@ -183,6 +199,22 @@ export default function AboutSection() {
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <PhotoFx />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/75 via-navy/15 to-transparent"
+                />
+                <div className="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-paint-cyan/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white shadow-sm backdrop-blur-md transition-transform duration-300 group-hover:translate-x-0.5 max-[600px]:hidden">
+                  <ShieldCheck size={11} className="text-white" />
+                  <span>7-Layer Seal</span>
+                </div>
+                <div className="absolute inset-x-3 bottom-2.5 z-10 flex items-center justify-between gap-2 transition-transform duration-300 group-hover:-translate-y-0.5 max-[600px]:inset-x-2.5 max-[600px]:bottom-2">
+                  <span className="text-[12px] font-bold leading-tight text-white drop-shadow-sm max-[600px]:text-[11px]">
+                    Turnkey Rooftop
+                  </span>
+                  <span className="rounded-full border border-white/25 bg-paint-green/75 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-sm backdrop-blur-md max-[600px]:hidden">
+                    UV Shield
+                  </span>
+                </div>
               </div>
             </div>
           </div>
