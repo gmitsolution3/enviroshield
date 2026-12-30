@@ -119,10 +119,10 @@ export default function WorkProcessSectionContent({
               }
             }}
             onMouseLeave={scheduleClose}
-            className="relative mx-auto w-full overflow-hidden rounded-[24px] border border-line/90 bg-white p-4 shadow-[0_24px_64px_-24px_rgba(0,51,78,0.12)] sm:p-8 lg:p-10"
+            className="relative mx-auto w-full overflow-hidden rounded-[20px] border border-line/90 bg-white p-3 shadow-[0_24px_64px_-24px_rgba(0,51,78,0.12)] sm:rounded-[24px] sm:p-8 lg:p-10"
           >
             {/* Subtle top bar: instruction on left, specification badge on right */}
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-1">
+            <div className="mb-3 flex flex-col items-start gap-2 sm:mb-1 sm:flex-row sm:items-center sm:justify-between">
               <span className="inline-flex items-center gap-2 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-navy/65 sm:text-[14px]">
                 <MousePointerClick
                   size={15}

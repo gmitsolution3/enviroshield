@@ -192,11 +192,8 @@ export function SevenLayerDiagram({
   };
 
   return (
-    <div
-      ref={containerRef}
-      className={`w-full overflow-x-auto [scrollbar-width:thin] ${className}`}
-    >
-      <div className="relative w-full min-w-[540px] sm:min-w-0">
+    <div ref={containerRef} className={`w-full ${className}`}>
+      <div className="relative w-full">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 920 560"
@@ -888,15 +885,17 @@ export function SevenLayerDiagram({
             }}
             onMouseEnter={onModalEnter}
             style={activeCallout.modalStyle}
-            className="absolute z-20 w-[235px] -translate-y-1/2 sm:w-[270px] md:w-[290px]"
+            className={`absolute z-20 w-[46%] max-w-[290px] -translate-y-1/2 ${
+              activeStep === 2 ? "max-lg:!left-[2%] max-lg:!right-auto" : ""
+            }`}
           >
             <Link
               href={activeProduct.href}
-              className={`group block overflow-hidden rounded-2xl border bg-white/95 p-3.5 shadow-[0_18px_42px_-10px_rgba(0,51,78,0.28)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 sm:p-4 ${activeTheme.cardBorder}`}
+              className={`group block overflow-hidden rounded-xl border bg-white/95 p-2.5 shadow-[0_18px_42px_-10px_rgba(0,51,78,0.28)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 sm:rounded-2xl sm:p-3.5 md:p-4 ${activeTheme.cardBorder}`}
             >
-              <div className="flex items-start gap-3">
+              <div className="flex items-start gap-2 sm:gap-3">
                 {/* Product thumbnail */}
-                <div className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-mist sm:size-14">
+                <div className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg border border-line bg-mist sm:size-12 sm:rounded-xl md:size-14">
                   {activeProduct.imageUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -906,7 +905,7 @@ export function SevenLayerDiagram({
                     />
                   ) : (
                     <Layers
-                      size={20}
+                      size={18}
                       className={activeTheme.linkText}
                       aria-hidden="true"
                     />
@@ -915,31 +914,31 @@ export function SevenLayerDiagram({
 
                 <div className="min-w-0 flex-1">
                   <span
-                    className={`inline-block rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] ${activeTheme.badge}`}
+                    className={`inline-block rounded-md px-1.5 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-[0.06em] sm:px-2 sm:text-[10px] ${activeTheme.badge}`}
                   >
                     {activeProduct.layerLabel}
                   </span>
                   <h4
-                    className={`mt-1 truncate text-[14px] font-bold leading-snug text-navy transition-colors sm:text-[15px] ${activeTheme.titleHover}`}
+                    className={`mt-0.5 truncate text-[12px] font-bold leading-snug text-navy transition-colors sm:mt-1 sm:text-[14px] md:text-[15px] ${activeTheme.titleHover}`}
                   >
                     {activeProduct.name}
                   </h4>
-                  <span className="block font-mono text-[10px] font-medium text-ink/65">
+                  <span className="block font-mono text-[9px] font-medium text-ink/65 sm:text-[10px]">
                     {activeProduct.dft}
                   </span>
                 </div>
               </div>
 
-              <p className="mt-2.5 line-clamp-2 text-[12px] leading-relaxed text-ink/80">
+              <p className="mt-2 hidden line-clamp-2 text-[11px] leading-relaxed text-ink/80 sm:mt-2.5 sm:block sm:text-[12px]">
                 {activeProduct.shortDescription}
               </p>
 
               <div
-                className={`mt-3 flex items-center justify-between border-t border-line/70 pt-2.5 text-[11px] font-semibold ${activeTheme.linkText}`}
+                className={`mt-2 flex items-center justify-between border-t border-line/70 pt-2 text-[10px] font-semibold sm:mt-3 sm:pt-2.5 sm:text-[11px] ${activeTheme.linkText}`}
               >
                 <span>View product details</span>
                 <ArrowUpRight
-                  size={14}
+                  size={13}
                   className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />

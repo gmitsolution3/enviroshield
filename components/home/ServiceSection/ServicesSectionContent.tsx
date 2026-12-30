@@ -420,8 +420,8 @@ export default function ServicesSectionContent({
 
         {displayItems.length > 0 ? (
           <>
-            {/* Sticky Navigator (Track Controls + Service Tabs) on Laptop & Desktop */}
-            <div className="mb-8 lg:sticky lg:top-[90px] lg:z-20">
+            {/* Sticky Navigator (Track Controls + Service Tabs) across all devices */}
+            <div className="sticky top-[88px] z-20 mb-8 min-[901px]:top-[90px]">
               {/* Track Arrow Navigation Controls */}
               {displayItems.length > 1 && (
                 <div className="mb-3 flex items-center justify-between px-1 sm:px-2">
