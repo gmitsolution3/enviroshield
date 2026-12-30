@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { PhotoFx } from "@/components/PhotoFx";
-import { Check, ShieldCheck } from "lucide-react";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import { AnimatedCounter } from "../animations/animated-counter";
 import { StaggerContainer, StaggerItem } from "../animations/reveal";
@@ -26,6 +26,25 @@ const aboutImages = {
     alt: "Completed seamless waterproof protective flooring on rooftop terrace",
   },
 };
+
+const clientLogos = [
+  {
+    src: "/images/client-images/brac-university.png",
+    alt: "BRAC University",
+  },
+  {
+    src: "/images/client-images/united-group.png",
+    alt: "United Group",
+  },
+  {
+    src: "/images/client-images/le-meridien.png",
+    alt: "Le Meridien",
+  },
+  {
+    src: "/images/client-images/meghna-group-of-industries.png",
+    alt: "Meghna Group of Industries",
+  },
+];
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -103,20 +122,38 @@ export default function AboutSection() {
               />
               <PhotoFx />
 
-              {/* Floating Engineering Credential Stamp */}
-              <div className="absolute bottom-4 left-4 z-10 flex items-center gap-3 rounded-xl border border-white/60 bg-white/95 px-3.5 py-2.5 shadow-lg backdrop-blur-md max-[600px]:bottom-3 max-[600px]:left-3 max-[600px]:px-3 max-[600px]:py-2">
-                <span
-                  aria-hidden="true"
-                  className="grid size-9 shrink-0 place-items-center rounded-lg bg-paint-cyan/12 text-paint-cyan max-[600px]:size-8"
-                >
-                  <ShieldCheck size={18} strokeWidth={2.2} />
-                </span>
-                <div>
-                  <span className="block text-[13px] font-extrabold leading-tight text-navy max-[600px]:text-[12px]">
-                    500+ Completed Projects
+              {/* Floating Social Proof Card */}
+              <div className="absolute bottom-4 left-4 z-10 flex items-center gap-3 rounded-2xl border border-white/40 bg-white/95 px-4 py-2.5 shadow-xl backdrop-blur-md max-[600px]:bottom-3 max-[600px]:left-3 max-[600px]:px-3 max-[600px]:py-2">
+                <div className="flex items-center">
+                  {clientLogos.map((logo, i) => (
+                    <span
+                      key={logo.src}
+                      className={`relative grid h-8 w-8 place-items-center overflow-hidden rounded-full border-2 border-white bg-white p-1 shadow-sm ring-1 ring-slate-200/70 max-[600px]:h-7 max-[600px]:w-7 ${
+                        i > 0 ? "-ml-2" : ""
+                      }`}
+                    >
+                      <Image
+                        src={logo.src}
+                        alt={logo.alt}
+                        width={24}
+                        height={24}
+                        className="h-full w-full object-contain"
+                      />
+                    </span>
+                  ))}
+                  <span
+                    className="-ml-2 grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-blue text-xs font-bold text-white shadow-sm max-[600px]:h-7 max-[600px]:w-7"
+                    aria-hidden="true"
+                  >
+                    +
                   </span>
-                  <span className="block text-[11px] font-semibold text-ink/70 max-[600px]:text-[10px]">
-                    Australian Spec · Since 2009
+                </div>
+                <div>
+                  <span className="block text-[13px] font-bold leading-tight text-navy max-[600px]:text-[12px]">
+                    500+ Projects
+                  </span>
+                  <span className="text-[11px] font-medium text-slate-500 max-[600px]:text-[10px]">
+                    Happy Customers
                   </span>
                 </div>
               </div>
