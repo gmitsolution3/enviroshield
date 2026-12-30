@@ -8,7 +8,7 @@ import DottedBackground from "@/components/DottedBackground";
 import { Check } from "lucide-react";
 import { Fredoka } from "next/font/google";
 import Image from "next/image";
-import { PhotoFx } from "./PhotoFx";
+import { PhotoFx } from "@/components/PhotoFx";
 
 const noodleFont = Fredoka({
   subsets: ["latin"],

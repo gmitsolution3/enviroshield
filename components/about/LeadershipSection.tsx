@@ -8,7 +8,7 @@ import DottedBackground from "@/components/DottedBackground";
 import { SectionHeader } from "@/components/SectionHeader";
 import { GraduationCap } from "lucide-react";
 import Image from "next/image";
-import { PhotoFx } from "./PhotoFx";
+import { PhotoFx } from "@/components/PhotoFx";
 
 const leaders = [
   {

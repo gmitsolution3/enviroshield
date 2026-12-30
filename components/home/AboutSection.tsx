@@ -2,7 +2,8 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { Check } from "lucide-react";
+import { PhotoFx } from "@/components/PhotoFx";
+import { Check, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import { AnimatedCounter } from "../animations/animated-counter";
 import { StaggerContainer, StaggerItem } from "../animations/reveal";
@@ -25,37 +26,6 @@ const aboutImages = {
     alt: "Completed seamless waterproof protective flooring on rooftop terrace",
   },
 };
-
-const avatars = [
-  "https://i.pravatar.cc/80?img=12",
-  "https://i.pravatar.cc/80?img=33",
-  "https://i.pravatar.cc/80?img=47",
-  "https://i.pravatar.cc/80?img=45",
-];
-
-function PhotoFx() {
-  return (
-    <>
-      {/* soft darken */}
-      <span
-        className="pointer-events-none absolute inset-0 bg-navy/25 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        aria-hidden="true"
-      />
-
-      {/* inner frame */}
-      <span
-        className="pointer-events-none absolute inset-3 scale-110 rounded-[12px] border border-white/80 opacity-0 transition-all duration-500 ease-out group-hover:scale-100 group-hover:opacity-100"
-        aria-hidden="true"
-      />
-
-      {/* diagonal shine */}
-      <span
-        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-[900ms] ease-out group-hover:translate-x-[500%]"
-        aria-hidden="true"
-      />
-    </>
-  );
-}
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -133,34 +103,20 @@ export default function AboutSection() {
               />
               <PhotoFx />
 
-              {/* Floating Social Proof Card */}
-              <div className="absolute bottom-4 left-4 z-10 flex items-center gap-3 rounded-2xl border border-white/40 bg-white/95 px-4 py-2.5 shadow-xl backdrop-blur-md max-[600px]:bottom-3 max-[600px]:left-3 max-[600px]:px-3 max-[600px]:py-2">
-                <div className="flex items-center">
-                  {avatars.map((src, i) => (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      key={src}
-                      src={src}
-                      alt=""
-                      aria-hidden="true"
-                      className={`h-8 w-8 rounded-full border-2 border-white bg-white object-cover max-[600px]:h-7 max-[600px]:w-7 ${
-                        i > 0 ? "-ml-2" : ""
-                      }`}
-                    />
-                  ))}
-                  <span
-                    className="-ml-2 grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-blue text-xs font-bold text-white max-[600px]:h-7 max-[600px]:w-7"
-                    aria-hidden="true"
-                  >
-                    +
-                  </span>
-                </div>
+              {/* Floating Engineering Credential Stamp */}
+              <div className="absolute bottom-4 left-4 z-10 flex items-center gap-3 rounded-xl border border-white/60 bg-white/95 px-3.5 py-2.5 shadow-lg backdrop-blur-md max-[600px]:bottom-3 max-[600px]:left-3 max-[600px]:px-3 max-[600px]:py-2">
+                <span
+                  aria-hidden="true"
+                  className="grid size-9 shrink-0 place-items-center rounded-lg bg-paint-cyan/12 text-paint-cyan max-[600px]:size-8"
+                >
+                  <ShieldCheck size={18} strokeWidth={2.2} />
+                </span>
                 <div>
-                  <span className="block text-[13px] font-bold leading-tight text-navy max-[600px]:text-[12px]">
-                    500+ Projects
+                  <span className="block text-[13px] font-extrabold leading-tight text-navy max-[600px]:text-[12px]">
+                    500+ Completed Projects
                   </span>
-                  <span className="text-[11px] font-medium text-slate-500 max-[600px]:text-[10px]">
-                    Happy Customers
+                  <span className="block text-[11px] font-semibold text-ink/70 max-[600px]:text-[10px]">
+                    Australian Spec · Since 2009
                   </span>
                 </div>
               </div>
