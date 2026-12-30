@@ -71,6 +71,13 @@ interface ServiceTabTheme {
   idleNumber: string;
   idleHover: string;
   ring: string;
+  categoryPill: string;
+  accentText: string;
+  specHover: string;
+  linkHover: string;
+  topPillBg: string;
+  photoFrameBorder: string;
+  loupeBorder: string;
 }
 
 const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
@@ -81,6 +88,13 @@ const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
     idleNumber: "text-paint-cyan",
     idleHover: "hover:bg-paint-cyan/[0.06] hover:text-navy",
     ring: "focus-visible:ring-paint-cyan",
+    categoryPill: "border-paint-cyan/25 bg-paint-cyan/8 text-paint-cyan",
+    accentText: "text-paint-cyan",
+    specHover: "hover:border-paint-cyan/35",
+    linkHover: "hover:text-paint-cyan",
+    topPillBg: "bg-paint-cyan/90",
+    photoFrameBorder: "border-paint-cyan/25",
+    loupeBorder: "border-paint-cyan/50",
   },
   {
     buttonColor: "sky",
@@ -89,6 +103,13 @@ const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
     idleNumber: "text-paint-sky",
     idleHover: "hover:bg-paint-sky/[0.06] hover:text-navy",
     ring: "focus-visible:ring-paint-sky",
+    categoryPill: "border-paint-sky/25 bg-paint-sky/8 text-paint-sky",
+    accentText: "text-paint-sky",
+    specHover: "hover:border-paint-sky/35",
+    linkHover: "hover:text-paint-sky",
+    topPillBg: "bg-paint-sky/90",
+    photoFrameBorder: "border-paint-sky/25",
+    loupeBorder: "border-paint-sky/50",
   },
   {
     buttonColor: "purple",
@@ -97,6 +118,13 @@ const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
     idleNumber: "text-paint-purple",
     idleHover: "hover:bg-paint-purple/[0.06] hover:text-navy",
     ring: "focus-visible:ring-paint-purple",
+    categoryPill: "border-paint-purple/25 bg-paint-purple/8 text-paint-purple",
+    accentText: "text-paint-purple",
+    specHover: "hover:border-paint-purple/35",
+    linkHover: "hover:text-paint-purple",
+    topPillBg: "bg-paint-purple/90",
+    photoFrameBorder: "border-paint-purple/25",
+    loupeBorder: "border-paint-purple/50",
   },
   {
     buttonColor: "green",
@@ -105,6 +133,13 @@ const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
     idleNumber: "text-paint-green",
     idleHover: "hover:bg-paint-green/[0.06] hover:text-navy",
     ring: "focus-visible:ring-paint-green",
+    categoryPill: "border-paint-green/25 bg-paint-green/8 text-paint-green",
+    accentText: "text-paint-green",
+    specHover: "hover:border-paint-green/35",
+    linkHover: "hover:text-paint-green",
+    topPillBg: "bg-paint-green/90",
+    photoFrameBorder: "border-paint-green/25",
+    loupeBorder: "border-paint-green/50",
   },
   {
     buttonColor: "orange",
@@ -113,6 +148,13 @@ const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
     idleNumber: "text-paint-orange",
     idleHover: "hover:bg-paint-orange/[0.06] hover:text-navy",
     ring: "focus-visible:ring-paint-orange",
+    categoryPill: "border-paint-orange/25 bg-paint-orange/8 text-paint-orange",
+    accentText: "text-paint-orange",
+    specHover: "hover:border-paint-orange/35",
+    linkHover: "hover:text-paint-orange",
+    topPillBg: "bg-paint-orange/90",
+    photoFrameBorder: "border-paint-orange/25",
+    loupeBorder: "border-paint-orange/50",
   },
   {
     buttonColor: "slate",
@@ -121,6 +163,13 @@ const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
     idleNumber: "text-paint-slate",
     idleHover: "hover:bg-paint-slate/[0.06] hover:text-navy",
     ring: "focus-visible:ring-paint-slate",
+    categoryPill: "border-paint-slate/25 bg-paint-slate/8 text-paint-slate",
+    accentText: "text-paint-slate",
+    specHover: "hover:border-paint-slate/35",
+    linkHover: "hover:text-paint-slate",
+    topPillBg: "bg-paint-slate/90",
+    photoFrameBorder: "border-paint-slate/25",
+    loupeBorder: "border-paint-slate/50",
   },
   {
     buttonColor: "blue",
@@ -129,6 +178,13 @@ const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
     idleNumber: "text-blue",
     idleHover: "hover:bg-blue/[0.06] hover:text-navy",
     ring: "focus-visible:ring-blue",
+    categoryPill: "border-blue/20 bg-blue/5 text-blue",
+    accentText: "text-blue",
+    specHover: "hover:border-blue/30",
+    linkHover: "hover:text-blue",
+    topPillBg: "bg-navy/80",
+    photoFrameBorder: "border-slate-200/80",
+    loupeBorder: "border-paste/60",
   },
 ];
 
@@ -532,8 +588,10 @@ export default function ServicesSectionContent({
                     <div className="lg:col-span-6 xl:col-span-7">
                       {/* Eyebrow & Category */}
                       <div className="mb-3 flex items-center gap-2.5">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-blue/20 bg-blue/5 px-3 py-1 text-[11px] font-extrabold tracking-wider text-blue uppercase">
-                          <ShieldCheck size={13} className="text-blue" />
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-extrabold tracking-wider uppercase ${activeTheme.categoryPill}`}
+                        >
+                          <ShieldCheck size={13} className={activeTheme.accentText} />
                           {activeSolution.category}
                         </span>
                         <span className="text-xs font-semibold text-slate-400">
@@ -549,7 +607,7 @@ export default function ServicesSectionContent({
 
                       {/* System Subtitle */}
                       <div className="mt-2 flex items-center gap-2 text-xs font-bold text-slate-500 sm:text-sm">
-                        <Layers size={15} className="shrink-0 text-blue" />
+                        <Layers size={15} className={`shrink-0 ${activeTheme.accentText}`} />
                         <span className="line-clamp-2">
                           {activeSolution.systemName}
                         </span>
@@ -566,7 +624,7 @@ export default function ServicesSectionContent({
                           {activeSolution.specs.map((spec, i) => (
                             <div
                               key={i}
-                              className="group rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 transition-all duration-200 hover:border-blue/30 hover:bg-white hover:shadow-sm"
+                              className={`group rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 transition-all duration-200 hover:bg-white hover:shadow-sm ${activeTheme.specHover}`}
                             >
                               <span className="block text-[10px] font-extrabold tracking-wider text-slate-400 uppercase">
                                 {spec.label}
@@ -590,7 +648,7 @@ export default function ServicesSectionContent({
 
                         <Link
                           href={activeSolution.href}
-                          className="inline-flex items-center gap-2 text-xs font-extrabold tracking-wider text-navy uppercase transition-colors hover:text-blue"
+                          className={`inline-flex items-center gap-2 text-xs font-extrabold tracking-wider text-navy uppercase transition-colors ${activeTheme.linkHover}`}
                         >
                           Explore Service Details
                           <ArrowUpRight size={15} />
@@ -600,7 +658,9 @@ export default function ServicesSectionContent({
 
                     {/* Right Column: Architectural Photography & Micro Loupe Texture Inspection */}
                     <div className="lg:col-span-6 xl:col-span-5">
-                      <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-lg">
+                      <div
+                        className={`group relative aspect-[4/3] w-full overflow-hidden rounded-2xl border bg-slate-100 shadow-lg ${activeTheme.photoFrameBorder}`}
+                      >
                         <Image
                           src={activeSolution.image}
                           alt={activeSolution.title}
@@ -617,11 +677,10 @@ export default function ServicesSectionContent({
                         />
 
                         {/* Top Floating Location Pill */}
-                        <div className="absolute top-4 left-4 z-10 flex items-center gap-2 rounded-full border border-white/40 bg-navy/80 px-3.5 py-1.5 shadow-md backdrop-blur-md">
-                          <span className="relative flex size-2">
-                            <span className="absolute inline-flex size-full animate-ping rounded-full bg-paste opacity-75" />
-                            <span className="relative inline-flex size-2 rounded-full bg-paste" />
-                          </span>
+                        <div
+                          className={`absolute top-4 left-4 z-10 flex items-center gap-2 rounded-full border border-white/35 px-3.5 py-1.5 shadow-md backdrop-blur-md ${activeTheme.topPillBg}`}
+                        >
+                          <span className="size-2 rounded-full bg-white" />
                           <span className="text-[11px] font-bold tracking-wide text-white">
                             {activeSolution.locationTag}
                           </span>
@@ -629,7 +688,7 @@ export default function ServicesSectionContent({
 
                         {/* Bottom Surface Badge */}
                         <div className="absolute bottom-4 left-4 z-10 max-w-[calc(100%-32px)] sm:max-w-[55%]">
-                          <span className="text-[10px] font-extrabold tracking-widest text-paste uppercase">
+                          <span className="text-[10px] font-extrabold tracking-widest text-white/85 uppercase">
                             Field Execution
                           </span>
                           <p className="text-sm font-extrabold text-white">
@@ -639,7 +698,9 @@ export default function ServicesSectionContent({
 
                         {/* Signature Texture Inspection Loupe Badge */}
                         <div className="hidden sm:flex absolute bottom-4 right-4 z-10 items-center gap-2.5 rounded-2xl border border-white/30 bg-white/95 p-2 shadow-2xl backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
-                          <div className="relative size-12 shrink-0 overflow-hidden rounded-xl border border-paste/60 shadow-inner">
+                          <div
+                            className={`relative size-12 shrink-0 overflow-hidden rounded-xl border shadow-inner ${activeTheme.loupeBorder}`}
+                          >
                             <Image
                               src={activeSolution.textureImage}
                               alt={activeSolution.textureLabel}
@@ -651,7 +712,9 @@ export default function ServicesSectionContent({
                             <span className="absolute inset-y-0 left-1/2 w-px bg-white/80" />
                           </div>
                           <div className="pr-1 text-left">
-                            <span className="block text-[9px] font-extrabold tracking-wider text-slate-400 uppercase">
+                            <span
+                              className={`block text-[9px] font-extrabold tracking-wider uppercase ${activeTheme.accentText}`}
+                            >
                               Micro-Texture
                             </span>
                             <span className="block max-w-[110px] truncate text-[11px] font-extrabold text-navy">

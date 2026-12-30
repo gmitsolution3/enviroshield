@@ -885,61 +885,53 @@ export function SevenLayerDiagram({
             }}
             onMouseEnter={onModalEnter}
             style={activeCallout.modalStyle}
-            className={`absolute z-20 w-[46%] max-w-[290px] -translate-y-1/2 ${
-              activeStep === 2 ? "max-lg:!left-[2%] max-lg:!right-auto" : ""
+            className={`absolute z-20 w-[40%] min-w-[155px] max-w-[240px] -translate-y-1/2 [perspective:700px] ${
+              activeStep === 2 ? "max-md:!left-[2%] max-md:!right-auto" : ""
             }`}
           >
             <Link
               href={activeProduct.href}
-              className={`group block overflow-hidden rounded-xl border bg-white/95 p-2.5 shadow-[0_18px_42px_-10px_rgba(0,51,78,0.28)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 sm:rounded-2xl sm:p-3.5 md:p-4 ${activeTheme.cardBorder}`}
+              aria-label={`View ${activeProduct.name} details`}
+              className="group relative flex flex-col items-center overflow-hidden rounded-3xl bg-white/45 p-2.5 text-center shadow-[0_24px_54px_-12px_rgba(0,51,78,0.28),inset_0_1.5px_1px_rgba(255,255,255,0.85),inset_0_-1px_2px_rgba(255,255,255,0.4)] backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 hover:-translate-y-1.5 hover:bg-white/55 sm:p-3.5"
             >
-              <div className="flex items-start gap-2 sm:gap-3">
-                {/* Product thumbnail */}
-                <div className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg border border-line bg-mist sm:size-12 sm:rounded-xl md:size-14">
-                  {activeProduct.imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={activeProduct.imageUrl}
-                      alt={activeProduct.name}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                  ) : (
-                    <Layers
-                      size={18}
-                      className={activeTheme.linkText}
-                      aria-hidden="true"
-                    />
-                  )}
-                </div>
+              {/* Liquid glass specular sheen */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/60 via-white/10 to-transparent"
+              />
 
-                <div className="min-w-0 flex-1">
-                  <span
-                    className={`inline-block rounded-md px-1.5 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-[0.06em] sm:px-2 sm:text-[10px] ${activeTheme.badge}`}
-                  >
-                    {activeProduct.layerLabel}
-                  </span>
-                  <h4
-                    className={`mt-0.5 truncate text-[12px] font-bold leading-snug text-navy transition-colors sm:mt-1 sm:text-[14px] md:text-[15px] ${activeTheme.titleHover}`}
-                  >
-                    {activeProduct.name}
-                  </h4>
-                  <span className="block font-mono text-[9px] font-medium text-ink/65 sm:text-[10px]">
-                    {activeProduct.dft}
-                  </span>
-                </div>
+              {/* 3D Product Stage */}
+              <div className="relative z-10 flex h-28 w-full items-center justify-center sm:h-36 md:h-44">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-5 bottom-0 h-4 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,51,78,0.28)_0%,transparent_70%)] transition-all duration-300 group-hover:scale-90 group-hover:opacity-75"
+                />
+                {activeProduct.imageUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={activeProduct.imageUrl}
+                    alt={activeProduct.name}
+                    className="relative z-10 h-full w-full scale-105 object-contain drop-shadow-[0_18px_22px_rgba(0,51,78,0.28)] transition-all duration-300 ease-out group-hover:-translate-y-2.5 group-hover:scale-112 group-hover:drop-shadow-[0_28px_32px_rgba(0,51,78,0.38)]"
+                  />
+                ) : (
+                  <Layers
+                    size={36}
+                    className={activeTheme.linkText}
+                    aria-hidden="true"
+                  />
+                )}
               </div>
 
-              <p className="mt-2 hidden line-clamp-2 text-[11px] leading-relaxed text-ink/80 sm:mt-2.5 sm:block sm:text-[12px]">
-                {activeProduct.shortDescription}
-              </p>
-
-              <div
-                className={`mt-2 flex items-center justify-between border-t border-line/70 pt-2 text-[10px] font-semibold sm:mt-3 sm:pt-2.5 sm:text-[11px] ${activeTheme.linkText}`}
-              >
-                <span>View product details</span>
+              {/* Product Name Only */}
+              <div className="relative z-10 mt-1.5 flex w-full items-center justify-center gap-1 border-t border-white/50 pt-2">
+                <h4
+                  className={`truncate text-[12px] font-extrabold leading-tight text-navy transition-colors sm:text-[14px] ${activeTheme.titleHover}`}
+                >
+                  {activeProduct.name}
+                </h4>
                 <ArrowUpRight
                   size={13}
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className={`shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${activeTheme.linkText}`}
                   aria-hidden="true"
                 />
               </div>
