@@ -14,8 +14,8 @@ import { SectionHeader } from "../SectionHeader";
 
 const aboutImages = {
   hero: {
-    src: "/images/about-1.png",
-    alt: "Enviro Shield certified engineers supervising on-site waterproofing project",
+    src: "/images/about-us-home.png",
+    alt: "Enviro Shield rooftop waterproofing protective dome",
   },
   application: {
     src: "/images/about-2.png",
