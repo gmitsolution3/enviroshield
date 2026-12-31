@@ -14,15 +14,15 @@ import { SectionHeader } from "../SectionHeader";
 
 const aboutImages = {
   hero: {
-    src: "/images/about-us-home.png",
+    src: "/images/home/about/about-us-home.png",
     alt: "Enviro Shield rooftop waterproofing protective dome",
   },
   application: {
-    src: "/images/about-us-home-2.png",
+    src: "/images/home/about/about-us-home-2.png",
     alt: "Enviro Shield applicator installing seamless industrial epoxy floor coating",
   },
   completed: {
-    src: "/images/about-us-home-3.png",
+    src: "/images/home/about/about-us-home-3.png",
     alt: "Completed seamless waterproof protective rooftop coating",
   },
 };
@@ -78,7 +78,7 @@ export default function AboutSection() {
       >
         <div className="relative w-full h-full min-w-[900px] min-[901px]:min-w-[1100px] xl:min-w-[1300px]">
           <Image
-            src="/images/paint-brush-stroke.png"
+            src="/images/home/about/paint-brush-stroke.png"
             alt="Paint brush stroke"
             fill
             priority
@@ -92,8 +92,8 @@ export default function AboutSection() {
             style={{
               background:
                 "linear-gradient(90deg, #7c3aed 0%, #4338ca 20%, #016edc 42%, #06b6d4 64%, #10b981 78%, transparent 84%)",
-              maskImage: "url('/images/paint-brush-stroke.png')",
-              WebkitMaskImage: "url('/images/paint-brush-stroke.png')",
+              maskImage: "url('/images/home/about/paint-brush-stroke.png')",
+              WebkitMaskImage: "url('/images/home/about/paint-brush-stroke.png')",
               maskSize: "contain",
               WebkitMaskSize: "contain",
               maskPosition: "left top",

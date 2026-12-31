@@ -61,7 +61,7 @@ export default function OurStorySection() {
             <div className="grid grid-cols-[1.15fr_0.85fr] gap-4 max-[540px]:grid-cols-1">
               <div className="group relative aspect-[4/3] overflow-hidden rounded-[20px] shadow-sm max-[540px]:aspect-[16/10]">
                 <Image
-                  src="/images/who-we-are-1.png"
+                  src="/images/about-us/who-we-are-1.png"
                   alt="Enviro Shield specialist inspecting waterproof coating"
                   fill
                   quality={95}

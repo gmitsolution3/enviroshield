@@ -90,7 +90,7 @@ export default function WorkProcessSectionContent({
         aria-hidden="true"
       >
         <Image
-          src="/images/roller-paint-green.png"
+          src="/images/home/rollers/roller-paint-green.png"
           alt=""
           width={400}
           height={400}

@@ -113,7 +113,7 @@ export default function MultilayerWaterproofingDiagram() {
       <div className="my-6 overflow-hidden rounded-2xl border border-line bg-slate-50 p-3 sm:p-4">
         <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-white shadow-inner">
           <Image
-            src="/images/enviro-supreme-7-layers-waterproofing-method.png"
+            src="/images/article/enviro-supreme-7-layers-waterproofing-method.png"
             alt="Enviro Supreme Seven Layers Waterproofing Method architectural diagram showing LatexShield, BondShield, GumShield, and PU AquaShield Color"
             fill
             className="object-contain"

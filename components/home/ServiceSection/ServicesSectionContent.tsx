@@ -309,7 +309,7 @@ export default function ServicesSectionContent({
           className="absolute -left-16 top-[110px] w-[200px] drop-shadow-[0_12px_24px_rgba(26,47,110,0.12)] max-sm:opacity-15 sm:-left-12 sm:top-[140px] sm:w-[260px] lg:-left-10 lg:top-[170px] lg:w-[320px] will-change-transform"
         >
           <Image
-            src="/images/roller-paint-swatch.png"
+            src="/images/home/rollers/roller-paint-swatch.png"
             alt=""
             width={500}
             height={500}
@@ -328,7 +328,7 @@ export default function ServicesSectionContent({
           className="absolute -right-14 top-[130px] w-[230px] drop-shadow-[0_18px_32px_rgba(26,47,110,0.18)] max-sm:opacity-20 sm:-right-10 sm:top-[170px] sm:w-[290px] lg:-right-8 lg:top-[200px] lg:w-[370px] will-change-transform"
         >
           <Image
-            src="/images/roller-paint-navy.png"
+            src="/images/home/rollers/roller-paint-navy.png"
             alt=""
             width={500}
             height={500}
@@ -347,7 +347,7 @@ export default function ServicesSectionContent({
           className="absolute -left-12 top-[170px] z-10 w-[210px] drop-shadow-[0_18px_32px_rgba(26,47,110,0.18)] max-sm:opacity-20 sm:-left-8 sm:top-[210px] sm:w-[270px] lg:-left-6 lg:top-[250px] lg:w-[350px] will-change-transform"
         >
           <Image
-            src="/images/roller-paint-green.png"
+            src="/images/home/rollers/roller-paint-green.png"
             alt=""
             width={500}
             height={500}
@@ -366,7 +366,7 @@ export default function ServicesSectionContent({
           className="absolute -left-16 top-[540px] w-[220px] -scale-x-100 drop-shadow-[0_16px_28px_rgba(26,47,110,0.14)] max-sm:hidden sm:-left-12 sm:top-[600px] sm:w-[280px] lg:-left-10 lg:top-[680px] lg:w-[340px] will-change-transform"
         >
           <Image
-            src="/images/roller-paint-navy.png"
+            src="/images/home/rollers/roller-paint-navy.png"
             alt=""
             width={500}
             height={500}
@@ -385,7 +385,7 @@ export default function ServicesSectionContent({
           className="absolute -right-16 bottom-[100px] w-[220px] -scale-x-100 drop-shadow-[0_16px_28px_rgba(26,47,110,0.14)] max-sm:hidden sm:-right-12 sm:bottom-[140px] sm:w-[270px] lg:-right-10 lg:bottom-[180px] lg:w-[330px] will-change-transform"
         >
           <Image
-            src="/images/roller-paint-green.png"
+            src="/images/home/rollers/roller-paint-green.png"
             alt=""
             width={500}
             height={500}

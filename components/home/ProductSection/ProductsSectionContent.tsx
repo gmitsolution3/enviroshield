@@ -105,7 +105,7 @@ export default function ProductsSectionContent({
             className="absolute -top-16 -left-12 w-[380px] h-[380px] opacity-70 will-change-transform origin-center"
           >
             <Image
-              src="/images/roller-paint-green.png"
+              src="/images/home/rollers/roller-paint-green.png"
               alt=""
               fill
               sizes="380px"
@@ -123,7 +123,7 @@ export default function ProductsSectionContent({
             className="relative w-[310px] md:w-[350px] lg:w-[390px] xl:w-[430px] aspect-[1153/944] filter drop-shadow-[0_24px_40px_rgba(0,40,70,0.28)] will-change-transform origin-bottom"
           >
             <Image
-              src="/images/product-bucket-left.png"
+              src="/images/home/products/product-bucket-left.png"
               alt="EnviroShield Base Coat"
               fill
               sizes="(max-width: 1280px) 390px, 430px"
@@ -169,7 +169,7 @@ export default function ProductsSectionContent({
             className="absolute -top-16 -right-12 w-[390px] h-[390px] opacity-70 will-change-transform origin-center"
           >
             <Image
-              src="/images/roller-paint-navy.png"
+              src="/images/home/rollers/roller-paint-navy.png"
               alt=""
               fill
               sizes="390px"
@@ -187,7 +187,7 @@ export default function ProductsSectionContent({
             className="relative w-[310px] md:w-[350px] lg:w-[390px] xl:w-[430px] aspect-[1168/956] filter drop-shadow-[0_24px_40px_rgba(0,30,60,0.28)] will-change-transform origin-bottom"
           >
             <Image
-              src="/images/product-bucket-right.png"
+              src="/images/home/products/product-bucket-right.png"
               alt="EnviroShield Weather Coat"
               fill
               sizes="(max-width: 1280px) 390px, 430px"
