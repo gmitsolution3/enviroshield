@@ -121,7 +121,7 @@ export async function generateMetadata({
       url: canonical,
       images: [
         {
-          url: "/images/page banners/products-banner.png",
+          url: "/images/page banners/products-banner.jpg",
           width: 1200,
           height: 630,
           alt: "Enviroshield paints, primers, coatings and finishing products",
@@ -133,7 +133,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/page banners/products-banner.png"],
+      images: ["/images/page banners/products-banner.jpg"],
     },
   };
 }
@@ -350,7 +350,7 @@ export default async function ProductsPage({
         eyebrow="PRODUCTS"
         title="Our Environment Conscious Product Portfolio"
         text="Shielding Structure, Securing Future"
-        image="/images/page banners/products-banner.png"
+        image="/images/page banners/products-banner.jpg"
         imageAlt="Enviroshield products catalogue"
       />
 
