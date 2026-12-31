@@ -120,6 +120,15 @@ export default function TopHeaderBar({
             >
               <SocialIcon name="linkedin" size={14} />
             </a>
+            <a
+              href="https://www.youtube.com/@EnviroShieldSolutions"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Enviroshield on YouTube"
+              className="text-ink/60 transition-colors hover:text-blue"
+            >
+              <SocialIcon name="youtube" size={15} />
+            </a>
           </div>
 
           <span

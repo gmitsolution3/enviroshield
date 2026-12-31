@@ -348,7 +348,7 @@ export default async function ProductsPage({
     <>
       <PageHero
         eyebrow="PRODUCTS"
-        title="List of our Environmental Protection Materials"
+        title="Our Environment Conscious Product Portfolio"
         text="Shielding Structure, Securing Future"
         image="/images/page banners/products-banner.png"
         imageAlt="Enviroshield products catalogue"
