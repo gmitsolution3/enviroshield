@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 
 const MARQUEE_ITEMS = [
-  "NUMBER 1 WATERPROOFING BRAND SINCE 2009",
+  "NUMBER ONE WATERPROOFING BRAND SINCE 2009",
   "It's business to protect your structure",
   "Protecting structure, Extending life",
   "Shielding structure, Securing Future",

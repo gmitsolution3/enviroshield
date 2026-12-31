@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { AlertCircle, SlidersHorizontal, X } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Button } from "@/components/Button";
 import Container from "@/components/Container";
@@ -10,13 +10,13 @@ import CategorySidebar from "@/components/products/CategorySidebar";
 import PriceFilter from "@/components/products/PriceFilter";
 import ProductSearch from "@/components/products/ProductSearch";
 import ProductSortSelect from "@/components/products/ProductSortSelect";
+import ProductsPagination from "@/components/products/ProductsPagination";
 import ProductStatusFilter from "@/components/products/ProductStatusFilter";
 import {
   Alert,
   AlertDescription,
   AlertTitle,
 } from "@/components/ui/alert";
-import ProductsPagination from "@/components/products/ProductsPagination";
 import {
   getAllCategories,
   getPublishedProducts,
@@ -25,10 +25,7 @@ import {
 } from "@/lib/api/products";
 import { siteUrl } from "@/lib/site-url";
 
-type SearchParams = Record<
-  string,
-  string | string[] | undefined
->;
+type SearchParams = Record<string, string | string[] | undefined>;
 
 type ProductsPageProps = {
   searchParams: Promise<SearchParams>;
@@ -37,9 +34,8 @@ type ProductsPageProps = {
 const PAGE_SIZE = 12;
 const PRICE_MAX = 10000;
 
-const first = (
-  value: string | string[] | undefined,
-) => (Array.isArray(value) ? value[0] : value);
+const first = (value: string | string[] | undefined) =>
+  Array.isArray(value) ? value[0] : value;
 
 /* -------------------------------------------------------------------------- */
 /* SEO METADATA                                                               */
@@ -63,13 +59,16 @@ export async function generateMetadata({
   const rawMin = first(params.minPrice) || "";
   const rawMax = first(params.maxPrice) || "";
   const numberRegex = /^\d+(\.\d+)?$/;
-  const hasPrice = numberRegex.test(rawMin) || numberRegex.test(rawMax);
+  const hasPrice =
+    numberRegex.test(rawMin) || numberRegex.test(rawMax);
 
   const rawSearch = (first(params.search) || "").trim();
   const rawInStock = first(params.inStock);
   const rawIsFeatured = first(params.isFeatured);
   const rawSortBy = first(params.sortBy);
-  const hasExtraFilters = Boolean(rawSearch || rawInStock || rawIsFeatured || rawSortBy);
+  const hasExtraFilters = Boolean(
+    rawSearch || rawInStock || rawIsFeatured || rawSortBy,
+  );
 
   const hasFilters = hasCategory || hasPrice || hasExtraFilters;
 
@@ -209,17 +208,13 @@ export default async function ProductsPage({
 
   const rawPage = Number(first(params.page) || "1");
 
-  const page =
-    Number.isInteger(rawPage) && rawPage > 0
-      ? rawPage
-      : 1;
+  const page = Number.isInteger(rawPage) && rawPage > 0 ? rawPage : 1;
 
   const rawCategoryId = first(params.categoryId) || "";
 
-  const categoryId =
-    /^[0-9a-fA-F]{24}$/.test(rawCategoryId)
-      ? rawCategoryId
-      : "";
+  const categoryId = /^[0-9a-fA-F]{24}$/.test(rawCategoryId)
+    ? rawCategoryId
+    : "";
 
   const rawMin = first(params.minPrice) || "";
   const rawMax = first(params.maxPrice) || "";
@@ -239,9 +234,7 @@ export default async function ProductsPage({
 
   const rawInStock = first(params.inStock);
   const inStock =
-    rawInStock === "true" || rawInStock === "false"
-      ? rawInStock
-      : "";
+    rawInStock === "true" || rawInStock === "false" ? rawInStock : "";
 
   const rawIsFeatured = first(params.isFeatured);
   const isFeatured =
@@ -281,24 +274,23 @@ export default async function ProductsPage({
     page,
   };
 
-  const [
-    productsResult,
-    categoriesResult,
-  ] = await Promise.allSettled([
-    getPublishedProducts({
-      page,
-      limit: PAGE_SIZE,
-      search,
-      categoryId,
-      minPrice,
-      maxPrice,
-      inStock,
-      isFeatured,
-      sortBy,
-      sortOrder,
-    }),
-    getAllCategories(),
-  ]);
+  const [productsResult, categoriesResult] = await Promise.allSettled(
+    [
+      getPublishedProducts({
+        page,
+        limit: PAGE_SIZE,
+        search,
+        categoryId,
+        minPrice,
+        maxPrice,
+        inStock,
+        isFeatured,
+        sortBy,
+        sortOrder,
+      }),
+      getAllCategories(),
+    ],
+  );
 
   const productResponse =
     productsResult.status === "fulfilled"
@@ -319,13 +311,14 @@ export default async function ProductsPage({
       ? "Products could not be loaded right now. Please try again later."
       : null;
 
-  const hasPrice =
-    minPrice !== undefined || maxPrice !== undefined;
+  const hasPrice = minPrice !== undefined || maxPrice !== undefined;
 
   const hasSearch = Boolean(search);
   const hasInStock = Boolean(inStock);
   const hasFeatured = Boolean(isFeatured);
-  const hasSort = Boolean(sortBy && (sortBy !== "createdAt" || sortOrder !== "desc"));
+  const hasSort = Boolean(
+    sortBy && (sortBy !== "createdAt" || sortOrder !== "desc"),
+  );
 
   const hasFilters =
     Boolean(categoryId) ||
@@ -348,7 +341,13 @@ export default async function ProductsPage({
     <>
       <PageHero
         eyebrow="PRODUCTS"
-        title="Our Environment Conscious Product Portfolio"
+        title={
+          <>
+            Our Environment
+            <br />
+            Conscious Product Portfolio
+          </>
+        }
         text="Shielding Structure, Securing Future"
         image="/images/page banners/products-banner.jpg"
         imageAlt="Enviroshield products catalogue"
@@ -504,7 +503,11 @@ export default async function ProductsPage({
 
                     {selectedCategory && (
                       <Link
-                        href={href({ ...state, categoryId: "", page: 1 })}
+                        href={href({
+                          ...state,
+                          categoryId: "",
+                          page: 1,
+                        })}
                         scroll={false}
                         aria-label={`Remove filter: ${selectedCategory.name}`}
                         className="group inline-flex items-center gap-1.5 rounded-full border border-blue/20 bg-blue/10 px-3 py-1 text-xs font-semibold text-blue transition hover:bg-blue hover:text-white"
@@ -535,7 +538,11 @@ export default async function ProductsPage({
 
                     {hasInStock && (
                       <Link
-                        href={href({ ...state, inStock: "", page: 1 })}
+                        href={href({
+                          ...state,
+                          inStock: "",
+                          page: 1,
+                        })}
                         scroll={false}
                         aria-label="Remove in-stock filter"
                         className="group inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100"
@@ -547,7 +554,11 @@ export default async function ProductsPage({
 
                     {hasFeatured && (
                       <Link
-                        href={href({ ...state, isFeatured: "", page: 1 })}
+                        href={href({
+                          ...state,
+                          isFeatured: "",
+                          page: 1,
+                        })}
                         scroll={false}
                         aria-label="Remove featured filter"
                         className="group inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 transition hover:bg-amber-100"
@@ -571,9 +582,7 @@ export default async function ProductsPage({
               {error ? (
                 <Alert variant="destructive">
                   <AlertCircle />
-                  <AlertTitle>
-                    Something went wrong
-                  </AlertTitle>
+                  <AlertTitle>Something went wrong</AlertTitle>
 
                   <AlertDescription>
                     {error}{" "}
@@ -597,7 +606,10 @@ export default async function ProductsPage({
                         key={product._id}
                         data-category={product.categoryId?.name}
                       >
-                        <ProductCard product={product} index={index} />
+                        <ProductCard
+                          product={product}
+                          index={index}
+                        />
                       </div>
                     ))}
                   </div>
@@ -620,10 +632,7 @@ export default async function ProductsPage({
                   </p>
 
                   {hasFilters && (
-                    <Button
-                      href="/products"
-                      className="mt-6"
-                    >
+                    <Button href="/products" className="mt-6">
                       Clear filters
                     </Button>
                   )}
