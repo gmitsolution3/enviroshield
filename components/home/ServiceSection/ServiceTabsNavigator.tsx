@@ -7,6 +7,7 @@ import type { RefObject } from "react";
 export interface ServiceTabTheme {
   buttonColor: ButtonColor;
   activeTab: string;
+  activeIcon: string;
   idleIcon: string;
   idleNumber: string;
   idleHover: string;
@@ -23,7 +24,8 @@ export interface ServiceTabTheme {
 export const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
   {
     buttonColor: "cyan",
-    activeTab: "bg-paint-cyan text-white shadow-md shadow-paint-cyan/25",
+    activeTab: "border border-paint-cyan/35 bg-paint-cyan/15 text-navy shadow-sm shadow-paint-cyan/15",
+    activeIcon: "bg-paint-cyan text-white shadow-xs",
     idleIcon: "bg-paint-cyan/12 text-paint-cyan",
     idleNumber: "text-paint-cyan",
     idleHover: "hover:bg-paint-cyan/[0.06] hover:text-navy",
@@ -38,7 +40,8 @@ export const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
   },
   {
     buttonColor: "sky",
-    activeTab: "bg-paint-sky text-white shadow-md shadow-paint-sky/25",
+    activeTab: "border border-paint-sky/35 bg-paint-sky/15 text-navy shadow-sm shadow-paint-sky/15",
+    activeIcon: "bg-paint-sky text-white shadow-xs",
     idleIcon: "bg-paint-sky/12 text-paint-sky",
     idleNumber: "text-paint-sky",
     idleHover: "hover:bg-paint-sky/[0.06] hover:text-navy",
@@ -53,7 +56,8 @@ export const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
   },
   {
     buttonColor: "purple",
-    activeTab: "bg-paint-purple text-white shadow-md shadow-paint-purple/25",
+    activeTab: "border border-paint-purple/35 bg-paint-purple/15 text-navy shadow-sm shadow-paint-purple/15",
+    activeIcon: "bg-paint-purple text-white shadow-xs",
     idleIcon: "bg-paint-purple/12 text-paint-purple",
     idleNumber: "text-paint-purple",
     idleHover: "hover:bg-paint-purple/[0.06] hover:text-navy",
@@ -68,7 +72,8 @@ export const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
   },
   {
     buttonColor: "green",
-    activeTab: "bg-paint-green text-white shadow-md shadow-paint-green/25",
+    activeTab: "border border-paint-green/35 bg-paint-green/15 text-navy shadow-sm shadow-paint-green/15",
+    activeIcon: "bg-paint-green text-white shadow-xs",
     idleIcon: "bg-paint-green/12 text-paint-green",
     idleNumber: "text-paint-green",
     idleHover: "hover:bg-paint-green/[0.06] hover:text-navy",
@@ -83,7 +88,8 @@ export const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
   },
   {
     buttonColor: "orange",
-    activeTab: "bg-paint-orange text-white shadow-md shadow-paint-orange/25",
+    activeTab: "border border-paint-orange/35 bg-paint-orange/15 text-navy shadow-sm shadow-paint-orange/15",
+    activeIcon: "bg-paint-orange text-white shadow-xs",
     idleIcon: "bg-paint-orange/12 text-paint-orange",
     idleNumber: "text-paint-orange",
     idleHover: "hover:bg-paint-orange/[0.06] hover:text-navy",
@@ -98,7 +104,8 @@ export const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
   },
   {
     buttonColor: "slate",
-    activeTab: "bg-paint-slate text-white shadow-md shadow-paint-slate/25",
+    activeTab: "border border-paint-slate/35 bg-paint-slate/15 text-navy shadow-sm shadow-paint-slate/15",
+    activeIcon: "bg-paint-slate text-white shadow-xs",
     idleIcon: "bg-paint-slate/12 text-paint-slate",
     idleNumber: "text-paint-slate",
     idleHover: "hover:bg-paint-slate/[0.06] hover:text-navy",
@@ -113,7 +120,8 @@ export const SERVICE_TAB_THEMES: ServiceTabTheme[] = [
   },
   {
     buttonColor: "blue",
-    activeTab: "bg-blue text-white shadow-md shadow-blue/25",
+    activeTab: "border border-blue/35 bg-blue/15 text-navy shadow-sm shadow-blue/15",
+    activeIcon: "bg-blue text-white shadow-xs",
     idleIcon: "bg-blue/12 text-blue",
     idleNumber: "text-blue",
     idleHover: "hover:bg-blue/[0.06] hover:text-navy",
@@ -211,7 +219,7 @@ export function ServiceTabsNavigator({
                 <div
                   className={`flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors ${
                     isSelected
-                      ? "bg-white/20 text-white"
+                      ? theme.activeIcon
                       : `${theme.idleIcon} shadow-xs`
                   }`}
                 >
@@ -221,20 +229,22 @@ export function ServiceTabsNavigator({
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <span
-                      className={`text-[10px] font-black tracking-wider uppercase ${
-                        isSelected ? "text-white/90" : theme.idleNumber
-                      }`}
+                      className={`text-[10px] font-black tracking-wider uppercase ${theme.idleNumber}`}
                     >
                       {item.number}
                     </span>
-                    <span className="block text-xs font-extrabold tracking-tight sm:text-sm">
+                    <span
+                      className={`block text-xs font-extrabold tracking-tight sm:text-sm ${
+                        isSelected ? theme.accentText : ""
+                      }`}
+                    >
                       {item.tabLabel}
                     </span>
                   </div>
                   <span
                     className={`block max-w-[140px] truncate text-[10px] font-medium transition-colors ${
                       isSelected
-                        ? "text-white/80"
+                        ? "text-slate-600"
                         : "text-slate-400 group-hover:text-slate-500"
                     }`}
                   >
