@@ -22,10 +22,27 @@ export default function PageHero({
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative isolate flex min-h-[460px] items-end overflow-hidden bg-navy text-white min-[601px]:min-h-[540px]">
-      {/* Background image, full-bleed (outside Container) */}
+    <section className="relative isolate overflow-hidden bg-navy text-white md:flex md:min-h-[540px] md:items-end">
+      {/* Mobile: full-width uncropped banner image above text */}
+      <div className="relative w-full md:hidden">
+        <Image
+          src={image}
+          alt={imageAlt || (typeof title === "string" ? title : eyebrow)}
+          width={1920}
+          height={640}
+          priority
+          sizes="100vw"
+          className="block h-auto w-full object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-navy to-transparent"
+        />
+      </div>
+
+      {/* Desktop: full-bleed background image */}
       <motion.div
-        className="absolute inset-0 -z-10"
+        className="absolute inset-0 -z-10 hidden md:block"
         initial={reduce ? undefined : { scale: 1.05 }}
         animate={{ scale: 1 }}
         transition={{ duration: 1.2, ease: "easeOut" }}
@@ -43,11 +60,11 @@ export default function PageHero({
       {/* Minimal bottom fade where text sits so the rest of the banner stays bright */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-t from-[#001726]/20 via-transparent to-transparent"
+        className="pointer-events-none absolute inset-0 -z-10 hidden bg-gradient-to-t from-[#001726]/20 via-transparent to-transparent md:block"
       />
 
-      <Container className="relative z-10 pb-[45px] pt-[120px] min-[601px]:pb-[65px] min-[601px]:pt-[140px]">
-        <div className="max-w-[600px] rounded-2xl border border-white/15 bg-navy/10 p-6 shadow-sm backdrop-blur-sm sm:p-8">
+      <Container className="relative z-10 py-6 md:pb-[65px] md:pt-[140px]">
+        <div className="max-w-[600px] rounded-2xl border border-white/15 bg-navy/10 p-5 shadow-sm backdrop-blur-sm sm:p-8">
           <motion.div
             initial={reduce ? false : { opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
